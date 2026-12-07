@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.13.1](https://github.com/Metronome-Industries/metronome-ruby/compare/v3.13.0...v3.13.1) (2026-12-07)
+
+
+### Chores
+
+* promote SDK changes from staging ([c19689f](https://github.com/Metronome-Industries/metronome-ruby/commit/c19689f3e703d76116fec0dd9f038a36aa52d0f1))
+
 ## [3.13.0](https://github.com/Metronome-Industries/metronome-ruby/compare/v3.12.0...v3.13.0) (2026-12-04)
 
 
