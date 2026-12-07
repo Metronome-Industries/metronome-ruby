@@ -1,30 +1,30 @@
 # Changelog
 
-## [3.13.0](https://github.com/Metronome-Industries/metronome-ruby/compare/v3.12.0...v3.13.0) (2026-12-04)
+## [3.13.1](https://github.com/Metronome-Industries/metronome-ruby/compare/v3.12.0...v3.13.1) (2026-12-07)
 
+Adds customer filtering, invoice-suppression rules, package customizations, and billing schedule options.
 
 ### Features
 
-* **api:** [ORCH-1956] AWS Concurrent Agreements: account ID and License ARN on contract CBPCs ([2b95e54](https://github.com/Metronome-Industries/metronome-ruby/commit/2b95e54bfe706a7a1a670789fb623bbd886db481))
-* **api:** add and update stripe_metadata on contract edit behind a feature flag ([c99dfc2](https://github.com/Metronome-Industries/metronome-ruby/commit/c99dfc20774fb107bfdc9aeb82dc8482b8ec629f))
-* **api:** add stripe_customer_id filter to list customers ([6f8b7a9](https://github.com/Metronome-Industries/metronome-ruby/commit/6f8b7a9d7b017c7f2c2089e8cdca28ae21f9dae0))
-* **api:** add unbillable_invoices_configuration to create customer billing provider configurations ([08ccabb](https://github.com/Metronome-Industries/metronome-ruby/commit/08ccabb9345e32a8524d92bfc45fb71dea42a12e))
-* **api:** add unbillable_invoices_configuration to customer billing provider configurations ([cd376af](https://github.com/Metronome-Industries/metronome-ruby/commit/cd376af4e4c0bb9e482dfdcd98787f067a4775d4))
-
-
-### Bug Fixes
-
-* **go:** encode path parameters with Metronome generator ([ad847a2](https://github.com/Metronome-Industries/metronome-ruby/commit/ad847a2de21de7a2a0e51e626c84b6a3a69a18bb))
-
-
-### Chores
-
-* promote SDK changes from staging ([7693117](https://github.com/Metronome-Industries/metronome-ruby/commit/7693117146b0461e65c749de7cc215e25895faa9))
-
+- Filter customer lists by `stripe_customer_id` across active Stripe billing configurations. One Stripe customer ID can match multiple customers. [SDK change](https://github.com/Metronome-Industries/metronome-ruby/commit/6f8b7a9d7b017c7f2c2089e8cdca28ae21f9dae0).
+- Set `unbillable_invoices_configuration` (Beta) when creating customers or setting billing configurations, and read the configured rules. Suppress invoice delivery by invoice type, currency, and maximum amount. [Configuration](https://github.com/Metronome-Industries/metronome-ruby/commit/cd376af4e4c0bb9e482dfdcd98787f067a4775d4); [customer creation](https://github.com/Metronome-Industries/metronome-ruby/commit/08ccabb9345e32a8524d92bfc45fb71dea42a12e).
+- When creating contracts from packages, use `package_customizations` to add commits, credits, recurring commits/credits, subscriptions, scheduled charges, and rate overrides, or replace spend and prepaid-balance threshold configurations. [SDK change](https://github.com/Metronome-Industries/metronome-ruby/commit/cd376af4e4c0bb9e482dfdcd98787f067a4775d4).
+- Configure package subscription aliases and billing-cycle anchors, and choose recurring commit/credit period anchors. [Subscription options](https://github.com/Metronome-Industries/metronome-ruby/commit/cd376af4e4c0bb9e482dfdcd98787f067a4775d4); [recurring anchors](https://github.com/Metronome-Industries/metronome-ruby/commit/ad847a2de21de7a2a0e51e626c84b6a3a69a18bb).
+- Use `SEMI_ANNUAL` billing and recurrence frequencies in contract and package schedules and rate selection. [SDK change](https://github.com/Metronome-Industries/metronome-ruby/commit/cd376af4e4c0bb9e482dfdcd98787f067a4775d4).
+- Select `TODAY` for supported Stripe billing-provider changes during contract edits. The change takes effect at the start of the current UTC day, bounded by the contract start date. [SDK change](https://github.com/Metronome-Industries/metronome-ruby/commit/6f8b7a9d7b017c7f2c2089e8cdca28ae21f9dae0).
+- Read `payment_gate_config` on added commits in contract-edit responses and edit history. [SDK change](https://github.com/Metronome-Industries/metronome-ruby/commit/08ccabb9345e32a8524d92bfc45fb71dea42a12e).
+- Read `quantity_to_fiat_conversion_rate` on invoice schedules for quantity-based postpaid commits to see the conversion rate from unused quantity units to invoice currency. [SDK change](https://github.com/Metronome-Industries/metronome-ruby/commit/88316f41169bc5f845f098c457701940d69a8df5).
 
 ### Documentation
 
-* **api:** [ORCH-3407] show billing provider schedule in contract docs ([88316f4](https://github.com/Metronome-Industries/metronome-ruby/commit/88316f41169bc5f845f098c457701940d69a8df5))
+- Explain recurring fees on usage invoices with `invoice_placement: ON_USAGE_INVOICE`. [SDK change](https://github.com/Metronome-Industries/metronome-ruby/commit/88316f41169bc5f845f098c457701940d69a8df5).
+- Update customer-plan price-adjustment links to the current public guide. [SDK change](https://github.com/Metronome-Industries/metronome-ruby/commit/cd376af4e4c0bb9e482dfdcd98787f067a4775d4).
+- Clarify that legacy customer-ID parameters in `billing_config` are ignored; use `billing_provider_customer_id`. [SDK change](https://github.com/Metronome-Industries/metronome-ruby/commit/2b95e54bfe706a7a1a670789fb623bbd886db481).
+
+### Breaking changes
+
+- Remove `TACKLE` from generated delivery-method enums. Update typed values to `direct_to_billing_provider`, `aws_sqs`, or `aws_sns`, as appropriate for your provider. [SDK change](https://github.com/Metronome-Industries/metronome-ruby/commit/2b95e54bfe706a7a1a670789fb623bbd886db481).
+- Billing-provider configuration responses now return generated models instead of hashes. Use `configuration.to_h` before operations that require a Hash. [SDK change](https://github.com/Metronome-Industries/metronome-ruby/commit/2b95e54bfe706a7a1a670789fb623bbd886db481).
 
 ## [3.12.0](https://github.com/Metronome-Industries/metronome-ruby/compare/v3.11.0-alpha.1...v3.12.0) (2026-10-27)
 
