@@ -1,5 +1,17 @@
 # Changelog
 
+## [3.14.0](https://github.com/Metronome-Industries/metronome-ruby/compare/v3.13.1...v3.14.0) (2026-12-10)
+
+
+### Features
+
+* add fields and endpoint to support payment gated subscriptions ([63ac18f](https://github.com/Metronome-Industries/metronome-ruby/commit/63ac18fc0f00233934cfa5648e1e025b25df97a7))
+
+
+### Chores
+
+* promote SDK changes from staging ([955426a](https://github.com/Metronome-Industries/metronome-ruby/commit/955426a9b4fd26433b98a7fd181bc3f1a82f5581))
+
 ## [3.13.1](https://github.com/Metronome-Industries/metronome-ruby/compare/v3.12.0...v3.13.1) (2026-12-07)
 
 Adds customer filtering, invoice-suppression rules, package customizations, and billing schedule options.
