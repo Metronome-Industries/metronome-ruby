@@ -998,6 +998,15 @@ module MetronomeSDK
 
       # @see MetronomeSDK::Models::Commit#subscription_config
       class SubscriptionConfig < MetronomeSDK::Internal::Type::BaseModel
+        # @!attribute access_policy
+        #   Controls when a customer can access this commit when the attached subscription
+        #   is payment-gated. `BILLING_PERIOD_PAID` releases the commit after payment for
+        #   its billing period. `INITIAL_BILLING_PERIOD_PAID_ONLY` releases the commit after
+        #   the first payment.
+        #
+        #   @return [Symbol, MetronomeSDK::Models::Commit::SubscriptionConfig::AccessPolicy, nil]
+        optional :access_policy, enum: -> { MetronomeSDK::Commit::SubscriptionConfig::AccessPolicy }
+
         # @!attribute allocation
         #
         #   @return [Symbol, MetronomeSDK::Models::Commit::SubscriptionConfig::Allocation, nil]
@@ -1014,13 +1023,36 @@ module MetronomeSDK
         #   @return [String, nil]
         optional :subscription_id, String
 
-        # @!method initialize(allocation: nil, apply_seat_increase_config: nil, subscription_id: nil)
+        # @!method initialize(access_policy: nil, allocation: nil, apply_seat_increase_config: nil, subscription_id: nil)
+        #   Some parameter documentations has been truncated, see
+        #   {MetronomeSDK::Models::Commit::SubscriptionConfig} for more details.
+        #
         #   The subscription configuration for this commit, if it was generated from a
         #   recurring commit with a subscription attached.
         #
+        #   @param access_policy [Symbol, MetronomeSDK::Models::Commit::SubscriptionConfig::AccessPolicy] Controls when a customer can access this commit when the attached subscription i
+        #
         #   @param allocation [Symbol, MetronomeSDK::Models::Commit::SubscriptionConfig::Allocation]
+        #
         #   @param apply_seat_increase_config [MetronomeSDK::Models::Commit::SubscriptionConfig::ApplySeatIncreaseConfig]
+        #
         #   @param subscription_id [String]
+
+        # Controls when a customer can access this commit when the attached subscription
+        # is payment-gated. `BILLING_PERIOD_PAID` releases the commit after payment for
+        # its billing period. `INITIAL_BILLING_PERIOD_PAID_ONLY` releases the commit after
+        # the first payment.
+        #
+        # @see MetronomeSDK::Models::Commit::SubscriptionConfig#access_policy
+        module AccessPolicy
+          extend MetronomeSDK::Internal::Type::Enum
+
+          BILLING_PERIOD_PAID = :BILLING_PERIOD_PAID
+          INITIAL_BILLING_PERIOD_PAID_ONLY = :INITIAL_BILLING_PERIOD_PAID_ONLY
+
+          # @!method self.values
+          #   @return [Array<Symbol>]
+        end
 
         # @see MetronomeSDK::Models::Commit::SubscriptionConfig#allocation
         module Allocation

@@ -195,6 +195,25 @@ class MetronomeSDK::Test::Resources::V1::ContractsTest < MetronomeSDK::Test::Res
     end
   end
 
+  def test_get_subscription_status_required_params
+    response =
+      @metronome.v1.contracts.get_subscription_status(
+        contract_id: "da4fe8ae-3f52-4bca-aadb-1ac21fbaaa2a",
+        customer_id: "0353d10f-9f86-4efb-aeb2-8f207bdfdb4c",
+        subscription_id: "2c92a8fa-8c44-4f24-a583-43c447735f62"
+      )
+
+    assert_pattern do
+      response => MetronomeSDK::Models::V1::ContractGetSubscriptionStatusResponse
+    end
+
+    assert_pattern do
+      response => {
+        data: MetronomeSDK::Models::V1::ContractGetSubscriptionStatusResponse::Data
+      }
+    end
+  end
+
   def test_list_balances_required_params
     response = @metronome.v1.contracts.list_balances(customer_id: "13117714-3f05-48e5-a6e9-a66093f13b4d")
 

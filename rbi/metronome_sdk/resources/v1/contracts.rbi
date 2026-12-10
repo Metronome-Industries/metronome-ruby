@@ -723,6 +723,25 @@ module MetronomeSDK
         )
         end
 
+        # Get the current payment and invoice status for a payment-gated subscription.
+        sig do
+          params(
+            contract_id: String,
+            customer_id: String,
+            subscription_id: String,
+            request_options: MetronomeSDK::RequestOptions::OrHash
+          ).returns(
+            MetronomeSDK::Models::V1::ContractGetSubscriptionStatusResponse
+          )
+        end
+        def get_subscription_status(
+          contract_id:,
+          customer_id:,
+          subscription_id:,
+          request_options: {}
+        )
+        end
+
         # Retrieve a comprehensive view of all available balances (commits and credits)
         # for a customer. This endpoint provides real-time visibility into prepaid funds,
         # postpaid commitments, promotional credits, and other balance types that can

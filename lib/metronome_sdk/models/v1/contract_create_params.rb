@@ -412,8 +412,8 @@ module MetronomeSDK
 
           # @!attribute access_schedule
           #   Required: Schedule for distributing the commit to the customer. For "POSTPAID"
-          #   commits only one schedule item is allowed and amount must match invoice_schedule
-          #   total.
+          #   commits only one schedule item is allowed. Spend access must match the invoice
+          #   total; quantity access specifies the committed quantity units.
           #
           #   @return [MetronomeSDK::Models::V1::ContractCreateParams::Commit::AccessSchedule, nil]
           optional :access_schedule, -> { MetronomeSDK::V1::ContractCreateParams::Commit::AccessSchedule }
@@ -459,10 +459,11 @@ module MetronomeSDK
           optional :hierarchy_configuration, -> { MetronomeSDK::CommitHierarchyConfiguration }
 
           # @!attribute invoice_schedule
-          #   Required for "POSTPAID" commits: the true up invoice will be generated at this
-          #   time and only one schedule item is allowed; the total must match access_schedule
-          #   amount. Optional for "PREPAID" commits: if not provided, this will be a
-          #   "complimentary" commit with no invoice.
+          #   Required for "POSTPAID" commits: one true-up invoice date at or after access
+          #   ends. Spend totals must match access; quantity commits require
+          #   quantity_to_fiat_conversion_rate and an explicit fiat invoice total equal to
+          #   access quantity times the conversion rate. Optional for "PREPAID" commits: if
+          #   not provided, this will be a "complimentary" commit with no invoice.
           #
           #   @return [MetronomeSDK::Models::V1::ContractCreateParams::Commit::InvoiceSchedule, nil]
           optional :invoice_schedule, -> { MetronomeSDK::V1::ContractCreateParams::Commit::InvoiceSchedule }
@@ -493,6 +494,8 @@ module MetronomeSDK
 
           # @!attribute rollover_fraction
           #   Fraction of unused segments that will be rolled over. Must be between 0 and 1.
+          #   Quantity postpaid commits do not support rollover; omit this field or set it
+          #   to 0.
           #
           #   @return [Float, nil]
           optional :rollover_fraction, Float
@@ -542,7 +545,7 @@ module MetronomeSDK
           #
           #   @param hierarchy_configuration [MetronomeSDK::Models::CommitHierarchyConfiguration] Optional configuration for commit hierarchy access control
           #
-          #   @param invoice_schedule [MetronomeSDK::Models::V1::ContractCreateParams::Commit::InvoiceSchedule] Required for "POSTPAID" commits: the true up invoice will be generated at this t
+          #   @param invoice_schedule [MetronomeSDK::Models::V1::ContractCreateParams::Commit::InvoiceSchedule] Required for "POSTPAID" commits: one true-up invoice date at or after access end
           #
           #   @param name [String] displayed on invoices
           #
@@ -552,7 +555,7 @@ module MetronomeSDK
           #
           #   @param rate_type [Symbol, MetronomeSDK::Models::V1::ContractCreateParams::Commit::RateType]
           #
-          #   @param rollover_fraction [Float] Fraction of unused segments that will be rolled over. Must be between 0 and 1.
+          #   @param rollover_fraction [Float] Fraction of unused segments that will be rolled over. Must be between 0 and 1. Q
           #
           #   @param specifiers [Array<MetronomeSDK::Models::CommitSpecifierInput>] List of filters that determine what kind of customer usage draws down a commit o
           #
@@ -600,8 +603,8 @@ module MetronomeSDK
             #   more details.
             #
             #   Required: Schedule for distributing the commit to the customer. For "POSTPAID"
-            #   commits only one schedule item is allowed and amount must match invoice_schedule
-            #   total.
+            #   commits only one schedule item is allowed. Spend access must match the invoice
+            #   total; quantity access specifies the committed quantity units.
             #
             #   @param schedule_items [Array<MetronomeSDK::Models::V1::ContractCreateParams::Commit::AccessSchedule::ScheduleItem>]
             #
@@ -666,6 +669,16 @@ module MetronomeSDK
             #   @return [Boolean, nil]
             optional :do_not_invoice, MetronomeSDK::Internal::Type::Boolean
 
+            # @!attribute quantity_to_fiat_conversion_rate
+            #   Positive conversion rate from unused quantity units to the invoice currency.
+            #   Must be greater than zero; zero-rate postpaid settlement is not supported.
+            #   Required when adding quantity postpaid commits. Specify invoice amount or both
+            #   unit_price and quantity; the invoice total must equal access quantity times this
+            #   rate.
+            #
+            #   @return [Float, nil]
+            optional :quantity_to_fiat_conversion_rate, Float
+
             # @!attribute recurring_schedule
             #   Enter the unit price and quantity for the charge or instead only send the
             #   amount. If amount is sent, the unit price is assumed to be the amount and
@@ -682,19 +695,22 @@ module MetronomeSDK
             optional :schedule_items,
                      -> { MetronomeSDK::Internal::Type::ArrayOf[MetronomeSDK::V1::ContractCreateParams::Commit::InvoiceSchedule::ScheduleItem] }
 
-            # @!method initialize(credit_type_id: nil, do_not_invoice: nil, recurring_schedule: nil, schedule_items: nil)
+            # @!method initialize(credit_type_id: nil, do_not_invoice: nil, quantity_to_fiat_conversion_rate: nil, recurring_schedule: nil, schedule_items: nil)
             #   Some parameter documentations has been truncated, see
             #   {MetronomeSDK::Models::V1::ContractCreateParams::Commit::InvoiceSchedule} for
             #   more details.
             #
-            #   Required for "POSTPAID" commits: the true up invoice will be generated at this
-            #   time and only one schedule item is allowed; the total must match access_schedule
-            #   amount. Optional for "PREPAID" commits: if not provided, this will be a
-            #   "complimentary" commit with no invoice.
+            #   Required for "POSTPAID" commits: one true-up invoice date at or after access
+            #   ends. Spend totals must match access; quantity commits require
+            #   quantity_to_fiat_conversion_rate and an explicit fiat invoice total equal to
+            #   access quantity times the conversion rate. Optional for "PREPAID" commits: if
+            #   not provided, this will be a "complimentary" commit with no invoice.
             #
             #   @param credit_type_id [String] Defaults to USD (cents) if not passed.
             #
             #   @param do_not_invoice [Boolean] This field is only applicable to commit invoice schedules. If true, this schedul
+            #
+            #   @param quantity_to_fiat_conversion_rate [Float] Positive conversion rate from unused quantity units to the invoice currency. Mus
             #
             #   @param recurring_schedule [MetronomeSDK::Models::V1::ContractCreateParams::Commit::InvoiceSchedule::RecurringSchedule] Enter the unit price and quantity for the charge or instead only send the amount
             #
@@ -1135,6 +1151,16 @@ module MetronomeSDK
             #   @return [Boolean, nil]
             optional :do_not_invoice, MetronomeSDK::Internal::Type::Boolean
 
+            # @!attribute quantity_to_fiat_conversion_rate
+            #   Positive conversion rate from unused quantity units to the invoice currency.
+            #   Must be greater than zero; zero-rate postpaid settlement is not supported.
+            #   Required when adding quantity postpaid commits. Specify invoice amount or both
+            #   unit_price and quantity; the invoice total must equal access quantity times this
+            #   rate.
+            #
+            #   @return [Float, nil]
+            optional :quantity_to_fiat_conversion_rate, Float
+
             # @!attribute recurring_schedule
             #   Enter the unit price and quantity for the charge or instead only send the
             #   amount. If amount is sent, the unit price is assumed to be the amount and
@@ -1151,7 +1177,7 @@ module MetronomeSDK
             optional :schedule_items,
                      -> { MetronomeSDK::Internal::Type::ArrayOf[MetronomeSDK::V1::ContractCreateParams::Discount::Schedule::ScheduleItem] }
 
-            # @!method initialize(credit_type_id: nil, do_not_invoice: nil, recurring_schedule: nil, schedule_items: nil)
+            # @!method initialize(credit_type_id: nil, do_not_invoice: nil, quantity_to_fiat_conversion_rate: nil, recurring_schedule: nil, schedule_items: nil)
             #   Some parameter documentations has been truncated, see
             #   {MetronomeSDK::Models::V1::ContractCreateParams::Discount::Schedule} for more
             #   details.
@@ -1161,6 +1187,8 @@ module MetronomeSDK
             #   @param credit_type_id [String] Defaults to USD (cents) if not passed.
             #
             #   @param do_not_invoice [Boolean] This field is only applicable to commit invoice schedules. If true, this schedul
+            #
+            #   @param quantity_to_fiat_conversion_rate [Float] Positive conversion rate from unused quantity units to the invoice currency. Mus
             #
             #   @param recurring_schedule [MetronomeSDK::Models::V1::ContractCreateParams::Discount::Schedule::RecurringSchedule] Enter the unit price and quantity for the charge or instead only send the amount
             #
@@ -1925,6 +1953,17 @@ module MetronomeSDK
           optional :modify_usage_statement_schedule,
                    -> { MetronomeSDK::V1::ContractCreateParams::PackageCustomizations::ModifyUsageStatementSchedule }
 
+          # @!attribute set_billing_provider_configuration
+          #   Billing provider configuration for the contract, replacing the package's billing
+          #   provider. Provide either an ID or the provider and delivery method, as for
+          #   create_contract's billing_provider_configuration. Set
+          #   billing_provider_configuration_id to null to create the contract with no billing
+          #   provider.
+          #
+          #   @return [MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::SetBillingProviderConfiguration, nil]
+          optional :set_billing_provider_configuration,
+                   -> { MetronomeSDK::V1::ContractCreateParams::PackageCustomizations::SetBillingProviderConfiguration }
+
           # @!attribute set_prepaid_balance_threshold_configuration
           #   Prepaid balance (credit balance recharge) threshold configuration for the
           #   contract, using set (create-or-replace) semantics: supply the complete
@@ -1943,7 +1982,7 @@ module MetronomeSDK
           #   @return [MetronomeSDK::Models::SpendThresholdConfiguration, nil]
           optional :set_spend_threshold_configuration, -> { MetronomeSDK::SpendThresholdConfiguration }
 
-          # @!method initialize(add_commits: nil, add_credits: nil, add_overrides: nil, add_recurring_commits: nil, add_recurring_credits: nil, add_scheduled_charges: nil, add_spend_trackers: nil, add_subscriptions: nil, modify_recurring_commits: nil, modify_recurring_credits: nil, modify_subscriptions: nil, modify_usage_statement_schedule: nil, set_prepaid_balance_threshold_configuration: nil, set_spend_threshold_configuration: nil)
+          # @!method initialize(add_commits: nil, add_credits: nil, add_overrides: nil, add_recurring_commits: nil, add_recurring_credits: nil, add_scheduled_charges: nil, add_spend_trackers: nil, add_subscriptions: nil, modify_recurring_commits: nil, modify_recurring_credits: nil, modify_subscriptions: nil, modify_usage_statement_schedule: nil, set_billing_provider_configuration: nil, set_prepaid_balance_threshold_configuration: nil, set_spend_threshold_configuration: nil)
           #   Some parameter documentations has been truncated, see
           #   {MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations} for more
           #   details.
@@ -1975,6 +2014,8 @@ module MetronomeSDK
           #
           #   @param modify_usage_statement_schedule [MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::ModifyUsageStatementSchedule] Per-contract adjustments to the usage statement schedule defined on the package.
           #
+          #   @param set_billing_provider_configuration [MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::SetBillingProviderConfiguration] Billing provider configuration for the contract, replacing the package's billing
+          #
           #   @param set_prepaid_balance_threshold_configuration [MetronomeSDK::Models::PrepaidBalanceThresholdConfiguration] Prepaid balance (credit balance recharge) threshold configuration for the contra
           #
           #   @param set_spend_threshold_configuration [MetronomeSDK::Models::SpendThresholdConfiguration] Spend threshold configuration for the contract, using set (create-or-replace) se
@@ -1993,8 +2034,8 @@ module MetronomeSDK
 
             # @!attribute access_schedule
             #   Required: Schedule for distributing the commit to the customer. For "POSTPAID"
-            #   commits only one schedule item is allowed and amount must match invoice_schedule
-            #   total.
+            #   commits only one schedule item is allowed. Spend access must match the invoice
+            #   total; quantity access specifies the committed quantity units.
             #
             #   @return [MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::AddCommit::AccessSchedule, nil]
             optional :access_schedule,
@@ -2041,10 +2082,11 @@ module MetronomeSDK
             optional :hierarchy_configuration, -> { MetronomeSDK::CommitHierarchyConfiguration }
 
             # @!attribute invoice_schedule
-            #   Required for "POSTPAID" commits: the true up invoice will be generated at this
-            #   time and only one schedule item is allowed; the total must match access_schedule
-            #   amount. Optional for "PREPAID" commits: if not provided, this will be a
-            #   "complimentary" commit with no invoice.
+            #   Required for "POSTPAID" commits: one true-up invoice date at or after access
+            #   ends. Spend totals must match access; quantity commits require
+            #   quantity_to_fiat_conversion_rate and an explicit fiat invoice total equal to
+            #   access quantity times the conversion rate. Optional for "PREPAID" commits: if
+            #   not provided, this will be a "complimentary" commit with no invoice.
             #
             #   @return [MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::AddCommit::InvoiceSchedule, nil]
             optional :invoice_schedule,
@@ -2077,6 +2119,8 @@ module MetronomeSDK
 
             # @!attribute rollover_fraction
             #   Fraction of unused segments that will be rolled over. Must be between 0 and 1.
+            #   Quantity postpaid commits do not support rollover; omit this field or set it
+            #   to 0.
             #
             #   @return [Float, nil]
             optional :rollover_fraction, Float
@@ -2127,7 +2171,7 @@ module MetronomeSDK
             #
             #   @param hierarchy_configuration [MetronomeSDK::Models::CommitHierarchyConfiguration] Optional configuration for commit hierarchy access control
             #
-            #   @param invoice_schedule [MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::AddCommit::InvoiceSchedule] Required for "POSTPAID" commits: the true up invoice will be generated at this t
+            #   @param invoice_schedule [MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::AddCommit::InvoiceSchedule] Required for "POSTPAID" commits: one true-up invoice date at or after access end
             #
             #   @param name [String] displayed on invoices
             #
@@ -2137,7 +2181,7 @@ module MetronomeSDK
             #
             #   @param rate_type [Symbol, MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::AddCommit::RateType]
             #
-            #   @param rollover_fraction [Float] Fraction of unused segments that will be rolled over. Must be between 0 and 1.
+            #   @param rollover_fraction [Float] Fraction of unused segments that will be rolled over. Must be between 0 and 1. Q
             #
             #   @param specifiers [Array<MetronomeSDK::Models::CommitSpecifierInput>] List of filters that determine what kind of customer usage draws down a commit o
             #
@@ -2185,8 +2229,8 @@ module MetronomeSDK
               #   for more details.
               #
               #   Required: Schedule for distributing the commit to the customer. For "POSTPAID"
-              #   commits only one schedule item is allowed and amount must match invoice_schedule
-              #   total.
+              #   commits only one schedule item is allowed. Spend access must match the invoice
+              #   total; quantity access specifies the committed quantity units.
               #
               #   @param schedule_items [Array<MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::AddCommit::AccessSchedule::ScheduleItem>]
               #
@@ -2251,6 +2295,16 @@ module MetronomeSDK
               #   @return [Boolean, nil]
               optional :do_not_invoice, MetronomeSDK::Internal::Type::Boolean
 
+              # @!attribute quantity_to_fiat_conversion_rate
+              #   Positive conversion rate from unused quantity units to the invoice currency.
+              #   Must be greater than zero; zero-rate postpaid settlement is not supported.
+              #   Required when adding quantity postpaid commits. Specify invoice amount or both
+              #   unit_price and quantity; the invoice total must equal access quantity times this
+              #   rate.
+              #
+              #   @return [Float, nil]
+              optional :quantity_to_fiat_conversion_rate, Float
+
               # @!attribute recurring_schedule
               #   Enter the unit price and quantity for the charge or instead only send the
               #   amount. If amount is sent, the unit price is assumed to be the amount and
@@ -2267,19 +2321,22 @@ module MetronomeSDK
               optional :schedule_items,
                        -> { MetronomeSDK::Internal::Type::ArrayOf[MetronomeSDK::V1::ContractCreateParams::PackageCustomizations::AddCommit::InvoiceSchedule::ScheduleItem] }
 
-              # @!method initialize(credit_type_id: nil, do_not_invoice: nil, recurring_schedule: nil, schedule_items: nil)
+              # @!method initialize(credit_type_id: nil, do_not_invoice: nil, quantity_to_fiat_conversion_rate: nil, recurring_schedule: nil, schedule_items: nil)
               #   Some parameter documentations has been truncated, see
               #   {MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::AddCommit::InvoiceSchedule}
               #   for more details.
               #
-              #   Required for "POSTPAID" commits: the true up invoice will be generated at this
-              #   time and only one schedule item is allowed; the total must match access_schedule
-              #   amount. Optional for "PREPAID" commits: if not provided, this will be a
-              #   "complimentary" commit with no invoice.
+              #   Required for "POSTPAID" commits: one true-up invoice date at or after access
+              #   ends. Spend totals must match access; quantity commits require
+              #   quantity_to_fiat_conversion_rate and an explicit fiat invoice total equal to
+              #   access quantity times the conversion rate. Optional for "PREPAID" commits: if
+              #   not provided, this will be a "complimentary" commit with no invoice.
               #
               #   @param credit_type_id [String] Defaults to USD (cents) if not passed.
               #
               #   @param do_not_invoice [Boolean] This field is only applicable to commit invoice schedules. If true, this schedul
+              #
+              #   @param quantity_to_fiat_conversion_rate [Float] Positive conversion rate from unused quantity units to the invoice currency. Mus
               #
               #   @param recurring_schedule [MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::AddCommit::InvoiceSchedule::RecurringSchedule] Enter the unit price and quantity for the charge or instead only send the amount
               #
@@ -3537,6 +3594,17 @@ module MetronomeSDK
               required :apply_seat_increase_config,
                        -> { MetronomeSDK::V1::ContractCreateParams::PackageCustomizations::AddRecurringCommit::SubscriptionConfig::ApplySeatIncreaseConfig }
 
+              # @!attribute access_policy
+              #   Controls when a customer can access recurring commit or credit child balances
+              #   when the attached subscription is payment-gated. `BILLING_PERIOD_PAID` releases
+              #   each balance after payment for its billing period.
+              #   `INITIAL_BILLING_PERIOD_PAID_ONLY` releases all balances after the first
+              #   payment.
+              #
+              #   @return [Symbol, MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::AddRecurringCommit::SubscriptionConfig::AccessPolicy, nil]
+              optional :access_policy,
+                       enum: -> { MetronomeSDK::V1::ContractCreateParams::PackageCustomizations::AddRecurringCommit::SubscriptionConfig::AccessPolicy }
+
               # @!attribute allocation
               #   If set to POOLED, allocation added per seat is pooled across the account. If set
               #   to INDIVIDUAL, each seat in the subscription will have its own allocation.
@@ -3566,7 +3634,7 @@ module MetronomeSDK
               #   @return [String, nil]
               optional :template_subscription_id, String
 
-              # @!method initialize(apply_seat_increase_config:, allocation: nil, subscription_id: nil, template_subscription_alias: nil, template_subscription_id: nil)
+              # @!method initialize(apply_seat_increase_config:, access_policy: nil, allocation: nil, subscription_id: nil, template_subscription_alias: nil, template_subscription_id: nil)
               #   Some parameter documentations has been truncated, see
               #   {MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::AddRecurringCommit::SubscriptionConfig}
               #   for more details.
@@ -3576,6 +3644,8 @@ module MetronomeSDK
               #   package.
               #
               #   @param apply_seat_increase_config [MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::AddRecurringCommit::SubscriptionConfig::ApplySeatIncreaseConfig]
+              #
+              #   @param access_policy [Symbol, MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::AddRecurringCommit::SubscriptionConfig::AccessPolicy] Controls when a customer can access recurring commit or credit child balances wh
               #
               #   @param allocation [Symbol, MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::AddRecurringCommit::SubscriptionConfig::Allocation] If set to POOLED, allocation added per seat is pooled across the account. If set
               #
@@ -3595,6 +3665,23 @@ module MetronomeSDK
 
                 # @!method initialize(is_prorated:)
                 #   @param is_prorated [Boolean] Indicates whether a mid-period seat increase should be prorated.
+              end
+
+              # Controls when a customer can access recurring commit or credit child balances
+              # when the attached subscription is payment-gated. `BILLING_PERIOD_PAID` releases
+              # each balance after payment for its billing period.
+              # `INITIAL_BILLING_PERIOD_PAID_ONLY` releases all balances after the first
+              # payment.
+              #
+              # @see MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::AddRecurringCommit::SubscriptionConfig#access_policy
+              module AccessPolicy
+                extend MetronomeSDK::Internal::Type::Enum
+
+                BILLING_PERIOD_PAID = :BILLING_PERIOD_PAID
+                INITIAL_BILLING_PERIOD_PAID_ONLY = :INITIAL_BILLING_PERIOD_PAID_ONLY
+
+                # @!method self.values
+                #   @return [Array<Symbol>]
               end
 
               # If set to POOLED, allocation added per seat is pooled across the account. If set
@@ -4014,6 +4101,17 @@ module MetronomeSDK
               required :apply_seat_increase_config,
                        -> { MetronomeSDK::V1::ContractCreateParams::PackageCustomizations::AddRecurringCredit::SubscriptionConfig::ApplySeatIncreaseConfig }
 
+              # @!attribute access_policy
+              #   Controls when a customer can access recurring commit or credit child balances
+              #   when the attached subscription is payment-gated. `BILLING_PERIOD_PAID` releases
+              #   each balance after payment for its billing period.
+              #   `INITIAL_BILLING_PERIOD_PAID_ONLY` releases all balances after the first
+              #   payment.
+              #
+              #   @return [Symbol, MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::AddRecurringCredit::SubscriptionConfig::AccessPolicy, nil]
+              optional :access_policy,
+                       enum: -> { MetronomeSDK::V1::ContractCreateParams::PackageCustomizations::AddRecurringCredit::SubscriptionConfig::AccessPolicy }
+
               # @!attribute allocation
               #   If set to POOLED, allocation added per seat is pooled across the account. If set
               #   to INDIVIDUAL, each seat in the subscription will have its own allocation.
@@ -4043,7 +4141,7 @@ module MetronomeSDK
               #   @return [String, nil]
               optional :template_subscription_id, String
 
-              # @!method initialize(apply_seat_increase_config:, allocation: nil, subscription_id: nil, template_subscription_alias: nil, template_subscription_id: nil)
+              # @!method initialize(apply_seat_increase_config:, access_policy: nil, allocation: nil, subscription_id: nil, template_subscription_alias: nil, template_subscription_id: nil)
               #   Some parameter documentations has been truncated, see
               #   {MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::AddRecurringCredit::SubscriptionConfig}
               #   for more details.
@@ -4053,6 +4151,8 @@ module MetronomeSDK
               #   package.
               #
               #   @param apply_seat_increase_config [MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::AddRecurringCredit::SubscriptionConfig::ApplySeatIncreaseConfig]
+              #
+              #   @param access_policy [Symbol, MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::AddRecurringCredit::SubscriptionConfig::AccessPolicy] Controls when a customer can access recurring commit or credit child balances wh
               #
               #   @param allocation [Symbol, MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::AddRecurringCredit::SubscriptionConfig::Allocation] If set to POOLED, allocation added per seat is pooled across the account. If set
               #
@@ -4072,6 +4172,23 @@ module MetronomeSDK
 
                 # @!method initialize(is_prorated:)
                 #   @param is_prorated [Boolean] Indicates whether a mid-period seat increase should be prorated.
+              end
+
+              # Controls when a customer can access recurring commit or credit child balances
+              # when the attached subscription is payment-gated. `BILLING_PERIOD_PAID` releases
+              # each balance after payment for its billing period.
+              # `INITIAL_BILLING_PERIOD_PAID_ONLY` releases all balances after the first
+              # payment.
+              #
+              # @see MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::AddRecurringCredit::SubscriptionConfig#access_policy
+              module AccessPolicy
+                extend MetronomeSDK::Internal::Type::Enum
+
+                BILLING_PERIOD_PAID = :BILLING_PERIOD_PAID
+                INITIAL_BILLING_PERIOD_PAID_ONLY = :INITIAL_BILLING_PERIOD_PAID_ONLY
+
+                # @!method self.values
+                #   @return [Array<Symbol>]
               end
 
               # If set to POOLED, allocation added per seat is pooled across the account. If set
@@ -4147,6 +4264,16 @@ module MetronomeSDK
               #   @return [Boolean, nil]
               optional :do_not_invoice, MetronomeSDK::Internal::Type::Boolean
 
+              # @!attribute quantity_to_fiat_conversion_rate
+              #   Positive conversion rate from unused quantity units to the invoice currency.
+              #   Must be greater than zero; zero-rate postpaid settlement is not supported.
+              #   Required when adding quantity postpaid commits. Specify invoice amount or both
+              #   unit_price and quantity; the invoice total must equal access quantity times this
+              #   rate.
+              #
+              #   @return [Float, nil]
+              optional :quantity_to_fiat_conversion_rate, Float
+
               # @!attribute recurring_schedule
               #   Enter the unit price and quantity for the charge or instead only send the
               #   amount. If amount is sent, the unit price is assumed to be the amount and
@@ -4163,7 +4290,7 @@ module MetronomeSDK
               optional :schedule_items,
                        -> { MetronomeSDK::Internal::Type::ArrayOf[MetronomeSDK::V1::ContractCreateParams::PackageCustomizations::AddScheduledCharge::Schedule::ScheduleItem] }
 
-              # @!method initialize(credit_type_id: nil, do_not_invoice: nil, recurring_schedule: nil, schedule_items: nil)
+              # @!method initialize(credit_type_id: nil, do_not_invoice: nil, quantity_to_fiat_conversion_rate: nil, recurring_schedule: nil, schedule_items: nil)
               #   Some parameter documentations has been truncated, see
               #   {MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::AddScheduledCharge::Schedule}
               #   for more details.
@@ -4173,6 +4300,8 @@ module MetronomeSDK
               #   @param credit_type_id [String] Defaults to USD (cents) if not passed.
               #
               #   @param do_not_invoice [Boolean] This field is only applicable to commit invoice schedules. If true, this schedul
+              #
+              #   @param quantity_to_fiat_conversion_rate [Float] Positive conversion rate from unused quantity units to the invoice currency. Mus
               #
               #   @param recurring_schedule [MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::AddScheduledCharge::Schedule::RecurringSchedule] Enter the unit price and quantity for the charge or instead only send the amount
               #
@@ -4489,6 +4618,12 @@ module MetronomeSDK
             #   @return [String, nil]
             optional :name, String
 
+            # @!attribute payment_gate_config
+            #
+            #   @return [MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::AddSubscription::PaymentGateConfig, nil]
+            optional :payment_gate_config,
+                     -> { MetronomeSDK::V1::ContractCreateParams::PackageCustomizations::AddSubscription::PaymentGateConfig }
+
             # @!attribute quantity_management_mode
             #   Determines how the subscription's quantity is controlled. Defaults to
             #   QUANTITY_ONLY. **QUANTITY_ONLY**: The subscription quantity is specified
@@ -4524,7 +4659,7 @@ module MetronomeSDK
             #   @return [String, nil]
             optional :temporary_id, String
 
-            # @!method initialize(collection_schedule:, proration:, subscription_rate:, billing_cycle_config: nil, custom_fields: nil, description: nil, ending_before: nil, initial_quantity: nil, name: nil, quantity_management_mode: nil, seat_config: nil, starting_at: nil, temporary_id: nil)
+            # @!method initialize(collection_schedule:, proration:, subscription_rate:, billing_cycle_config: nil, custom_fields: nil, description: nil, ending_before: nil, initial_quantity: nil, name: nil, payment_gate_config: nil, quantity_management_mode: nil, seat_config: nil, starting_at: nil, temporary_id: nil)
             #   Some parameter documentations has been truncated, see
             #   {MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::AddSubscription}
             #   for more details.
@@ -4546,6 +4681,8 @@ module MetronomeSDK
             #   @param initial_quantity [Float] The initial quantity for the subscription. It must be non-negative value. Requir
             #
             #   @param name [String]
+            #
+            #   @param payment_gate_config [MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::AddSubscription::PaymentGateConfig]
             #
             #   @param quantity_management_mode [Symbol, MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::AddSubscription::QuantityManagementMode] Determines how the subscription's quantity is controlled. Defaults to QUANTITY_O
             #
@@ -4743,6 +4880,63 @@ module MetronomeSDK
               end
             end
 
+            # @see MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::AddSubscription#payment_gate_config
+            class PaymentGateConfig < MetronomeSDK::Internal::Type::BaseModel
+              # @!attribute payment_gate_type
+              #   Gate access to the subscription based on successful collection of payment.
+              #   Select STRIPE for Metronome to facilitate payment via Stripe.
+              #
+              #   @return [Symbol, MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::AddSubscription::PaymentGateConfig::PaymentGateType]
+              required :payment_gate_type,
+                       enum: -> { MetronomeSDK::V1::ContractCreateParams::PackageCustomizations::AddSubscription::PaymentGateConfig::PaymentGateType }
+
+              # @!attribute tax_type
+              #   Stripe tax is only supported for Stripe payment gateway. Select NONE if you do
+              #   not wish Metronome to calculate tax on your behalf. Leaving this field blank
+              #   will default to NONE.
+              #
+              #   @return [Symbol, MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::AddSubscription::PaymentGateConfig::TaxType, nil]
+              optional :tax_type,
+                       enum: -> { MetronomeSDK::V1::ContractCreateParams::PackageCustomizations::AddSubscription::PaymentGateConfig::TaxType }
+
+              # @!method initialize(payment_gate_type:, tax_type: nil)
+              #   Some parameter documentations has been truncated, see
+              #   {MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::AddSubscription::PaymentGateConfig}
+              #   for more details.
+              #
+              #   @param payment_gate_type [Symbol, MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::AddSubscription::PaymentGateConfig::PaymentGateType] Gate access to the subscription based on successful collection of payment. Selec
+              #
+              #   @param tax_type [Symbol, MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::AddSubscription::PaymentGateConfig::TaxType] Stripe tax is only supported for Stripe payment gateway. Select NONE if you do n
+
+              # Gate access to the subscription based on successful collection of payment.
+              # Select STRIPE for Metronome to facilitate payment via Stripe.
+              #
+              # @see MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::AddSubscription::PaymentGateConfig#payment_gate_type
+              module PaymentGateType
+                extend MetronomeSDK::Internal::Type::Enum
+
+                STRIPE = :STRIPE
+
+                # @!method self.values
+                #   @return [Array<Symbol>]
+              end
+
+              # Stripe tax is only supported for Stripe payment gateway. Select NONE if you do
+              # not wish Metronome to calculate tax on your behalf. Leaving this field blank
+              # will default to NONE.
+              #
+              # @see MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::AddSubscription::PaymentGateConfig#tax_type
+              module TaxType
+                extend MetronomeSDK::Internal::Type::Enum
+
+                NONE = :NONE
+                STRIPE = :STRIPE
+
+                # @!method self.values
+                #   @return [Array<Symbol>]
+              end
+            end
+
             # Determines how the subscription's quantity is controlled. Defaults to
             # QUANTITY_ONLY. **QUANTITY_ONLY**: The subscription quantity is specified
             # directly on the subscription. `initial_quantity` must be provided with this
@@ -4931,6 +5125,79 @@ module MetronomeSDK
             #   Per-contract adjustments to the usage statement schedule defined on the package.
             #
             #   @param billing_anchor_date [Time] Billing cycle anchor date, required when the package's usage statement schedule
+          end
+
+          # @see MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations#set_billing_provider_configuration
+          class SetBillingProviderConfiguration < MetronomeSDK::Internal::Type::BaseModel
+            # @!attribute billing_provider
+            #   Do not specify if using billing_provider_configuration_id.
+            #
+            #   @return [Symbol, MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::SetBillingProviderConfiguration::BillingProvider, nil]
+            optional :billing_provider,
+                     enum: -> { MetronomeSDK::V1::ContractCreateParams::PackageCustomizations::SetBillingProviderConfiguration::BillingProvider }
+
+            # @!attribute billing_provider_configuration_id
+            #   The Metronome ID of the billing provider configuration. Use when a customer has
+            #   multiple configurations with the same billing provider and delivery method.
+            #   Otherwise, specify the billing_provider and delivery_method. Null creates the
+            #   contract with no billing provider.
+            #
+            #   @return [String, nil]
+            optional :billing_provider_configuration_id, String, nil?: true
+
+            # @!attribute delivery_method
+            #   Do not specify if using billing_provider_configuration_id.
+            #
+            #   @return [Symbol, MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::SetBillingProviderConfiguration::DeliveryMethod, nil]
+            optional :delivery_method,
+                     enum: -> { MetronomeSDK::V1::ContractCreateParams::PackageCustomizations::SetBillingProviderConfiguration::DeliveryMethod }
+
+            # @!method initialize(billing_provider: nil, billing_provider_configuration_id: nil, delivery_method: nil)
+            #   Some parameter documentations has been truncated, see
+            #   {MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::SetBillingProviderConfiguration}
+            #   for more details.
+            #
+            #   Billing provider configuration for the contract, replacing the package's billing
+            #   provider. Provide either an ID or the provider and delivery method, as for
+            #   create_contract's billing_provider_configuration. Set
+            #   billing_provider_configuration_id to null to create the contract with no billing
+            #   provider.
+            #
+            #   @param billing_provider [Symbol, MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::SetBillingProviderConfiguration::BillingProvider] Do not specify if using billing_provider_configuration_id.
+            #
+            #   @param billing_provider_configuration_id [String, nil] The Metronome ID of the billing provider configuration. Use when a customer has
+            #
+            #   @param delivery_method [Symbol, MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::SetBillingProviderConfiguration::DeliveryMethod] Do not specify if using billing_provider_configuration_id.
+
+            # Do not specify if using billing_provider_configuration_id.
+            #
+            # @see MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::SetBillingProviderConfiguration#billing_provider
+            module BillingProvider
+              extend MetronomeSDK::Internal::Type::Enum
+
+              AWS_MARKETPLACE = :aws_marketplace
+              AZURE_MARKETPLACE = :azure_marketplace
+              GCP_MARKETPLACE = :gcp_marketplace
+              STRIPE = :stripe
+              NETSUITE = :netsuite
+
+              # @!method self.values
+              #   @return [Array<Symbol>]
+            end
+
+            # Do not specify if using billing_provider_configuration_id.
+            #
+            # @see MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::SetBillingProviderConfiguration#delivery_method
+            module DeliveryMethod
+              extend MetronomeSDK::Internal::Type::Enum
+
+              DIRECT_TO_BILLING_PROVIDER = :direct_to_billing_provider
+              AWS_SQS = :aws_sqs
+              AWS_SNS = :aws_sns
+
+              # @!method self.values
+              #   @return [Array<Symbol>]
+            end
           end
         end
 
@@ -5476,6 +5743,17 @@ module MetronomeSDK
             #   @return [String]
             required :subscription_id, String
 
+            # @!attribute access_policy
+            #   Controls when a customer can access recurring commit or credit child balances
+            #   when the attached subscription is payment-gated. `BILLING_PERIOD_PAID` releases
+            #   each balance after payment for its billing period.
+            #   `INITIAL_BILLING_PERIOD_PAID_ONLY` releases all balances after the first
+            #   payment.
+            #
+            #   @return [Symbol, MetronomeSDK::Models::V1::ContractCreateParams::RecurringCommit::SubscriptionConfig::AccessPolicy, nil]
+            optional :access_policy,
+                     enum: -> { MetronomeSDK::V1::ContractCreateParams::RecurringCommit::SubscriptionConfig::AccessPolicy }
+
             # @!attribute allocation
             #   If set to POOLED, allocation added per seat is pooled across the account. If set
             #   to INDIVIDUAL, each seat in the subscription will have its own allocation.
@@ -5484,7 +5762,7 @@ module MetronomeSDK
             optional :allocation,
                      enum: -> { MetronomeSDK::V1::ContractCreateParams::RecurringCommit::SubscriptionConfig::Allocation }
 
-            # @!method initialize(apply_seat_increase_config:, subscription_id:, allocation: nil)
+            # @!method initialize(apply_seat_increase_config:, subscription_id:, access_policy: nil, allocation: nil)
             #   Some parameter documentations has been truncated, see
             #   {MetronomeSDK::Models::V1::ContractCreateParams::RecurringCommit::SubscriptionConfig}
             #   for more details.
@@ -5494,6 +5772,8 @@ module MetronomeSDK
             #   @param apply_seat_increase_config [MetronomeSDK::Models::V1::ContractCreateParams::RecurringCommit::SubscriptionConfig::ApplySeatIncreaseConfig]
             #
             #   @param subscription_id [String] ID of the subscription to configure on the recurring commit/credit.
+            #
+            #   @param access_policy [Symbol, MetronomeSDK::Models::V1::ContractCreateParams::RecurringCommit::SubscriptionConfig::AccessPolicy] Controls when a customer can access recurring commit or credit child balances wh
             #
             #   @param allocation [Symbol, MetronomeSDK::Models::V1::ContractCreateParams::RecurringCommit::SubscriptionConfig::Allocation] If set to POOLED, allocation added per seat is pooled across the account. If set
 
@@ -5507,6 +5787,23 @@ module MetronomeSDK
 
               # @!method initialize(is_prorated:)
               #   @param is_prorated [Boolean] Indicates whether a mid-period seat increase should be prorated.
+            end
+
+            # Controls when a customer can access recurring commit or credit child balances
+            # when the attached subscription is payment-gated. `BILLING_PERIOD_PAID` releases
+            # each balance after payment for its billing period.
+            # `INITIAL_BILLING_PERIOD_PAID_ONLY` releases all balances after the first
+            # payment.
+            #
+            # @see MetronomeSDK::Models::V1::ContractCreateParams::RecurringCommit::SubscriptionConfig#access_policy
+            module AccessPolicy
+              extend MetronomeSDK::Internal::Type::Enum
+
+              BILLING_PERIOD_PAID = :BILLING_PERIOD_PAID
+              INITIAL_BILLING_PERIOD_PAID_ONLY = :INITIAL_BILLING_PERIOD_PAID_ONLY
+
+              # @!method self.values
+              #   @return [Array<Symbol>]
             end
 
             # If set to POOLED, allocation added per seat is pooled across the account. If set
@@ -5925,6 +6222,17 @@ module MetronomeSDK
             #   @return [String]
             required :subscription_id, String
 
+            # @!attribute access_policy
+            #   Controls when a customer can access recurring commit or credit child balances
+            #   when the attached subscription is payment-gated. `BILLING_PERIOD_PAID` releases
+            #   each balance after payment for its billing period.
+            #   `INITIAL_BILLING_PERIOD_PAID_ONLY` releases all balances after the first
+            #   payment.
+            #
+            #   @return [Symbol, MetronomeSDK::Models::V1::ContractCreateParams::RecurringCredit::SubscriptionConfig::AccessPolicy, nil]
+            optional :access_policy,
+                     enum: -> { MetronomeSDK::V1::ContractCreateParams::RecurringCredit::SubscriptionConfig::AccessPolicy }
+
             # @!attribute allocation
             #   If set to POOLED, allocation added per seat is pooled across the account. If set
             #   to INDIVIDUAL, each seat in the subscription will have its own allocation.
@@ -5933,7 +6241,7 @@ module MetronomeSDK
             optional :allocation,
                      enum: -> { MetronomeSDK::V1::ContractCreateParams::RecurringCredit::SubscriptionConfig::Allocation }
 
-            # @!method initialize(apply_seat_increase_config:, subscription_id:, allocation: nil)
+            # @!method initialize(apply_seat_increase_config:, subscription_id:, access_policy: nil, allocation: nil)
             #   Some parameter documentations has been truncated, see
             #   {MetronomeSDK::Models::V1::ContractCreateParams::RecurringCredit::SubscriptionConfig}
             #   for more details.
@@ -5943,6 +6251,8 @@ module MetronomeSDK
             #   @param apply_seat_increase_config [MetronomeSDK::Models::V1::ContractCreateParams::RecurringCredit::SubscriptionConfig::ApplySeatIncreaseConfig]
             #
             #   @param subscription_id [String] ID of the subscription to configure on the recurring commit/credit.
+            #
+            #   @param access_policy [Symbol, MetronomeSDK::Models::V1::ContractCreateParams::RecurringCredit::SubscriptionConfig::AccessPolicy] Controls when a customer can access recurring commit or credit child balances wh
             #
             #   @param allocation [Symbol, MetronomeSDK::Models::V1::ContractCreateParams::RecurringCredit::SubscriptionConfig::Allocation] If set to POOLED, allocation added per seat is pooled across the account. If set
 
@@ -5956,6 +6266,23 @@ module MetronomeSDK
 
               # @!method initialize(is_prorated:)
               #   @param is_prorated [Boolean] Indicates whether a mid-period seat increase should be prorated.
+            end
+
+            # Controls when a customer can access recurring commit or credit child balances
+            # when the attached subscription is payment-gated. `BILLING_PERIOD_PAID` releases
+            # each balance after payment for its billing period.
+            # `INITIAL_BILLING_PERIOD_PAID_ONLY` releases all balances after the first
+            # payment.
+            #
+            # @see MetronomeSDK::Models::V1::ContractCreateParams::RecurringCredit::SubscriptionConfig#access_policy
+            module AccessPolicy
+              extend MetronomeSDK::Internal::Type::Enum
+
+              BILLING_PERIOD_PAID = :BILLING_PERIOD_PAID
+              INITIAL_BILLING_PERIOD_PAID_ONLY = :INITIAL_BILLING_PERIOD_PAID_ONLY
+
+              # @!method self.values
+              #   @return [Array<Symbol>]
             end
 
             # If set to POOLED, allocation added per seat is pooled across the account. If set
@@ -6225,6 +6552,16 @@ module MetronomeSDK
             #   @return [Boolean, nil]
             optional :do_not_invoice, MetronomeSDK::Internal::Type::Boolean
 
+            # @!attribute quantity_to_fiat_conversion_rate
+            #   Positive conversion rate from unused quantity units to the invoice currency.
+            #   Must be greater than zero; zero-rate postpaid settlement is not supported.
+            #   Required when adding quantity postpaid commits. Specify invoice amount or both
+            #   unit_price and quantity; the invoice total must equal access quantity times this
+            #   rate.
+            #
+            #   @return [Float, nil]
+            optional :quantity_to_fiat_conversion_rate, Float
+
             # @!attribute recurring_schedule
             #   Enter the unit price and quantity for the charge or instead only send the
             #   amount. If amount is sent, the unit price is assumed to be the amount and
@@ -6241,7 +6578,7 @@ module MetronomeSDK
             optional :schedule_items,
                      -> { MetronomeSDK::Internal::Type::ArrayOf[MetronomeSDK::V1::ContractCreateParams::ScheduledCharge::Schedule::ScheduleItem] }
 
-            # @!method initialize(credit_type_id: nil, do_not_invoice: nil, recurring_schedule: nil, schedule_items: nil)
+            # @!method initialize(credit_type_id: nil, do_not_invoice: nil, quantity_to_fiat_conversion_rate: nil, recurring_schedule: nil, schedule_items: nil)
             #   Some parameter documentations has been truncated, see
             #   {MetronomeSDK::Models::V1::ContractCreateParams::ScheduledCharge::Schedule} for
             #   more details.
@@ -6251,6 +6588,8 @@ module MetronomeSDK
             #   @param credit_type_id [String] Defaults to USD (cents) if not passed.
             #
             #   @param do_not_invoice [Boolean] This field is only applicable to commit invoice schedules. If true, this schedul
+            #
+            #   @param quantity_to_fiat_conversion_rate [Float] Positive conversion rate from unused quantity units to the invoice currency. Mus
             #
             #   @param recurring_schedule [MetronomeSDK::Models::V1::ContractCreateParams::ScheduledCharge::Schedule::RecurringSchedule] Enter the unit price and quantity for the charge or instead only send the amount
             #
@@ -6585,6 +6924,12 @@ module MetronomeSDK
           #   @return [String, nil]
           optional :name, String
 
+          # @!attribute payment_gate_config
+          #
+          #   @return [MetronomeSDK::Models::V1::ContractCreateParams::Subscription::PaymentGateConfig, nil]
+          optional :payment_gate_config,
+                   -> { MetronomeSDK::V1::ContractCreateParams::Subscription::PaymentGateConfig }
+
           # @!attribute quantity_management_mode
           #   Determines how the subscription's quantity is controlled. Defaults to
           #   QUANTITY_ONLY. **QUANTITY_ONLY**: The subscription quantity is specified
@@ -6619,7 +6964,7 @@ module MetronomeSDK
           #   @return [String, nil]
           optional :temporary_id, String
 
-          # @!method initialize(collection_schedule:, proration:, subscription_rate:, billing_cycle_config: nil, custom_fields: nil, description: nil, ending_before: nil, initial_quantity: nil, name: nil, quantity_management_mode: nil, seat_config: nil, starting_at: nil, temporary_id: nil)
+          # @!method initialize(collection_schedule:, proration:, subscription_rate:, billing_cycle_config: nil, custom_fields: nil, description: nil, ending_before: nil, initial_quantity: nil, name: nil, payment_gate_config: nil, quantity_management_mode: nil, seat_config: nil, starting_at: nil, temporary_id: nil)
           #   Some parameter documentations has been truncated, see
           #   {MetronomeSDK::Models::V1::ContractCreateParams::Subscription} for more details.
           #
@@ -6640,6 +6985,8 @@ module MetronomeSDK
           #   @param initial_quantity [Float] The initial quantity for the subscription. It must be non-negative value. Requir
           #
           #   @param name [String]
+          #
+          #   @param payment_gate_config [MetronomeSDK::Models::V1::ContractCreateParams::Subscription::PaymentGateConfig]
           #
           #   @param quantity_management_mode [Symbol, MetronomeSDK::Models::V1::ContractCreateParams::Subscription::QuantityManagementMode] Determines how the subscription's quantity is controlled. Defaults to QUANTITY_O
           #
@@ -6830,6 +7177,63 @@ module MetronomeSDK
 
               ON_SCHEDULED_INVOICE = :ON_SCHEDULED_INVOICE
               ON_USAGE_INVOICE = :ON_USAGE_INVOICE
+
+              # @!method self.values
+              #   @return [Array<Symbol>]
+            end
+          end
+
+          # @see MetronomeSDK::Models::V1::ContractCreateParams::Subscription#payment_gate_config
+          class PaymentGateConfig < MetronomeSDK::Internal::Type::BaseModel
+            # @!attribute payment_gate_type
+            #   Gate access to the subscription based on successful collection of payment.
+            #   Select STRIPE for Metronome to facilitate payment via Stripe.
+            #
+            #   @return [Symbol, MetronomeSDK::Models::V1::ContractCreateParams::Subscription::PaymentGateConfig::PaymentGateType]
+            required :payment_gate_type,
+                     enum: -> { MetronomeSDK::V1::ContractCreateParams::Subscription::PaymentGateConfig::PaymentGateType }
+
+            # @!attribute tax_type
+            #   Stripe tax is only supported for Stripe payment gateway. Select NONE if you do
+            #   not wish Metronome to calculate tax on your behalf. Leaving this field blank
+            #   will default to NONE.
+            #
+            #   @return [Symbol, MetronomeSDK::Models::V1::ContractCreateParams::Subscription::PaymentGateConfig::TaxType, nil]
+            optional :tax_type,
+                     enum: -> { MetronomeSDK::V1::ContractCreateParams::Subscription::PaymentGateConfig::TaxType }
+
+            # @!method initialize(payment_gate_type:, tax_type: nil)
+            #   Some parameter documentations has been truncated, see
+            #   {MetronomeSDK::Models::V1::ContractCreateParams::Subscription::PaymentGateConfig}
+            #   for more details.
+            #
+            #   @param payment_gate_type [Symbol, MetronomeSDK::Models::V1::ContractCreateParams::Subscription::PaymentGateConfig::PaymentGateType] Gate access to the subscription based on successful collection of payment. Selec
+            #
+            #   @param tax_type [Symbol, MetronomeSDK::Models::V1::ContractCreateParams::Subscription::PaymentGateConfig::TaxType] Stripe tax is only supported for Stripe payment gateway. Select NONE if you do n
+
+            # Gate access to the subscription based on successful collection of payment.
+            # Select STRIPE for Metronome to facilitate payment via Stripe.
+            #
+            # @see MetronomeSDK::Models::V1::ContractCreateParams::Subscription::PaymentGateConfig#payment_gate_type
+            module PaymentGateType
+              extend MetronomeSDK::Internal::Type::Enum
+
+              STRIPE = :STRIPE
+
+              # @!method self.values
+              #   @return [Array<Symbol>]
+            end
+
+            # Stripe tax is only supported for Stripe payment gateway. Select NONE if you do
+            # not wish Metronome to calculate tax on your behalf. Leaving this field blank
+            # will default to NONE.
+            #
+            # @see MetronomeSDK::Models::V1::ContractCreateParams::Subscription::PaymentGateConfig#tax_type
+            module TaxType
+              extend MetronomeSDK::Internal::Type::Enum
+
+              NONE = :NONE
+              STRIPE = :STRIPE
 
               # @!method self.values
               #   @return [Array<Symbol>]

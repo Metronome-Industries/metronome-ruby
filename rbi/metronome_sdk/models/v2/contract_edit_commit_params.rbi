@@ -509,6 +509,16 @@ module MetronomeSDK
           end
           attr_writer :add_schedule_items
 
+          # Updated fiat minor units (for example, USD cents) charged per unused native
+          # unit. Omit to retain the current rate when editing quantity or dates. Only
+          # supported for quantity postpaid commits; omit invoice item amounts, quantities,
+          # and unit prices.
+          sig { returns(T.nilable(Float)) }
+          attr_reader :quantity_to_fiat_conversion_rate
+
+          sig { params(quantity_to_fiat_conversion_rate: Float).void }
+          attr_writer :quantity_to_fiat_conversion_rate
+
           sig do
             returns(
               T.nilable(
@@ -557,6 +567,7 @@ module MetronomeSDK
                 T::Array[
                   MetronomeSDK::V2::ContractEditCommitParams::InvoiceSchedule::AddScheduleItem::OrHash
                 ],
+              quantity_to_fiat_conversion_rate: Float,
               remove_schedule_items:
                 T::Array[
                   MetronomeSDK::V2::ContractEditCommitParams::InvoiceSchedule::RemoveScheduleItem::OrHash
@@ -569,6 +580,11 @@ module MetronomeSDK
           end
           def self.new(
             add_schedule_items: nil,
+            # Updated fiat minor units (for example, USD cents) charged per unused native
+            # unit. Omit to retain the current rate when editing quantity or dates. Only
+            # supported for quantity postpaid commits; omit invoice item amounts, quantities,
+            # and unit prices.
+            quantity_to_fiat_conversion_rate: nil,
             remove_schedule_items: nil,
             update_schedule_items: nil
           )
@@ -581,6 +597,7 @@ module MetronomeSDK
                   T::Array[
                     MetronomeSDK::V2::ContractEditCommitParams::InvoiceSchedule::AddScheduleItem
                   ],
+                quantity_to_fiat_conversion_rate: Float,
                 remove_schedule_items:
                   T::Array[
                     MetronomeSDK::V2::ContractEditCommitParams::InvoiceSchedule::RemoveScheduleItem

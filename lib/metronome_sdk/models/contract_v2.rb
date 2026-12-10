@@ -1757,9 +1757,8 @@ module MetronomeSDK
           #   Configuration for the billing provider. The structure of this object is specific
           #   to the billing provider.
           #
-          #   @return [MetronomeSDK::Models::ContractV2::BillingProviderConfigurationSchedule::BillingProviderConfiguration::Configuration]
-          required :configuration,
-                   -> { MetronomeSDK::ContractV2::BillingProviderConfigurationSchedule::BillingProviderConfiguration::Configuration }
+          #   @return [Hash{Symbol=>Object}]
+          required :configuration, MetronomeSDK::Internal::Type::HashOf[MetronomeSDK::Internal::Type::Unknown]
 
           # @!attribute customer_id
           #
@@ -1812,7 +1811,7 @@ module MetronomeSDK
           #
           #   @param billing_provider [Symbol, MetronomeSDK::Models::ContractV2::BillingProviderConfigurationSchedule::BillingProviderConfiguration::BillingProvider] The billing provider set for this configuration.
           #
-          #   @param configuration [MetronomeSDK::Models::ContractV2::BillingProviderConfigurationSchedule::BillingProviderConfiguration::Configuration] Configuration for the billing provider. The structure of this object is specific
+          #   @param configuration [Hash{Symbol=>Object}] Configuration for the billing provider. The structure of this object is specific
           #
           #   @param customer_id [String]
           #
@@ -1842,35 +1841,6 @@ module MetronomeSDK
 
             # @!method self.values
             #   @return [Array<Symbol>]
-          end
-
-          # @see MetronomeSDK::Models::ContractV2::BillingProviderConfigurationSchedule::BillingProviderConfiguration#configuration
-          class Configuration < MetronomeSDK::Internal::Type::BaseModel
-            # @!attribute aws_customer_account_id
-            #   AWS Marketplace only. The buyer's 12 digit AWS account ID. Must be sent together
-            #   with `aws_license_arn`.
-            #
-            #   @return [String, nil]
-            optional :aws_customer_account_id, String
-
-            # @!attribute aws_license_arn
-            #   AWS Marketplace only. The ARN of the buyer's AWS License Manager license for
-            #   this purchase. Must be sent together with `aws_customer_account_id`.
-            #
-            #   @return [String, nil]
-            optional :aws_license_arn, String
-
-            # @!method initialize(aws_customer_account_id: nil, aws_license_arn: nil)
-            #   Some parameter documentations has been truncated, see
-            #   {MetronomeSDK::Models::ContractV2::BillingProviderConfigurationSchedule::BillingProviderConfiguration::Configuration}
-            #   for more details.
-            #
-            #   Configuration for the billing provider. The structure of this object is specific
-            #   to the billing provider.
-            #
-            #   @param aws_customer_account_id [String] AWS Marketplace only. The buyer's 12 digit AWS account ID. Must be sent together
-            #
-            #   @param aws_license_arn [String] AWS Marketplace only. The ARN of the buyer's AWS License Manager license for thi
           end
 
           # The method to use for delivering invoices to this customer.
@@ -2600,9 +2570,8 @@ module MetronomeSDK
         #   Configuration for the billing provider. The structure of this object is specific
         #   to the billing provider.
         #
-        #   @return [MetronomeSDK::Models::ContractV2::CustomerBillingProviderConfiguration::Configuration]
-        required :configuration,
-                 -> { MetronomeSDK::ContractV2::CustomerBillingProviderConfiguration::Configuration }
+        #   @return [Hash{Symbol=>Object}]
+        required :configuration, MetronomeSDK::Internal::Type::HashOf[MetronomeSDK::Internal::Type::Unknown]
 
         # @!attribute customer_id
         #
@@ -2651,7 +2620,7 @@ module MetronomeSDK
         #
         #   @param billing_provider [Symbol, MetronomeSDK::Models::ContractV2::CustomerBillingProviderConfiguration::BillingProvider] The billing provider set for this configuration.
         #
-        #   @param configuration [MetronomeSDK::Models::ContractV2::CustomerBillingProviderConfiguration::Configuration] Configuration for the billing provider. The structure of this object is specific
+        #   @param configuration [Hash{Symbol=>Object}] Configuration for the billing provider. The structure of this object is specific
         #
         #   @param customer_id [String]
         #
@@ -2681,35 +2650,6 @@ module MetronomeSDK
 
           # @!method self.values
           #   @return [Array<Symbol>]
-        end
-
-        # @see MetronomeSDK::Models::ContractV2::CustomerBillingProviderConfiguration#configuration
-        class Configuration < MetronomeSDK::Internal::Type::BaseModel
-          # @!attribute aws_customer_account_id
-          #   AWS Marketplace only. The buyer's 12 digit AWS account ID. Must be sent together
-          #   with `aws_license_arn`.
-          #
-          #   @return [String, nil]
-          optional :aws_customer_account_id, String
-
-          # @!attribute aws_license_arn
-          #   AWS Marketplace only. The ARN of the buyer's AWS License Manager license for
-          #   this purchase. Must be sent together with `aws_customer_account_id`.
-          #
-          #   @return [String, nil]
-          optional :aws_license_arn, String
-
-          # @!method initialize(aws_customer_account_id: nil, aws_license_arn: nil)
-          #   Some parameter documentations has been truncated, see
-          #   {MetronomeSDK::Models::ContractV2::CustomerBillingProviderConfiguration::Configuration}
-          #   for more details.
-          #
-          #   Configuration for the billing provider. The structure of this object is specific
-          #   to the billing provider.
-          #
-          #   @param aws_customer_account_id [String] AWS Marketplace only. The buyer's 12 digit AWS account ID. Must be sent together
-          #
-          #   @param aws_license_arn [String] AWS Marketplace only. The ARN of the buyer's AWS License Manager license for thi
         end
 
         # The method to use for delivering invoices to this customer.
@@ -4426,6 +4366,16 @@ module MetronomeSDK
         #   @return [String, nil]
         optional :name, String
 
+        # @!attribute paid_quantity
+        #
+        #   @return [Float, nil]
+        optional :paid_quantity, Float
+
+        # @!attribute payment_gate_config
+        #
+        #   @return [MetronomeSDK::Models::ContractV2::Subscription::PaymentGateConfig, nil]
+        optional :payment_gate_config, -> { MetronomeSDK::ContractV2::Subscription::PaymentGateConfig }
+
         # @!attribute product_custom_fields
         #   Custom fields from the subscription product referenced by
         #   `subscription_rate.product`. These are distinct from the subscription instance's
@@ -4439,7 +4389,12 @@ module MetronomeSDK
         #   @return [MetronomeSDK::Models::ContractV2::Subscription::SeatConfig, nil]
         optional :seat_config, -> { MetronomeSDK::ContractV2::Subscription::SeatConfig }
 
-        # @!method initialize(billing_periods:, collection_schedule:, created_at:, proration:, quantity_management_mode:, quantity_schedule:, starting_at:, subscription_rate:, id: nil, billing_cycle_config: nil, custom_credit_type_id: nil, custom_fields: nil, description: nil, ending_before: nil, fiat_credit_type_id: nil, name: nil, product_custom_fields: nil, seat_config: nil)
+        # @!attribute status
+        #
+        #   @return [Symbol, MetronomeSDK::Models::ContractV2::Subscription::Status, nil]
+        optional :status, enum: -> { MetronomeSDK::ContractV2::Subscription::Status }
+
+        # @!method initialize(billing_periods:, collection_schedule:, created_at:, proration:, quantity_management_mode:, quantity_schedule:, starting_at:, subscription_rate:, id: nil, billing_cycle_config: nil, custom_credit_type_id: nil, custom_fields: nil, description: nil, ending_before: nil, fiat_credit_type_id: nil, name: nil, paid_quantity: nil, payment_gate_config: nil, product_custom_fields: nil, seat_config: nil, status: nil)
         #   Some parameter documentations has been truncated, see
         #   {MetronomeSDK::Models::ContractV2::Subscription} for more details.
         #
@@ -4475,9 +4430,15 @@ module MetronomeSDK
         #
         #   @param name [String]
         #
+        #   @param paid_quantity [Float]
+        #
+        #   @param payment_gate_config [MetronomeSDK::Models::ContractV2::Subscription::PaymentGateConfig]
+        #
         #   @param product_custom_fields [Hash{Symbol=>String}] Custom fields from the subscription product referenced by `subscription_rate.pro
         #
         #   @param seat_config [MetronomeSDK::Models::ContractV2::Subscription::SeatConfig]
+        #
+        #   @param status [Symbol, MetronomeSDK::Models::ContractV2::Subscription::Status]
 
         # @see MetronomeSDK::Models::ContractV2::Subscription#billing_periods
         class BillingPeriods < MetronomeSDK::Internal::Type::BaseModel
@@ -4775,6 +4736,52 @@ module MetronomeSDK
           end
         end
 
+        # @see MetronomeSDK::Models::ContractV2::Subscription#payment_gate_config
+        class PaymentGateConfig < MetronomeSDK::Internal::Type::BaseModel
+          # @!attribute payment_gate_type
+          #   Successful Stripe payment gates access to the subscription.
+          #
+          #   @return [Symbol, MetronomeSDK::Models::ContractV2::Subscription::PaymentGateConfig::PaymentGateType]
+          required :payment_gate_type,
+                   enum: -> { MetronomeSDK::ContractV2::Subscription::PaymentGateConfig::PaymentGateType }
+
+          # @!attribute tax_type
+          #   Determines whether Stripe calculates tax for the payment-gated subscription.
+          #
+          #   @return [Symbol, MetronomeSDK::Models::ContractV2::Subscription::PaymentGateConfig::TaxType, nil]
+          optional :tax_type, enum: -> { MetronomeSDK::ContractV2::Subscription::PaymentGateConfig::TaxType }
+
+          # @!method initialize(payment_gate_type:, tax_type: nil)
+          #   @param payment_gate_type [Symbol, MetronomeSDK::Models::ContractV2::Subscription::PaymentGateConfig::PaymentGateType] Successful Stripe payment gates access to the subscription.
+          #
+          #   @param tax_type [Symbol, MetronomeSDK::Models::ContractV2::Subscription::PaymentGateConfig::TaxType] Determines whether Stripe calculates tax for the payment-gated subscription.
+
+          # Successful Stripe payment gates access to the subscription.
+          #
+          # @see MetronomeSDK::Models::ContractV2::Subscription::PaymentGateConfig#payment_gate_type
+          module PaymentGateType
+            extend MetronomeSDK::Internal::Type::Enum
+
+            STRIPE = :STRIPE
+
+            # @!method self.values
+            #   @return [Array<Symbol>]
+          end
+
+          # Determines whether Stripe calculates tax for the payment-gated subscription.
+          #
+          # @see MetronomeSDK::Models::ContractV2::Subscription::PaymentGateConfig#tax_type
+          module TaxType
+            extend MetronomeSDK::Internal::Type::Enum
+
+            NONE = :NONE
+            STRIPE = :STRIPE
+
+            # @!method self.values
+            #   @return [Array<Symbol>]
+          end
+        end
+
         # @see MetronomeSDK::Models::ContractV2::Subscription#seat_config
         class SeatConfig < MetronomeSDK::Internal::Type::BaseModel
           # @!attribute seat_group_key
@@ -4793,6 +4800,20 @@ module MetronomeSDK
           #   {MetronomeSDK::Models::ContractV2::Subscription::SeatConfig} for more details.
           #
           #   @param seat_group_key [String] The property name, sent on usage events, that identifies the seat ID associated
+        end
+
+        # @see MetronomeSDK::Models::ContractV2::Subscription#status
+        module Status
+          extend MetronomeSDK::Internal::Type::Enum
+
+          NOT_STARTED = :NOT_STARTED
+          INCOMPLETE = :INCOMPLETE
+          ACTIVE = :ACTIVE
+          UNPAID = :UNPAID
+          ENDED = :ENDED
+
+          # @!method self.values
+          #   @return [Array<Symbol>]
         end
       end
     end

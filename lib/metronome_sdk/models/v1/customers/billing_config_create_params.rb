@@ -30,8 +30,9 @@ module MetronomeSDK
           # @!attribute aws_customer_account_id
           #   @deprecated
           #
-          #   Deprecated and ignored by the server. The customer ID comes from
-          #   `billing_provider_customer_id`.
+          #   Deprecated. Ignored and not stored by the server. Plans don't support AWS
+          #   Concurrent Agreements and don't take an AWS account ID or a License ARN. To send
+          #   them, use the `setCustomerBillingProviderConfigurations` endpoint on contracts.
           #
           #   @return [String, nil]
           optional :aws_customer_account_id, String
@@ -73,7 +74,7 @@ module MetronomeSDK
           #
           #   @param billing_provider_customer_id [String] The customer ID in the billing provider's system. For Azure, this is the subscri
           #
-          #   @param aws_customer_account_id [String] Deprecated and ignored by the server. The customer ID comes from `billing_provid
+          #   @param aws_customer_account_id [String] Deprecated. Ignored and not stored by the server. Plans don't support AWS Concur
           #
           #   @param aws_customer_id [String] Deprecated and ignored by the server. The customer ID comes from `billing_provid
           #

@@ -1745,7 +1745,7 @@ module MetronomeSDK
             id: String,
             archived_at: Time?,
             billing_provider: MetronomeSDK::Models::ContractV2::BillingProviderConfigurationSchedule::BillingProviderConfiguration::billing_provider,
-            configuration: MetronomeSDK::ContractV2::BillingProviderConfigurationSchedule::BillingProviderConfiguration::Configuration,
+            configuration: ::Hash[Symbol, top],
             customer_id: String,
             delivery_method: MetronomeSDK::Models::ContractV2::BillingProviderConfigurationSchedule::BillingProviderConfiguration::delivery_method,
             delivery_method_configuration: ::Hash[Symbol, top],
@@ -1760,7 +1760,7 @@ module MetronomeSDK
 
           attr_accessor billing_provider: MetronomeSDK::Models::ContractV2::BillingProviderConfigurationSchedule::BillingProviderConfiguration::billing_provider
 
-          attr_accessor configuration: MetronomeSDK::ContractV2::BillingProviderConfigurationSchedule::BillingProviderConfiguration::Configuration
+          attr_accessor configuration: ::Hash[Symbol, top]
 
           attr_accessor customer_id: String
 
@@ -1780,7 +1780,7 @@ module MetronomeSDK
             id: String,
             archived_at: Time?,
             billing_provider: MetronomeSDK::Models::ContractV2::BillingProviderConfigurationSchedule::BillingProviderConfiguration::billing_provider,
-            configuration: MetronomeSDK::ContractV2::BillingProviderConfigurationSchedule::BillingProviderConfiguration::Configuration,
+            configuration: ::Hash[Symbol, top],
             customer_id: String,
             delivery_method: MetronomeSDK::Models::ContractV2::BillingProviderConfigurationSchedule::BillingProviderConfiguration::delivery_method,
             delivery_method_configuration: ::Hash[Symbol, top],
@@ -1792,7 +1792,7 @@ module MetronomeSDK
             id: String,
             archived_at: Time?,
             billing_provider: MetronomeSDK::Models::ContractV2::BillingProviderConfigurationSchedule::BillingProviderConfiguration::billing_provider,
-            configuration: MetronomeSDK::ContractV2::BillingProviderConfigurationSchedule::BillingProviderConfiguration::Configuration,
+            configuration: ::Hash[Symbol, top],
             customer_id: String,
             delivery_method: MetronomeSDK::Models::ContractV2::BillingProviderConfigurationSchedule::BillingProviderConfiguration::delivery_method,
             delivery_method_configuration: ::Hash[Symbol, top],
@@ -1825,29 +1825,6 @@ module MetronomeSDK
             METRONOME: :metronome
 
             def self?.values: -> ::Array[MetronomeSDK::Models::ContractV2::BillingProviderConfigurationSchedule::BillingProviderConfiguration::billing_provider]
-          end
-
-          type configuration =
-            { aws_customer_account_id: String, aws_license_arn: String }
-
-          class Configuration < MetronomeSDK::Internal::Type::BaseModel
-            attr_reader aws_customer_account_id: String?
-
-            def aws_customer_account_id=: (String) -> String
-
-            attr_reader aws_license_arn: String?
-
-            def aws_license_arn=: (String) -> String
-
-            def initialize: (
-              ?aws_customer_account_id: String,
-              ?aws_license_arn: String
-            ) -> void
-
-            def to_hash: -> {
-              aws_customer_account_id: String,
-              aws_license_arn: String
-            }
           end
 
           type delivery_method =
@@ -2537,7 +2514,7 @@ module MetronomeSDK
           id: String,
           archived_at: Time?,
           billing_provider: MetronomeSDK::Models::ContractV2::CustomerBillingProviderConfiguration::billing_provider,
-          configuration: MetronomeSDK::ContractV2::CustomerBillingProviderConfiguration::Configuration,
+          configuration: ::Hash[Symbol, top],
           customer_id: String,
           delivery_method: MetronomeSDK::Models::ContractV2::CustomerBillingProviderConfiguration::delivery_method,
           delivery_method_configuration: ::Hash[Symbol, top],
@@ -2552,7 +2529,7 @@ module MetronomeSDK
 
         attr_accessor billing_provider: MetronomeSDK::Models::ContractV2::CustomerBillingProviderConfiguration::billing_provider
 
-        attr_accessor configuration: MetronomeSDK::ContractV2::CustomerBillingProviderConfiguration::Configuration
+        attr_accessor configuration: ::Hash[Symbol, top]
 
         attr_accessor customer_id: String
 
@@ -2572,7 +2549,7 @@ module MetronomeSDK
           id: String,
           archived_at: Time?,
           billing_provider: MetronomeSDK::Models::ContractV2::CustomerBillingProviderConfiguration::billing_provider,
-          configuration: MetronomeSDK::ContractV2::CustomerBillingProviderConfiguration::Configuration,
+          configuration: ::Hash[Symbol, top],
           customer_id: String,
           delivery_method: MetronomeSDK::Models::ContractV2::CustomerBillingProviderConfiguration::delivery_method,
           delivery_method_configuration: ::Hash[Symbol, top],
@@ -2584,7 +2561,7 @@ module MetronomeSDK
           id: String,
           archived_at: Time?,
           billing_provider: MetronomeSDK::Models::ContractV2::CustomerBillingProviderConfiguration::billing_provider,
-          configuration: MetronomeSDK::ContractV2::CustomerBillingProviderConfiguration::Configuration,
+          configuration: ::Hash[Symbol, top],
           customer_id: String,
           delivery_method: MetronomeSDK::Models::ContractV2::CustomerBillingProviderConfiguration::delivery_method,
           delivery_method_configuration: ::Hash[Symbol, top],
@@ -2617,29 +2594,6 @@ module MetronomeSDK
           METRONOME: :metronome
 
           def self?.values: -> ::Array[MetronomeSDK::Models::ContractV2::CustomerBillingProviderConfiguration::billing_provider]
-        end
-
-        type configuration =
-          { aws_customer_account_id: String, aws_license_arn: String }
-
-        class Configuration < MetronomeSDK::Internal::Type::BaseModel
-          attr_reader aws_customer_account_id: String?
-
-          def aws_customer_account_id=: (String) -> String
-
-          attr_reader aws_license_arn: String?
-
-          def aws_license_arn=: (String) -> String
-
-          def initialize: (
-            ?aws_customer_account_id: String,
-            ?aws_license_arn: String
-          ) -> void
-
-          def to_hash: -> {
-            aws_customer_account_id: String,
-            aws_license_arn: String
-          }
         end
 
         type delivery_method = :direct_to_billing_provider | :aws_sqs | :aws_sns
@@ -4093,8 +4047,11 @@ module MetronomeSDK
           ending_before: Time,
           fiat_credit_type_id: String,
           name: String,
+          paid_quantity: Float,
+          payment_gate_config: MetronomeSDK::ContractV2::Subscription::PaymentGateConfig,
           product_custom_fields: ::Hash[Symbol, String],
-          seat_config: MetronomeSDK::ContractV2::Subscription::SeatConfig
+          seat_config: MetronomeSDK::ContractV2::Subscription::SeatConfig,
+          status: MetronomeSDK::Models::ContractV2::Subscription::status
         }
 
       class Subscription < MetronomeSDK::Internal::Type::BaseModel
@@ -4148,6 +4105,16 @@ module MetronomeSDK
 
         def name=: (String) -> String
 
+        attr_reader paid_quantity: Float?
+
+        def paid_quantity=: (Float) -> Float
+
+        attr_reader payment_gate_config: MetronomeSDK::ContractV2::Subscription::PaymentGateConfig?
+
+        def payment_gate_config=: (
+          MetronomeSDK::ContractV2::Subscription::PaymentGateConfig
+        ) -> MetronomeSDK::ContractV2::Subscription::PaymentGateConfig
+
         attr_reader product_custom_fields: ::Hash[Symbol, String]?
 
         def product_custom_fields=: (
@@ -4159,6 +4126,12 @@ module MetronomeSDK
         def seat_config=: (
           MetronomeSDK::ContractV2::Subscription::SeatConfig
         ) -> MetronomeSDK::ContractV2::Subscription::SeatConfig
+
+        attr_reader status: MetronomeSDK::Models::ContractV2::Subscription::status?
+
+        def status=: (
+          MetronomeSDK::Models::ContractV2::Subscription::status
+        ) -> MetronomeSDK::Models::ContractV2::Subscription::status
 
         def initialize: (
           billing_periods: MetronomeSDK::ContractV2::Subscription::BillingPeriods,
@@ -4177,8 +4150,11 @@ module MetronomeSDK
           ?ending_before: Time,
           ?fiat_credit_type_id: String,
           ?name: String,
+          ?paid_quantity: Float,
+          ?payment_gate_config: MetronomeSDK::ContractV2::Subscription::PaymentGateConfig,
           ?product_custom_fields: ::Hash[Symbol, String],
-          ?seat_config: MetronomeSDK::ContractV2::Subscription::SeatConfig
+          ?seat_config: MetronomeSDK::ContractV2::Subscription::SeatConfig,
+          ?status: MetronomeSDK::Models::ContractV2::Subscription::status
         ) -> void
 
         def to_hash: -> {
@@ -4198,8 +4174,11 @@ module MetronomeSDK
           ending_before: Time,
           fiat_credit_type_id: String,
           name: String,
+          paid_quantity: Float,
+          payment_gate_config: MetronomeSDK::ContractV2::Subscription::PaymentGateConfig,
           product_custom_fields: ::Hash[Symbol, String],
-          seat_config: MetronomeSDK::ContractV2::Subscription::SeatConfig
+          seat_config: MetronomeSDK::ContractV2::Subscription::SeatConfig,
+          status: MetronomeSDK::Models::ContractV2::Subscription::status
         }
 
         type billing_periods =
@@ -4483,6 +4462,53 @@ module MetronomeSDK
           end
         end
 
+        type payment_gate_config =
+          {
+            payment_gate_type: MetronomeSDK::Models::ContractV2::Subscription::PaymentGateConfig::payment_gate_type,
+            tax_type: MetronomeSDK::Models::ContractV2::Subscription::PaymentGateConfig::tax_type
+          }
+
+        class PaymentGateConfig < MetronomeSDK::Internal::Type::BaseModel
+          attr_accessor payment_gate_type: MetronomeSDK::Models::ContractV2::Subscription::PaymentGateConfig::payment_gate_type
+
+          attr_reader tax_type: MetronomeSDK::Models::ContractV2::Subscription::PaymentGateConfig::tax_type?
+
+          def tax_type=: (
+            MetronomeSDK::Models::ContractV2::Subscription::PaymentGateConfig::tax_type
+          ) -> MetronomeSDK::Models::ContractV2::Subscription::PaymentGateConfig::tax_type
+
+          def initialize: (
+            payment_gate_type: MetronomeSDK::Models::ContractV2::Subscription::PaymentGateConfig::payment_gate_type,
+            ?tax_type: MetronomeSDK::Models::ContractV2::Subscription::PaymentGateConfig::tax_type
+          ) -> void
+
+          def to_hash: -> {
+            payment_gate_type: MetronomeSDK::Models::ContractV2::Subscription::PaymentGateConfig::payment_gate_type,
+            tax_type: MetronomeSDK::Models::ContractV2::Subscription::PaymentGateConfig::tax_type
+          }
+
+          type payment_gate_type = :STRIPE
+
+          module PaymentGateType
+            extend MetronomeSDK::Internal::Type::Enum
+
+            STRIPE: :STRIPE
+
+            def self?.values: -> ::Array[MetronomeSDK::Models::ContractV2::Subscription::PaymentGateConfig::payment_gate_type]
+          end
+
+          type tax_type = :NONE | :STRIPE
+
+          module TaxType
+            extend MetronomeSDK::Internal::Type::Enum
+
+            NONE: :NONE
+            STRIPE: :STRIPE
+
+            def self?.values: -> ::Array[MetronomeSDK::Models::ContractV2::Subscription::PaymentGateConfig::tax_type]
+          end
+        end
+
         type seat_config = { seat_group_key: String }
 
         class SeatConfig < MetronomeSDK::Internal::Type::BaseModel
@@ -4491,6 +4517,20 @@ module MetronomeSDK
           def initialize: (seat_group_key: String) -> void
 
           def to_hash: -> { seat_group_key: String }
+        end
+
+        type status = :NOT_STARTED | :INCOMPLETE | :ACTIVE | :UNPAID | :ENDED
+
+        module Status
+          extend MetronomeSDK::Internal::Type::Enum
+
+          NOT_STARTED: :NOT_STARTED
+          INCOMPLETE: :INCOMPLETE
+          ACTIVE: :ACTIVE
+          UNPAID: :UNPAID
+          ENDED: :ENDED
+
+          def self?.values: -> ::Array[MetronomeSDK::Models::ContractV2::Subscription::status]
         end
       end
     end

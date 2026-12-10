@@ -18,8 +18,11 @@ module MetronomeSDK
         ending_before: Time,
         fiat_credit_type_id: String,
         name: String,
+        paid_quantity: Float,
+        payment_gate_config: MetronomeSDK::Subscription::PaymentGateConfig,
         product_custom_fields: ::Hash[Symbol, String],
-        seat_config: MetronomeSDK::Subscription::SeatConfig
+        seat_config: MetronomeSDK::Subscription::SeatConfig,
+        status: MetronomeSDK::Models::Subscription::status
       }
 
     class Subscription < MetronomeSDK::Internal::Type::BaseModel
@@ -73,6 +76,16 @@ module MetronomeSDK
 
       def name=: (String) -> String
 
+      attr_reader paid_quantity: Float?
+
+      def paid_quantity=: (Float) -> Float
+
+      attr_reader payment_gate_config: MetronomeSDK::Subscription::PaymentGateConfig?
+
+      def payment_gate_config=: (
+        MetronomeSDK::Subscription::PaymentGateConfig
+      ) -> MetronomeSDK::Subscription::PaymentGateConfig
+
       attr_reader product_custom_fields: ::Hash[Symbol, String]?
 
       def product_custom_fields=: (
@@ -84,6 +97,12 @@ module MetronomeSDK
       def seat_config=: (
         MetronomeSDK::Subscription::SeatConfig
       ) -> MetronomeSDK::Subscription::SeatConfig
+
+      attr_reader status: MetronomeSDK::Models::Subscription::status?
+
+      def status=: (
+        MetronomeSDK::Models::Subscription::status
+      ) -> MetronomeSDK::Models::Subscription::status
 
       def initialize: (
         billing_periods: MetronomeSDK::Subscription::BillingPeriods,
@@ -102,8 +121,11 @@ module MetronomeSDK
         ?ending_before: Time,
         ?fiat_credit_type_id: String,
         ?name: String,
+        ?paid_quantity: Float,
+        ?payment_gate_config: MetronomeSDK::Subscription::PaymentGateConfig,
         ?product_custom_fields: ::Hash[Symbol, String],
-        ?seat_config: MetronomeSDK::Subscription::SeatConfig
+        ?seat_config: MetronomeSDK::Subscription::SeatConfig,
+        ?status: MetronomeSDK::Models::Subscription::status
       ) -> void
 
       def to_hash: -> {
@@ -123,8 +145,11 @@ module MetronomeSDK
         ending_before: Time,
         fiat_credit_type_id: String,
         name: String,
+        paid_quantity: Float,
+        payment_gate_config: MetronomeSDK::Subscription::PaymentGateConfig,
         product_custom_fields: ::Hash[Symbol, String],
-        seat_config: MetronomeSDK::Subscription::SeatConfig
+        seat_config: MetronomeSDK::Subscription::SeatConfig,
+        status: MetronomeSDK::Models::Subscription::status
       }
 
       type billing_periods =
@@ -408,6 +433,53 @@ module MetronomeSDK
         end
       end
 
+      type payment_gate_config =
+        {
+          payment_gate_type: MetronomeSDK::Models::Subscription::PaymentGateConfig::payment_gate_type,
+          tax_type: MetronomeSDK::Models::Subscription::PaymentGateConfig::tax_type
+        }
+
+      class PaymentGateConfig < MetronomeSDK::Internal::Type::BaseModel
+        attr_accessor payment_gate_type: MetronomeSDK::Models::Subscription::PaymentGateConfig::payment_gate_type
+
+        attr_reader tax_type: MetronomeSDK::Models::Subscription::PaymentGateConfig::tax_type?
+
+        def tax_type=: (
+          MetronomeSDK::Models::Subscription::PaymentGateConfig::tax_type
+        ) -> MetronomeSDK::Models::Subscription::PaymentGateConfig::tax_type
+
+        def initialize: (
+          payment_gate_type: MetronomeSDK::Models::Subscription::PaymentGateConfig::payment_gate_type,
+          ?tax_type: MetronomeSDK::Models::Subscription::PaymentGateConfig::tax_type
+        ) -> void
+
+        def to_hash: -> {
+          payment_gate_type: MetronomeSDK::Models::Subscription::PaymentGateConfig::payment_gate_type,
+          tax_type: MetronomeSDK::Models::Subscription::PaymentGateConfig::tax_type
+        }
+
+        type payment_gate_type = :STRIPE
+
+        module PaymentGateType
+          extend MetronomeSDK::Internal::Type::Enum
+
+          STRIPE: :STRIPE
+
+          def self?.values: -> ::Array[MetronomeSDK::Models::Subscription::PaymentGateConfig::payment_gate_type]
+        end
+
+        type tax_type = :NONE | :STRIPE
+
+        module TaxType
+          extend MetronomeSDK::Internal::Type::Enum
+
+          NONE: :NONE
+          STRIPE: :STRIPE
+
+          def self?.values: -> ::Array[MetronomeSDK::Models::Subscription::PaymentGateConfig::tax_type]
+        end
+      end
+
       type seat_config = { seat_group_key: String }
 
       class SeatConfig < MetronomeSDK::Internal::Type::BaseModel
@@ -416,6 +488,20 @@ module MetronomeSDK
         def initialize: (seat_group_key: String) -> void
 
         def to_hash: -> { seat_group_key: String }
+      end
+
+      type status = :NOT_STARTED | :INCOMPLETE | :ACTIVE | :UNPAID | :ENDED
+
+      module Status
+        extend MetronomeSDK::Internal::Type::Enum
+
+        NOT_STARTED: :NOT_STARTED
+        INCOMPLETE: :INCOMPLETE
+        ACTIVE: :ACTIVE
+        UNPAID: :UNPAID
+        ENDED: :ENDED
+
+        def self?.values: -> ::Array[MetronomeSDK::Models::Subscription::status]
       end
     end
   end

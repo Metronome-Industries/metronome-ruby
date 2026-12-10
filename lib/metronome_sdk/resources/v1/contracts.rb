@@ -650,6 +650,29 @@ module MetronomeSDK
           )
         end
 
+        # Get the current payment and invoice status for a payment-gated subscription.
+        #
+        # @overload get_subscription_status(contract_id:, customer_id:, subscription_id:, request_options: {})
+        #
+        # @param contract_id [String]
+        # @param customer_id [String]
+        # @param subscription_id [String]
+        # @param request_options [MetronomeSDK::RequestOptions, Hash{Symbol=>Object}, nil]
+        #
+        # @return [MetronomeSDK::Models::V1::ContractGetSubscriptionStatusResponse]
+        #
+        # @see MetronomeSDK::Models::V1::ContractGetSubscriptionStatusParams
+        def get_subscription_status(params)
+          parsed, options = MetronomeSDK::V1::ContractGetSubscriptionStatusParams.dump_request(params)
+          @client.request(
+            method: :post,
+            path: "v1/subscriptions/getStatus",
+            body: parsed,
+            model: MetronomeSDK::Models::V1::ContractGetSubscriptionStatusResponse,
+            options: options
+          )
+        end
+
         # Some parameter documentations has been truncated, see
         # {MetronomeSDK::Models::V1::ContractListBalancesParams} for more details.
         #

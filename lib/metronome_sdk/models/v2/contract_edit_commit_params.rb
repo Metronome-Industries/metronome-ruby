@@ -239,6 +239,15 @@ module MetronomeSDK
           optional :add_schedule_items,
                    -> { MetronomeSDK::Internal::Type::ArrayOf[MetronomeSDK::V2::ContractEditCommitParams::InvoiceSchedule::AddScheduleItem] }
 
+          # @!attribute quantity_to_fiat_conversion_rate
+          #   Updated fiat minor units (for example, USD cents) charged per unused native
+          #   unit. Omit to retain the current rate when editing quantity or dates. Only
+          #   supported for quantity postpaid commits; omit invoice item amounts, quantities,
+          #   and unit prices.
+          #
+          #   @return [Float, nil]
+          optional :quantity_to_fiat_conversion_rate, Float
+
           # @!attribute remove_schedule_items
           #
           #   @return [Array<MetronomeSDK::Models::V2::ContractEditCommitParams::InvoiceSchedule::RemoveScheduleItem>, nil]
@@ -251,9 +260,17 @@ module MetronomeSDK
           optional :update_schedule_items,
                    -> { MetronomeSDK::Internal::Type::ArrayOf[MetronomeSDK::V2::ContractEditCommitParams::InvoiceSchedule::UpdateScheduleItem] }
 
-          # @!method initialize(add_schedule_items: nil, remove_schedule_items: nil, update_schedule_items: nil)
+          # @!method initialize(add_schedule_items: nil, quantity_to_fiat_conversion_rate: nil, remove_schedule_items: nil, update_schedule_items: nil)
+          #   Some parameter documentations has been truncated, see
+          #   {MetronomeSDK::Models::V2::ContractEditCommitParams::InvoiceSchedule} for more
+          #   details.
+          #
           #   @param add_schedule_items [Array<MetronomeSDK::Models::V2::ContractEditCommitParams::InvoiceSchedule::AddScheduleItem>]
+          #
+          #   @param quantity_to_fiat_conversion_rate [Float] Updated fiat minor units (for example, USD cents) charged per unused native unit
+          #
           #   @param remove_schedule_items [Array<MetronomeSDK::Models::V2::ContractEditCommitParams::InvoiceSchedule::RemoveScheduleItem>]
+          #
           #   @param update_schedule_items [Array<MetronomeSDK::Models::V2::ContractEditCommitParams::InvoiceSchedule::UpdateScheduleItem>]
 
           class AddScheduleItem < MetronomeSDK::Internal::Type::BaseModel
