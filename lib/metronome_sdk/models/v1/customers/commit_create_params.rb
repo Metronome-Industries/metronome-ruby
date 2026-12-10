@@ -277,6 +277,16 @@ module MetronomeSDK
             #   @return [Boolean, nil]
             optional :do_not_invoice, MetronomeSDK::Internal::Type::Boolean
 
+            # @!attribute quantity_to_fiat_conversion_rate
+            #   Positive conversion rate from unused quantity units to the invoice currency.
+            #   Must be greater than zero; zero-rate postpaid settlement is not supported.
+            #   Required when adding quantity postpaid commits. Specify invoice amount or both
+            #   unit_price and quantity; the invoice total must equal access quantity times this
+            #   rate.
+            #
+            #   @return [Float, nil]
+            optional :quantity_to_fiat_conversion_rate, Float
+
             # @!attribute recurring_schedule
             #   Enter the unit price and quantity for the charge or instead only send the
             #   amount. If amount is sent, the unit price is assumed to be the amount and
@@ -293,7 +303,7 @@ module MetronomeSDK
             optional :schedule_items,
                      -> { MetronomeSDK::Internal::Type::ArrayOf[MetronomeSDK::V1::Customers::CommitCreateParams::InvoiceSchedule::ScheduleItem] }
 
-            # @!method initialize(credit_type_id: nil, do_not_invoice: nil, recurring_schedule: nil, schedule_items: nil)
+            # @!method initialize(credit_type_id: nil, do_not_invoice: nil, quantity_to_fiat_conversion_rate: nil, recurring_schedule: nil, schedule_items: nil)
             #   Some parameter documentations has been truncated, see
             #   {MetronomeSDK::Models::V1::Customers::CommitCreateParams::InvoiceSchedule} for
             #   more details.
@@ -306,6 +316,8 @@ module MetronomeSDK
             #   @param credit_type_id [String] Defaults to USD (cents) if not passed.
             #
             #   @param do_not_invoice [Boolean] This field is only applicable to commit invoice schedules. If true, this schedul
+            #
+            #   @param quantity_to_fiat_conversion_rate [Float] Positive conversion rate from unused quantity units to the invoice currency. Mus
             #
             #   @param recurring_schedule [MetronomeSDK::Models::V1::Customers::CommitCreateParams::InvoiceSchedule::RecurringSchedule] Enter the unit price and quantity for the charge or instead only send the amount
             #

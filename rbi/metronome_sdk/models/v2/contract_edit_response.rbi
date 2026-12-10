@@ -1269,6 +1269,14 @@ module MetronomeSDK
                 sig { params(do_not_invoice: T::Boolean).void }
                 attr_writer :do_not_invoice
 
+                # Fiat minor units (for example, USD cents) charged per unused native unit of a
+                # quantity-based postpaid commit.
+                sig { returns(T.nilable(Float)) }
+                attr_reader :quantity_to_fiat_conversion_rate
+
+                sig { params(quantity_to_fiat_conversion_rate: Float).void }
+                attr_writer :quantity_to_fiat_conversion_rate
+
                 sig do
                   returns(
                     T.nilable(
@@ -1295,6 +1303,7 @@ module MetronomeSDK
                   params(
                     credit_type: MetronomeSDK::CreditTypeData::OrHash,
                     do_not_invoice: T::Boolean,
+                    quantity_to_fiat_conversion_rate: Float,
                     schedule_items:
                       T::Array[
                         MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddCommit::InvoiceSchedule::ScheduleItem::OrHash
@@ -1305,6 +1314,9 @@ module MetronomeSDK
                   credit_type: nil,
                   # If true, this schedule will not generate an invoice.
                   do_not_invoice: nil,
+                  # Fiat minor units (for example, USD cents) charged per unused native unit of a
+                  # quantity-based postpaid commit.
+                  quantity_to_fiat_conversion_rate: nil,
                   schedule_items: nil
                 )
                 end
@@ -1314,6 +1326,7 @@ module MetronomeSDK
                     {
                       credit_type: MetronomeSDK::CreditTypeData,
                       do_not_invoice: T::Boolean,
+                      quantity_to_fiat_conversion_rate: Float,
                       schedule_items:
                         T::Array[
                           MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddCommit::InvoiceSchedule::ScheduleItem
@@ -5252,6 +5265,29 @@ module MetronomeSDK
               sig { params(name: String).void }
               attr_writer :name
 
+              sig { returns(T.nilable(Float)) }
+              attr_reader :paid_quantity
+
+              sig { params(paid_quantity: Float).void }
+              attr_writer :paid_quantity
+
+              sig do
+                returns(
+                  T.nilable(
+                    MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription::PaymentGateConfig
+                  )
+                )
+              end
+              attr_reader :payment_gate_config
+
+              sig do
+                params(
+                  payment_gate_config:
+                    MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription::PaymentGateConfig::OrHash
+                ).void
+              end
+              attr_writer :payment_gate_config
+
               # Custom fields from the subscription product referenced by
               # `subscription_rate.product`. These are distinct from the subscription instance's
               # `custom_fields`.
@@ -5281,6 +5317,23 @@ module MetronomeSDK
               attr_writer :seat_config
 
               sig do
+                returns(
+                  T.nilable(
+                    MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription::Status::TaggedSymbol
+                  )
+                )
+              end
+              attr_reader :status
+
+              sig do
+                params(
+                  status:
+                    MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription::Status::OrSymbol
+                ).void
+              end
+              attr_writer :status
+
+              sig do
                 params(
                   billing_periods:
                     MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription::BillingPeriods::OrHash,
@@ -5307,9 +5360,14 @@ module MetronomeSDK
                   ending_before: Time,
                   fiat_credit_type_id: String,
                   name: String,
+                  paid_quantity: Float,
+                  payment_gate_config:
+                    MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription::PaymentGateConfig::OrHash,
                   product_custom_fields: T::Hash[Symbol, String],
                   seat_config:
-                    MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription::SeatConfig::OrHash
+                    MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription::SeatConfig::OrHash,
+                  status:
+                    MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription::Status::OrSymbol
                 ).returns(T.attached_class)
               end
               def self.new(
@@ -5344,11 +5402,14 @@ module MetronomeSDK
                 ending_before: nil,
                 fiat_credit_type_id: nil,
                 name: nil,
+                paid_quantity: nil,
+                payment_gate_config: nil,
                 # Custom fields from the subscription product referenced by
                 # `subscription_rate.product`. These are distinct from the subscription instance's
                 # `custom_fields`.
                 product_custom_fields: nil,
-                seat_config: nil
+                seat_config: nil,
+                status: nil
               )
               end
 
@@ -5380,9 +5441,14 @@ module MetronomeSDK
                     ending_before: Time,
                     fiat_credit_type_id: String,
                     name: String,
+                    paid_quantity: Float,
+                    payment_gate_config:
+                      MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription::PaymentGateConfig,
                     product_custom_fields: T::Hash[Symbol, String],
                     seat_config:
-                      MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription::SeatConfig
+                      MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription::SeatConfig,
+                    status:
+                      MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription::Status::TaggedSymbol
                   }
                 )
               end
@@ -6091,6 +6157,136 @@ module MetronomeSDK
                 end
               end
 
+              class PaymentGateConfig < MetronomeSDK::Internal::Type::BaseModel
+                OrHash =
+                  T.type_alias do
+                    T.any(
+                      MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription::PaymentGateConfig,
+                      MetronomeSDK::Internal::AnyHash
+                    )
+                  end
+
+                # Successful Stripe payment gates access to the subscription.
+                sig do
+                  returns(
+                    MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription::PaymentGateConfig::PaymentGateType::TaggedSymbol
+                  )
+                end
+                attr_accessor :payment_gate_type
+
+                # Determines whether Stripe calculates tax for the payment-gated subscription.
+                sig do
+                  returns(
+                    T.nilable(
+                      MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription::PaymentGateConfig::TaxType::TaggedSymbol
+                    )
+                  )
+                end
+                attr_reader :tax_type
+
+                sig do
+                  params(
+                    tax_type:
+                      MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription::PaymentGateConfig::TaxType::OrSymbol
+                  ).void
+                end
+                attr_writer :tax_type
+
+                sig do
+                  params(
+                    payment_gate_type:
+                      MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription::PaymentGateConfig::PaymentGateType::OrSymbol,
+                    tax_type:
+                      MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription::PaymentGateConfig::TaxType::OrSymbol
+                  ).returns(T.attached_class)
+                end
+                def self.new(
+                  # Successful Stripe payment gates access to the subscription.
+                  payment_gate_type:,
+                  # Determines whether Stripe calculates tax for the payment-gated subscription.
+                  tax_type: nil
+                )
+                end
+
+                sig do
+                  override.returns(
+                    {
+                      payment_gate_type:
+                        MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription::PaymentGateConfig::PaymentGateType::TaggedSymbol,
+                      tax_type:
+                        MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription::PaymentGateConfig::TaxType::TaggedSymbol
+                    }
+                  )
+                end
+                def to_hash
+                end
+
+                # Successful Stripe payment gates access to the subscription.
+                module PaymentGateType
+                  extend MetronomeSDK::Internal::Type::Enum
+
+                  TaggedSymbol =
+                    T.type_alias do
+                      T.all(
+                        Symbol,
+                        MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription::PaymentGateConfig::PaymentGateType
+                      )
+                    end
+                  OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+                  STRIPE =
+                    T.let(
+                      :STRIPE,
+                      MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription::PaymentGateConfig::PaymentGateType::TaggedSymbol
+                    )
+
+                  sig do
+                    override.returns(
+                      T::Array[
+                        MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription::PaymentGateConfig::PaymentGateType::TaggedSymbol
+                      ]
+                    )
+                  end
+                  def self.values
+                  end
+                end
+
+                # Determines whether Stripe calculates tax for the payment-gated subscription.
+                module TaxType
+                  extend MetronomeSDK::Internal::Type::Enum
+
+                  TaggedSymbol =
+                    T.type_alias do
+                      T.all(
+                        Symbol,
+                        MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription::PaymentGateConfig::TaxType
+                      )
+                    end
+                  OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+                  NONE =
+                    T.let(
+                      :NONE,
+                      MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription::PaymentGateConfig::TaxType::TaggedSymbol
+                    )
+                  STRIPE =
+                    T.let(
+                      :STRIPE,
+                      MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription::PaymentGateConfig::TaxType::TaggedSymbol
+                    )
+
+                  sig do
+                    override.returns(
+                      T::Array[
+                        MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription::PaymentGateConfig::TaxType::TaggedSymbol
+                      ]
+                    )
+                  end
+                  def self.values
+                  end
+                end
+              end
+
               class SeatConfig < MetronomeSDK::Internal::Type::BaseModel
                 OrHash =
                   T.type_alias do
@@ -6123,6 +6319,55 @@ module MetronomeSDK
 
                 sig { override.returns({ seat_group_key: String }) }
                 def to_hash
+                end
+              end
+
+              module Status
+                extend MetronomeSDK::Internal::Type::Enum
+
+                TaggedSymbol =
+                  T.type_alias do
+                    T.all(
+                      Symbol,
+                      MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription::Status
+                    )
+                  end
+                OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+                NOT_STARTED =
+                  T.let(
+                    :NOT_STARTED,
+                    MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription::Status::TaggedSymbol
+                  )
+                INCOMPLETE =
+                  T.let(
+                    :INCOMPLETE,
+                    MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription::Status::TaggedSymbol
+                  )
+                ACTIVE =
+                  T.let(
+                    :ACTIVE,
+                    MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription::Status::TaggedSymbol
+                  )
+                UNPAID =
+                  T.let(
+                    :UNPAID,
+                    MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription::Status::TaggedSymbol
+                  )
+                ENDED =
+                  T.let(
+                    :ENDED,
+                    MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription::Status::TaggedSymbol
+                  )
+
+                sig do
+                  override.returns(
+                    T::Array[
+                      MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription::Status::TaggedSymbol
+                    ]
+                  )
+                end
+                def self.values
                 end
               end
             end
@@ -6767,6 +7012,14 @@ module MetronomeSDK
                 end
                 attr_writer :add_schedule_items
 
+                # Updated fiat minor units (for example, USD cents) charged per unused native unit
+                # of a quantity-based postpaid commit.
+                sig { returns(T.nilable(Float)) }
+                attr_reader :quantity_to_fiat_conversion_rate
+
+                sig { params(quantity_to_fiat_conversion_rate: Float).void }
+                attr_writer :quantity_to_fiat_conversion_rate
+
                 sig do
                   returns(
                     T.nilable(
@@ -6815,6 +7068,7 @@ module MetronomeSDK
                       T::Array[
                         MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::UpdateCommit::InvoiceSchedule::AddScheduleItem::OrHash
                       ],
+                    quantity_to_fiat_conversion_rate: Float,
                     remove_schedule_items:
                       T::Array[
                         MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::UpdateCommit::InvoiceSchedule::RemoveScheduleItem::OrHash
@@ -6827,6 +7081,9 @@ module MetronomeSDK
                 end
                 def self.new(
                   add_schedule_items: nil,
+                  # Updated fiat minor units (for example, USD cents) charged per unused native unit
+                  # of a quantity-based postpaid commit.
+                  quantity_to_fiat_conversion_rate: nil,
                   remove_schedule_items: nil,
                   update_schedule_items: nil
                 )
@@ -6839,6 +7096,7 @@ module MetronomeSDK
                         T::Array[
                           MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::UpdateCommit::InvoiceSchedule::AddScheduleItem
                         ],
+                      quantity_to_fiat_conversion_rate: Float,
                       remove_schedule_items:
                         T::Array[
                           MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::UpdateCommit::InvoiceSchedule::RemoveScheduleItem
@@ -7627,6 +7885,16 @@ module MetronomeSDK
                 sig { params(do_not_invoice: T::Boolean).void }
                 attr_writer :do_not_invoice
 
+                # Positive conversion rate from unused quantity units to the invoice currency.
+                # Required when adding quantity postpaid commits. Specify invoice amount or both
+                # unit_price and quantity; the invoice total must equal access quantity times this
+                # rate.
+                sig { returns(T.nilable(Float)) }
+                attr_reader :quantity_to_fiat_conversion_rate
+
+                sig { params(quantity_to_fiat_conversion_rate: Float).void }
+                attr_writer :quantity_to_fiat_conversion_rate
+
                 # Enter the unit price and quantity for the charge or instead only send the
                 # amount. If amount is sent, the unit price is assumed to be the amount and
                 # quantity is inferred to be 1.
@@ -7674,6 +7942,7 @@ module MetronomeSDK
                   params(
                     credit_type_id: String,
                     do_not_invoice: T::Boolean,
+                    quantity_to_fiat_conversion_rate: Float,
                     recurring_schedule:
                       MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::UpdateDiscount::Schedule::RecurringSchedule::OrHash,
                     schedule_items:
@@ -7688,6 +7957,11 @@ module MetronomeSDK
                   # This field is only applicable to commit invoice schedules. If true, this
                   # schedule will not generate an invoice.
                   do_not_invoice: nil,
+                  # Positive conversion rate from unused quantity units to the invoice currency.
+                  # Required when adding quantity postpaid commits. Specify invoice amount or both
+                  # unit_price and quantity; the invoice total must equal access quantity times this
+                  # rate.
+                  quantity_to_fiat_conversion_rate: nil,
                   # Enter the unit price and quantity for the charge or instead only send the
                   # amount. If amount is sent, the unit price is assumed to be the amount and
                   # quantity is inferred to be 1.
@@ -7702,6 +7976,7 @@ module MetronomeSDK
                     {
                       credit_type_id: String,
                       do_not_invoice: T::Boolean,
+                      quantity_to_fiat_conversion_rate: Float,
                       recurring_schedule:
                         MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::UpdateDiscount::Schedule::RecurringSchedule,
                       schedule_items:
@@ -9650,6 +9925,14 @@ module MetronomeSDK
                 end
                 attr_writer :add_schedule_items
 
+                # Updated fiat minor units (for example, USD cents) charged per unused native unit
+                # of a quantity-based postpaid commit.
+                sig { returns(T.nilable(Float)) }
+                attr_reader :quantity_to_fiat_conversion_rate
+
+                sig { params(quantity_to_fiat_conversion_rate: Float).void }
+                attr_writer :quantity_to_fiat_conversion_rate
+
                 sig do
                   returns(
                     T.nilable(
@@ -9698,6 +9981,7 @@ module MetronomeSDK
                       T::Array[
                         MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::UpdateScheduledCharge::InvoiceSchedule::AddScheduleItem::OrHash
                       ],
+                    quantity_to_fiat_conversion_rate: Float,
                     remove_schedule_items:
                       T::Array[
                         MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::UpdateScheduledCharge::InvoiceSchedule::RemoveScheduleItem::OrHash
@@ -9710,6 +9994,9 @@ module MetronomeSDK
                 end
                 def self.new(
                   add_schedule_items: nil,
+                  # Updated fiat minor units (for example, USD cents) charged per unused native unit
+                  # of a quantity-based postpaid commit.
+                  quantity_to_fiat_conversion_rate: nil,
                   remove_schedule_items: nil,
                   update_schedule_items: nil
                 )
@@ -9722,6 +10009,7 @@ module MetronomeSDK
                         T::Array[
                           MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::UpdateScheduledCharge::InvoiceSchedule::AddScheduleItem
                         ],
+                      quantity_to_fiat_conversion_rate: Float,
                       remove_schedule_items:
                         T::Array[
                           MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::UpdateScheduledCharge::InvoiceSchedule::RemoveScheduleItem

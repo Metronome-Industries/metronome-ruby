@@ -606,6 +606,7 @@ module MetronomeSDK
             {
               credit_type_id: String,
               do_not_invoice: bool,
+              quantity_to_fiat_conversion_rate: Float,
               recurring_schedule: MetronomeSDK::V1::ContractCreateParams::Commit::InvoiceSchedule::RecurringSchedule,
               schedule_items: ::Array[MetronomeSDK::V1::ContractCreateParams::Commit::InvoiceSchedule::ScheduleItem]
             }
@@ -618,6 +619,10 @@ module MetronomeSDK
             attr_reader do_not_invoice: bool?
 
             def do_not_invoice=: (bool) -> bool
+
+            attr_reader quantity_to_fiat_conversion_rate: Float?
+
+            def quantity_to_fiat_conversion_rate=: (Float) -> Float
 
             attr_reader recurring_schedule: MetronomeSDK::V1::ContractCreateParams::Commit::InvoiceSchedule::RecurringSchedule?
 
@@ -634,6 +639,7 @@ module MetronomeSDK
             def initialize: (
               ?credit_type_id: String,
               ?do_not_invoice: bool,
+              ?quantity_to_fiat_conversion_rate: Float,
               ?recurring_schedule: MetronomeSDK::V1::ContractCreateParams::Commit::InvoiceSchedule::RecurringSchedule,
               ?schedule_items: ::Array[MetronomeSDK::V1::ContractCreateParams::Commit::InvoiceSchedule::ScheduleItem]
             ) -> void
@@ -641,6 +647,7 @@ module MetronomeSDK
             def to_hash: -> {
               credit_type_id: String,
               do_not_invoice: bool,
+              quantity_to_fiat_conversion_rate: Float,
               recurring_schedule: MetronomeSDK::V1::ContractCreateParams::Commit::InvoiceSchedule::RecurringSchedule,
               schedule_items: ::Array[MetronomeSDK::V1::ContractCreateParams::Commit::InvoiceSchedule::ScheduleItem]
             }
@@ -1013,6 +1020,7 @@ module MetronomeSDK
             {
               credit_type_id: String,
               do_not_invoice: bool,
+              quantity_to_fiat_conversion_rate: Float,
               recurring_schedule: MetronomeSDK::V1::ContractCreateParams::Discount::Schedule::RecurringSchedule,
               schedule_items: ::Array[MetronomeSDK::V1::ContractCreateParams::Discount::Schedule::ScheduleItem]
             }
@@ -1025,6 +1033,10 @@ module MetronomeSDK
             attr_reader do_not_invoice: bool?
 
             def do_not_invoice=: (bool) -> bool
+
+            attr_reader quantity_to_fiat_conversion_rate: Float?
+
+            def quantity_to_fiat_conversion_rate=: (Float) -> Float
 
             attr_reader recurring_schedule: MetronomeSDK::V1::ContractCreateParams::Discount::Schedule::RecurringSchedule?
 
@@ -1041,6 +1053,7 @@ module MetronomeSDK
             def initialize: (
               ?credit_type_id: String,
               ?do_not_invoice: bool,
+              ?quantity_to_fiat_conversion_rate: Float,
               ?recurring_schedule: MetronomeSDK::V1::ContractCreateParams::Discount::Schedule::RecurringSchedule,
               ?schedule_items: ::Array[MetronomeSDK::V1::ContractCreateParams::Discount::Schedule::ScheduleItem]
             ) -> void
@@ -1048,6 +1061,7 @@ module MetronomeSDK
             def to_hash: -> {
               credit_type_id: String,
               do_not_invoice: bool,
+              quantity_to_fiat_conversion_rate: Float,
               recurring_schedule: MetronomeSDK::V1::ContractCreateParams::Discount::Schedule::RecurringSchedule,
               schedule_items: ::Array[MetronomeSDK::V1::ContractCreateParams::Discount::Schedule::ScheduleItem]
             }
@@ -1628,6 +1642,7 @@ module MetronomeSDK
             modify_recurring_credits: ::Array[MetronomeSDK::V1::ContractCreateParams::PackageCustomizations::ModifyRecurringCredit],
             modify_subscriptions: ::Array[MetronomeSDK::V1::ContractCreateParams::PackageCustomizations::ModifySubscription],
             modify_usage_statement_schedule: MetronomeSDK::V1::ContractCreateParams::PackageCustomizations::ModifyUsageStatementSchedule,
+            set_billing_provider_configuration: MetronomeSDK::V1::ContractCreateParams::PackageCustomizations::SetBillingProviderConfiguration,
             set_prepaid_balance_threshold_configuration: MetronomeSDK::PrepaidBalanceThresholdConfiguration,
             set_spend_threshold_configuration: MetronomeSDK::SpendThresholdConfiguration
           }
@@ -1705,6 +1720,12 @@ module MetronomeSDK
             MetronomeSDK::V1::ContractCreateParams::PackageCustomizations::ModifyUsageStatementSchedule
           ) -> MetronomeSDK::V1::ContractCreateParams::PackageCustomizations::ModifyUsageStatementSchedule
 
+          attr_reader set_billing_provider_configuration: MetronomeSDK::V1::ContractCreateParams::PackageCustomizations::SetBillingProviderConfiguration?
+
+          def set_billing_provider_configuration=: (
+            MetronomeSDK::V1::ContractCreateParams::PackageCustomizations::SetBillingProviderConfiguration
+          ) -> MetronomeSDK::V1::ContractCreateParams::PackageCustomizations::SetBillingProviderConfiguration
+
           attr_reader set_prepaid_balance_threshold_configuration: MetronomeSDK::PrepaidBalanceThresholdConfiguration?
 
           def set_prepaid_balance_threshold_configuration=: (
@@ -1730,6 +1751,7 @@ module MetronomeSDK
             ?modify_recurring_credits: ::Array[MetronomeSDK::V1::ContractCreateParams::PackageCustomizations::ModifyRecurringCredit],
             ?modify_subscriptions: ::Array[MetronomeSDK::V1::ContractCreateParams::PackageCustomizations::ModifySubscription],
             ?modify_usage_statement_schedule: MetronomeSDK::V1::ContractCreateParams::PackageCustomizations::ModifyUsageStatementSchedule,
+            ?set_billing_provider_configuration: MetronomeSDK::V1::ContractCreateParams::PackageCustomizations::SetBillingProviderConfiguration,
             ?set_prepaid_balance_threshold_configuration: MetronomeSDK::PrepaidBalanceThresholdConfiguration,
             ?set_spend_threshold_configuration: MetronomeSDK::SpendThresholdConfiguration
           ) -> void
@@ -1747,6 +1769,7 @@ module MetronomeSDK
             modify_recurring_credits: ::Array[MetronomeSDK::V1::ContractCreateParams::PackageCustomizations::ModifyRecurringCredit],
             modify_subscriptions: ::Array[MetronomeSDK::V1::ContractCreateParams::PackageCustomizations::ModifySubscription],
             modify_usage_statement_schedule: MetronomeSDK::V1::ContractCreateParams::PackageCustomizations::ModifyUsageStatementSchedule,
+            set_billing_provider_configuration: MetronomeSDK::V1::ContractCreateParams::PackageCustomizations::SetBillingProviderConfiguration,
             set_prepaid_balance_threshold_configuration: MetronomeSDK::PrepaidBalanceThresholdConfiguration,
             set_spend_threshold_configuration: MetronomeSDK::SpendThresholdConfiguration
           }
@@ -1980,6 +2003,7 @@ module MetronomeSDK
               {
                 credit_type_id: String,
                 do_not_invoice: bool,
+                quantity_to_fiat_conversion_rate: Float,
                 recurring_schedule: MetronomeSDK::V1::ContractCreateParams::PackageCustomizations::AddCommit::InvoiceSchedule::RecurringSchedule,
                 schedule_items: ::Array[MetronomeSDK::V1::ContractCreateParams::PackageCustomizations::AddCommit::InvoiceSchedule::ScheduleItem]
               }
@@ -1992,6 +2016,10 @@ module MetronomeSDK
               attr_reader do_not_invoice: bool?
 
               def do_not_invoice=: (bool) -> bool
+
+              attr_reader quantity_to_fiat_conversion_rate: Float?
+
+              def quantity_to_fiat_conversion_rate=: (Float) -> Float
 
               attr_reader recurring_schedule: MetronomeSDK::V1::ContractCreateParams::PackageCustomizations::AddCommit::InvoiceSchedule::RecurringSchedule?
 
@@ -2008,6 +2036,7 @@ module MetronomeSDK
               def initialize: (
                 ?credit_type_id: String,
                 ?do_not_invoice: bool,
+                ?quantity_to_fiat_conversion_rate: Float,
                 ?recurring_schedule: MetronomeSDK::V1::ContractCreateParams::PackageCustomizations::AddCommit::InvoiceSchedule::RecurringSchedule,
                 ?schedule_items: ::Array[MetronomeSDK::V1::ContractCreateParams::PackageCustomizations::AddCommit::InvoiceSchedule::ScheduleItem]
               ) -> void
@@ -2015,6 +2044,7 @@ module MetronomeSDK
               def to_hash: -> {
                 credit_type_id: String,
                 do_not_invoice: bool,
+                quantity_to_fiat_conversion_rate: Float,
                 recurring_schedule: MetronomeSDK::V1::ContractCreateParams::PackageCustomizations::AddCommit::InvoiceSchedule::RecurringSchedule,
                 schedule_items: ::Array[MetronomeSDK::V1::ContractCreateParams::PackageCustomizations::AddCommit::InvoiceSchedule::ScheduleItem]
               }
@@ -3111,6 +3141,7 @@ module MetronomeSDK
             type subscription_config =
               {
                 apply_seat_increase_config: MetronomeSDK::V1::ContractCreateParams::PackageCustomizations::AddRecurringCommit::SubscriptionConfig::ApplySeatIncreaseConfig,
+                access_policy: MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::AddRecurringCommit::SubscriptionConfig::access_policy,
                 allocation: MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::AddRecurringCommit::SubscriptionConfig::allocation,
                 subscription_id: String,
                 template_subscription_alias: String,
@@ -3119,6 +3150,12 @@ module MetronomeSDK
 
             class SubscriptionConfig < MetronomeSDK::Internal::Type::BaseModel
               attr_accessor apply_seat_increase_config: MetronomeSDK::V1::ContractCreateParams::PackageCustomizations::AddRecurringCommit::SubscriptionConfig::ApplySeatIncreaseConfig
+
+              attr_reader access_policy: MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::AddRecurringCommit::SubscriptionConfig::access_policy?
+
+              def access_policy=: (
+                MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::AddRecurringCommit::SubscriptionConfig::access_policy
+              ) -> MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::AddRecurringCommit::SubscriptionConfig::access_policy
 
               attr_reader allocation: MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::AddRecurringCommit::SubscriptionConfig::allocation?
 
@@ -3140,6 +3177,7 @@ module MetronomeSDK
 
               def initialize: (
                 apply_seat_increase_config: MetronomeSDK::V1::ContractCreateParams::PackageCustomizations::AddRecurringCommit::SubscriptionConfig::ApplySeatIncreaseConfig,
+                ?access_policy: MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::AddRecurringCommit::SubscriptionConfig::access_policy,
                 ?allocation: MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::AddRecurringCommit::SubscriptionConfig::allocation,
                 ?subscription_id: String,
                 ?template_subscription_alias: String,
@@ -3148,6 +3186,7 @@ module MetronomeSDK
 
               def to_hash: -> {
                 apply_seat_increase_config: MetronomeSDK::V1::ContractCreateParams::PackageCustomizations::AddRecurringCommit::SubscriptionConfig::ApplySeatIncreaseConfig,
+                access_policy: MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::AddRecurringCommit::SubscriptionConfig::access_policy,
                 allocation: MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::AddRecurringCommit::SubscriptionConfig::allocation,
                 subscription_id: String,
                 template_subscription_alias: String,
@@ -3162,6 +3201,18 @@ module MetronomeSDK
                 def initialize: (is_prorated: bool) -> void
 
                 def to_hash: -> { is_prorated: bool }
+              end
+
+              type access_policy =
+                :BILLING_PERIOD_PAID | :INITIAL_BILLING_PERIOD_PAID_ONLY
+
+              module AccessPolicy
+                extend MetronomeSDK::Internal::Type::Enum
+
+                BILLING_PERIOD_PAID: :BILLING_PERIOD_PAID
+                INITIAL_BILLING_PERIOD_PAID_ONLY: :INITIAL_BILLING_PERIOD_PAID_ONLY
+
+                def self?.values: -> ::Array[MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::AddRecurringCommit::SubscriptionConfig::access_policy]
               end
 
               type allocation = :INDIVIDUAL | :POOLED
@@ -3524,6 +3575,7 @@ module MetronomeSDK
             type subscription_config =
               {
                 apply_seat_increase_config: MetronomeSDK::V1::ContractCreateParams::PackageCustomizations::AddRecurringCredit::SubscriptionConfig::ApplySeatIncreaseConfig,
+                access_policy: MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::AddRecurringCredit::SubscriptionConfig::access_policy,
                 allocation: MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::AddRecurringCredit::SubscriptionConfig::allocation,
                 subscription_id: String,
                 template_subscription_alias: String,
@@ -3532,6 +3584,12 @@ module MetronomeSDK
 
             class SubscriptionConfig < MetronomeSDK::Internal::Type::BaseModel
               attr_accessor apply_seat_increase_config: MetronomeSDK::V1::ContractCreateParams::PackageCustomizations::AddRecurringCredit::SubscriptionConfig::ApplySeatIncreaseConfig
+
+              attr_reader access_policy: MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::AddRecurringCredit::SubscriptionConfig::access_policy?
+
+              def access_policy=: (
+                MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::AddRecurringCredit::SubscriptionConfig::access_policy
+              ) -> MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::AddRecurringCredit::SubscriptionConfig::access_policy
 
               attr_reader allocation: MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::AddRecurringCredit::SubscriptionConfig::allocation?
 
@@ -3553,6 +3611,7 @@ module MetronomeSDK
 
               def initialize: (
                 apply_seat_increase_config: MetronomeSDK::V1::ContractCreateParams::PackageCustomizations::AddRecurringCredit::SubscriptionConfig::ApplySeatIncreaseConfig,
+                ?access_policy: MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::AddRecurringCredit::SubscriptionConfig::access_policy,
                 ?allocation: MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::AddRecurringCredit::SubscriptionConfig::allocation,
                 ?subscription_id: String,
                 ?template_subscription_alias: String,
@@ -3561,6 +3620,7 @@ module MetronomeSDK
 
               def to_hash: -> {
                 apply_seat_increase_config: MetronomeSDK::V1::ContractCreateParams::PackageCustomizations::AddRecurringCredit::SubscriptionConfig::ApplySeatIncreaseConfig,
+                access_policy: MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::AddRecurringCredit::SubscriptionConfig::access_policy,
                 allocation: MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::AddRecurringCredit::SubscriptionConfig::allocation,
                 subscription_id: String,
                 template_subscription_alias: String,
@@ -3575,6 +3635,18 @@ module MetronomeSDK
                 def initialize: (is_prorated: bool) -> void
 
                 def to_hash: -> { is_prorated: bool }
+              end
+
+              type access_policy =
+                :BILLING_PERIOD_PAID | :INITIAL_BILLING_PERIOD_PAID_ONLY
+
+              module AccessPolicy
+                extend MetronomeSDK::Internal::Type::Enum
+
+                BILLING_PERIOD_PAID: :BILLING_PERIOD_PAID
+                INITIAL_BILLING_PERIOD_PAID_ONLY: :INITIAL_BILLING_PERIOD_PAID_ONLY
+
+                def self?.values: -> ::Array[MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::AddRecurringCredit::SubscriptionConfig::access_policy]
               end
 
               type allocation = :INDIVIDUAL | :POOLED
@@ -3638,6 +3710,7 @@ module MetronomeSDK
               {
                 credit_type_id: String,
                 do_not_invoice: bool,
+                quantity_to_fiat_conversion_rate: Float,
                 recurring_schedule: MetronomeSDK::V1::ContractCreateParams::PackageCustomizations::AddScheduledCharge::Schedule::RecurringSchedule,
                 schedule_items: ::Array[MetronomeSDK::V1::ContractCreateParams::PackageCustomizations::AddScheduledCharge::Schedule::ScheduleItem]
               }
@@ -3650,6 +3723,10 @@ module MetronomeSDK
               attr_reader do_not_invoice: bool?
 
               def do_not_invoice=: (bool) -> bool
+
+              attr_reader quantity_to_fiat_conversion_rate: Float?
+
+              def quantity_to_fiat_conversion_rate=: (Float) -> Float
 
               attr_reader recurring_schedule: MetronomeSDK::V1::ContractCreateParams::PackageCustomizations::AddScheduledCharge::Schedule::RecurringSchedule?
 
@@ -3666,6 +3743,7 @@ module MetronomeSDK
               def initialize: (
                 ?credit_type_id: String,
                 ?do_not_invoice: bool,
+                ?quantity_to_fiat_conversion_rate: Float,
                 ?recurring_schedule: MetronomeSDK::V1::ContractCreateParams::PackageCustomizations::AddScheduledCharge::Schedule::RecurringSchedule,
                 ?schedule_items: ::Array[MetronomeSDK::V1::ContractCreateParams::PackageCustomizations::AddScheduledCharge::Schedule::ScheduleItem]
               ) -> void
@@ -3673,6 +3751,7 @@ module MetronomeSDK
               def to_hash: -> {
                 credit_type_id: String,
                 do_not_invoice: bool,
+                quantity_to_fiat_conversion_rate: Float,
                 recurring_schedule: MetronomeSDK::V1::ContractCreateParams::PackageCustomizations::AddScheduledCharge::Schedule::RecurringSchedule,
                 schedule_items: ::Array[MetronomeSDK::V1::ContractCreateParams::PackageCustomizations::AddScheduledCharge::Schedule::ScheduleItem]
               }
@@ -3912,6 +3991,7 @@ module MetronomeSDK
               ending_before: Time,
               initial_quantity: Float,
               name: String,
+              payment_gate_config: MetronomeSDK::V1::ContractCreateParams::PackageCustomizations::AddSubscription::PaymentGateConfig,
               quantity_management_mode: MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::AddSubscription::quantity_management_mode,
               seat_config: MetronomeSDK::V1::ContractCreateParams::PackageCustomizations::AddSubscription::SeatConfig,
               starting_at: Time,
@@ -3953,6 +4033,12 @@ module MetronomeSDK
 
             def name=: (String) -> String
 
+            attr_reader payment_gate_config: MetronomeSDK::V1::ContractCreateParams::PackageCustomizations::AddSubscription::PaymentGateConfig?
+
+            def payment_gate_config=: (
+              MetronomeSDK::V1::ContractCreateParams::PackageCustomizations::AddSubscription::PaymentGateConfig
+            ) -> MetronomeSDK::V1::ContractCreateParams::PackageCustomizations::AddSubscription::PaymentGateConfig
+
             attr_reader quantity_management_mode: MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::AddSubscription::quantity_management_mode?
 
             def quantity_management_mode=: (
@@ -3983,6 +4069,7 @@ module MetronomeSDK
               ?ending_before: Time,
               ?initial_quantity: Float,
               ?name: String,
+              ?payment_gate_config: MetronomeSDK::V1::ContractCreateParams::PackageCustomizations::AddSubscription::PaymentGateConfig,
               ?quantity_management_mode: MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::AddSubscription::quantity_management_mode,
               ?seat_config: MetronomeSDK::V1::ContractCreateParams::PackageCustomizations::AddSubscription::SeatConfig,
               ?starting_at: Time,
@@ -3999,6 +4086,7 @@ module MetronomeSDK
               ending_before: Time,
               initial_quantity: Float,
               name: String,
+              payment_gate_config: MetronomeSDK::V1::ContractCreateParams::PackageCustomizations::AddSubscription::PaymentGateConfig,
               quantity_management_mode: MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::AddSubscription::quantity_management_mode,
               seat_config: MetronomeSDK::V1::ContractCreateParams::PackageCustomizations::AddSubscription::SeatConfig,
               starting_at: Time,
@@ -4175,6 +4263,53 @@ module MetronomeSDK
               end
             end
 
+            type payment_gate_config =
+              {
+                payment_gate_type: MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::AddSubscription::PaymentGateConfig::payment_gate_type,
+                tax_type: MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::AddSubscription::PaymentGateConfig::tax_type
+              }
+
+            class PaymentGateConfig < MetronomeSDK::Internal::Type::BaseModel
+              attr_accessor payment_gate_type: MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::AddSubscription::PaymentGateConfig::payment_gate_type
+
+              attr_reader tax_type: MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::AddSubscription::PaymentGateConfig::tax_type?
+
+              def tax_type=: (
+                MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::AddSubscription::PaymentGateConfig::tax_type
+              ) -> MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::AddSubscription::PaymentGateConfig::tax_type
+
+              def initialize: (
+                payment_gate_type: MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::AddSubscription::PaymentGateConfig::payment_gate_type,
+                ?tax_type: MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::AddSubscription::PaymentGateConfig::tax_type
+              ) -> void
+
+              def to_hash: -> {
+                payment_gate_type: MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::AddSubscription::PaymentGateConfig::payment_gate_type,
+                tax_type: MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::AddSubscription::PaymentGateConfig::tax_type
+              }
+
+              type payment_gate_type = :STRIPE
+
+              module PaymentGateType
+                extend MetronomeSDK::Internal::Type::Enum
+
+                STRIPE: :STRIPE
+
+                def self?.values: -> ::Array[MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::AddSubscription::PaymentGateConfig::payment_gate_type]
+              end
+
+              type tax_type = :NONE | :STRIPE
+
+              module TaxType
+                extend MetronomeSDK::Internal::Type::Enum
+
+                NONE: :NONE
+                STRIPE: :STRIPE
+
+                def self?.values: -> ::Array[MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::AddSubscription::PaymentGateConfig::tax_type]
+              end
+            end
+
             type quantity_management_mode = :SEAT_BASED | :QUANTITY_ONLY
 
             module QuantityManagementMode
@@ -4318,6 +4453,73 @@ module MetronomeSDK
             def initialize: (?billing_anchor_date: Time) -> void
 
             def to_hash: -> { billing_anchor_date: Time }
+          end
+
+          type set_billing_provider_configuration =
+            {
+              billing_provider: MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::SetBillingProviderConfiguration::billing_provider,
+              billing_provider_configuration_id: String?,
+              delivery_method: MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::SetBillingProviderConfiguration::delivery_method
+            }
+
+          class SetBillingProviderConfiguration < MetronomeSDK::Internal::Type::BaseModel
+            attr_reader billing_provider: MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::SetBillingProviderConfiguration::billing_provider?
+
+            def billing_provider=: (
+              MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::SetBillingProviderConfiguration::billing_provider
+            ) -> MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::SetBillingProviderConfiguration::billing_provider
+
+            attr_accessor billing_provider_configuration_id: String?
+
+            attr_reader delivery_method: MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::SetBillingProviderConfiguration::delivery_method?
+
+            def delivery_method=: (
+              MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::SetBillingProviderConfiguration::delivery_method
+            ) -> MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::SetBillingProviderConfiguration::delivery_method
+
+            def initialize: (
+              ?billing_provider: MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::SetBillingProviderConfiguration::billing_provider,
+              ?billing_provider_configuration_id: String?,
+              ?delivery_method: MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::SetBillingProviderConfiguration::delivery_method
+            ) -> void
+
+            def to_hash: -> {
+              billing_provider: MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::SetBillingProviderConfiguration::billing_provider,
+              billing_provider_configuration_id: String?,
+              delivery_method: MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::SetBillingProviderConfiguration::delivery_method
+            }
+
+            type billing_provider =
+              :aws_marketplace
+              | :azure_marketplace
+              | :gcp_marketplace
+              | :stripe
+              | :netsuite
+
+            module BillingProvider
+              extend MetronomeSDK::Internal::Type::Enum
+
+              AWS_MARKETPLACE: :aws_marketplace
+              AZURE_MARKETPLACE: :azure_marketplace
+              GCP_MARKETPLACE: :gcp_marketplace
+              STRIPE: :stripe
+              NETSUITE: :netsuite
+
+              def self?.values: -> ::Array[MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::SetBillingProviderConfiguration::billing_provider]
+            end
+
+            type delivery_method =
+              :direct_to_billing_provider | :aws_sqs | :aws_sns
+
+            module DeliveryMethod
+              extend MetronomeSDK::Internal::Type::Enum
+
+              DIRECT_TO_BILLING_PROVIDER: :direct_to_billing_provider
+              AWS_SQS: :aws_sqs
+              AWS_SNS: :aws_sns
+
+              def self?.values: -> ::Array[MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::SetBillingProviderConfiguration::delivery_method]
+            end
           end
         end
 
@@ -4797,6 +4999,7 @@ module MetronomeSDK
             {
               apply_seat_increase_config: MetronomeSDK::V1::ContractCreateParams::RecurringCommit::SubscriptionConfig::ApplySeatIncreaseConfig,
               subscription_id: String,
+              access_policy: MetronomeSDK::Models::V1::ContractCreateParams::RecurringCommit::SubscriptionConfig::access_policy,
               allocation: MetronomeSDK::Models::V1::ContractCreateParams::RecurringCommit::SubscriptionConfig::allocation
             }
 
@@ -4804,6 +5007,12 @@ module MetronomeSDK
             attr_accessor apply_seat_increase_config: MetronomeSDK::V1::ContractCreateParams::RecurringCommit::SubscriptionConfig::ApplySeatIncreaseConfig
 
             attr_accessor subscription_id: String
+
+            attr_reader access_policy: MetronomeSDK::Models::V1::ContractCreateParams::RecurringCommit::SubscriptionConfig::access_policy?
+
+            def access_policy=: (
+              MetronomeSDK::Models::V1::ContractCreateParams::RecurringCommit::SubscriptionConfig::access_policy
+            ) -> MetronomeSDK::Models::V1::ContractCreateParams::RecurringCommit::SubscriptionConfig::access_policy
 
             attr_reader allocation: MetronomeSDK::Models::V1::ContractCreateParams::RecurringCommit::SubscriptionConfig::allocation?
 
@@ -4814,12 +5023,14 @@ module MetronomeSDK
             def initialize: (
               apply_seat_increase_config: MetronomeSDK::V1::ContractCreateParams::RecurringCommit::SubscriptionConfig::ApplySeatIncreaseConfig,
               subscription_id: String,
+              ?access_policy: MetronomeSDK::Models::V1::ContractCreateParams::RecurringCommit::SubscriptionConfig::access_policy,
               ?allocation: MetronomeSDK::Models::V1::ContractCreateParams::RecurringCommit::SubscriptionConfig::allocation
             ) -> void
 
             def to_hash: -> {
               apply_seat_increase_config: MetronomeSDK::V1::ContractCreateParams::RecurringCommit::SubscriptionConfig::ApplySeatIncreaseConfig,
               subscription_id: String,
+              access_policy: MetronomeSDK::Models::V1::ContractCreateParams::RecurringCommit::SubscriptionConfig::access_policy,
               allocation: MetronomeSDK::Models::V1::ContractCreateParams::RecurringCommit::SubscriptionConfig::allocation
             }
 
@@ -4831,6 +5042,18 @@ module MetronomeSDK
               def initialize: (is_prorated: bool) -> void
 
               def to_hash: -> { is_prorated: bool }
+            end
+
+            type access_policy =
+              :BILLING_PERIOD_PAID | :INITIAL_BILLING_PERIOD_PAID_ONLY
+
+            module AccessPolicy
+              extend MetronomeSDK::Internal::Type::Enum
+
+              BILLING_PERIOD_PAID: :BILLING_PERIOD_PAID
+              INITIAL_BILLING_PERIOD_PAID_ONLY: :INITIAL_BILLING_PERIOD_PAID_ONLY
+
+              def self?.values: -> ::Array[MetronomeSDK::Models::V1::ContractCreateParams::RecurringCommit::SubscriptionConfig::access_policy]
             end
 
             type allocation = :INDIVIDUAL | :POOLED
@@ -5194,6 +5417,7 @@ module MetronomeSDK
             {
               apply_seat_increase_config: MetronomeSDK::V1::ContractCreateParams::RecurringCredit::SubscriptionConfig::ApplySeatIncreaseConfig,
               subscription_id: String,
+              access_policy: MetronomeSDK::Models::V1::ContractCreateParams::RecurringCredit::SubscriptionConfig::access_policy,
               allocation: MetronomeSDK::Models::V1::ContractCreateParams::RecurringCredit::SubscriptionConfig::allocation
             }
 
@@ -5201,6 +5425,12 @@ module MetronomeSDK
             attr_accessor apply_seat_increase_config: MetronomeSDK::V1::ContractCreateParams::RecurringCredit::SubscriptionConfig::ApplySeatIncreaseConfig
 
             attr_accessor subscription_id: String
+
+            attr_reader access_policy: MetronomeSDK::Models::V1::ContractCreateParams::RecurringCredit::SubscriptionConfig::access_policy?
+
+            def access_policy=: (
+              MetronomeSDK::Models::V1::ContractCreateParams::RecurringCredit::SubscriptionConfig::access_policy
+            ) -> MetronomeSDK::Models::V1::ContractCreateParams::RecurringCredit::SubscriptionConfig::access_policy
 
             attr_reader allocation: MetronomeSDK::Models::V1::ContractCreateParams::RecurringCredit::SubscriptionConfig::allocation?
 
@@ -5211,12 +5441,14 @@ module MetronomeSDK
             def initialize: (
               apply_seat_increase_config: MetronomeSDK::V1::ContractCreateParams::RecurringCredit::SubscriptionConfig::ApplySeatIncreaseConfig,
               subscription_id: String,
+              ?access_policy: MetronomeSDK::Models::V1::ContractCreateParams::RecurringCredit::SubscriptionConfig::access_policy,
               ?allocation: MetronomeSDK::Models::V1::ContractCreateParams::RecurringCredit::SubscriptionConfig::allocation
             ) -> void
 
             def to_hash: -> {
               apply_seat_increase_config: MetronomeSDK::V1::ContractCreateParams::RecurringCredit::SubscriptionConfig::ApplySeatIncreaseConfig,
               subscription_id: String,
+              access_policy: MetronomeSDK::Models::V1::ContractCreateParams::RecurringCredit::SubscriptionConfig::access_policy,
               allocation: MetronomeSDK::Models::V1::ContractCreateParams::RecurringCredit::SubscriptionConfig::allocation
             }
 
@@ -5228,6 +5460,18 @@ module MetronomeSDK
               def initialize: (is_prorated: bool) -> void
 
               def to_hash: -> { is_prorated: bool }
+            end
+
+            type access_policy =
+              :BILLING_PERIOD_PAID | :INITIAL_BILLING_PERIOD_PAID_ONLY
+
+            module AccessPolicy
+              extend MetronomeSDK::Internal::Type::Enum
+
+              BILLING_PERIOD_PAID: :BILLING_PERIOD_PAID
+              INITIAL_BILLING_PERIOD_PAID_ONLY: :INITIAL_BILLING_PERIOD_PAID_ONLY
+
+              def self?.values: -> ::Array[MetronomeSDK::Models::V1::ContractCreateParams::RecurringCredit::SubscriptionConfig::access_policy]
             end
 
             type allocation = :INDIVIDUAL | :POOLED
@@ -5489,6 +5733,7 @@ module MetronomeSDK
             {
               credit_type_id: String,
               do_not_invoice: bool,
+              quantity_to_fiat_conversion_rate: Float,
               recurring_schedule: MetronomeSDK::V1::ContractCreateParams::ScheduledCharge::Schedule::RecurringSchedule,
               schedule_items: ::Array[MetronomeSDK::V1::ContractCreateParams::ScheduledCharge::Schedule::ScheduleItem]
             }
@@ -5501,6 +5746,10 @@ module MetronomeSDK
             attr_reader do_not_invoice: bool?
 
             def do_not_invoice=: (bool) -> bool
+
+            attr_reader quantity_to_fiat_conversion_rate: Float?
+
+            def quantity_to_fiat_conversion_rate=: (Float) -> Float
 
             attr_reader recurring_schedule: MetronomeSDK::V1::ContractCreateParams::ScheduledCharge::Schedule::RecurringSchedule?
 
@@ -5517,6 +5766,7 @@ module MetronomeSDK
             def initialize: (
               ?credit_type_id: String,
               ?do_not_invoice: bool,
+              ?quantity_to_fiat_conversion_rate: Float,
               ?recurring_schedule: MetronomeSDK::V1::ContractCreateParams::ScheduledCharge::Schedule::RecurringSchedule,
               ?schedule_items: ::Array[MetronomeSDK::V1::ContractCreateParams::ScheduledCharge::Schedule::ScheduleItem]
             ) -> void
@@ -5524,6 +5774,7 @@ module MetronomeSDK
             def to_hash: -> {
               credit_type_id: String,
               do_not_invoice: bool,
+              quantity_to_fiat_conversion_rate: Float,
               recurring_schedule: MetronomeSDK::V1::ContractCreateParams::ScheduledCharge::Schedule::RecurringSchedule,
               schedule_items: ::Array[MetronomeSDK::V1::ContractCreateParams::ScheduledCharge::Schedule::ScheduleItem]
             }
@@ -5773,6 +6024,7 @@ module MetronomeSDK
             ending_before: Time,
             initial_quantity: Float,
             name: String,
+            payment_gate_config: MetronomeSDK::V1::ContractCreateParams::Subscription::PaymentGateConfig,
             quantity_management_mode: MetronomeSDK::Models::V1::ContractCreateParams::Subscription::quantity_management_mode,
             seat_config: MetronomeSDK::V1::ContractCreateParams::Subscription::SeatConfig,
             starting_at: Time,
@@ -5812,6 +6064,12 @@ module MetronomeSDK
 
           def name=: (String) -> String
 
+          attr_reader payment_gate_config: MetronomeSDK::V1::ContractCreateParams::Subscription::PaymentGateConfig?
+
+          def payment_gate_config=: (
+            MetronomeSDK::V1::ContractCreateParams::Subscription::PaymentGateConfig
+          ) -> MetronomeSDK::V1::ContractCreateParams::Subscription::PaymentGateConfig
+
           attr_reader quantity_management_mode: MetronomeSDK::Models::V1::ContractCreateParams::Subscription::quantity_management_mode?
 
           def quantity_management_mode=: (
@@ -5842,6 +6100,7 @@ module MetronomeSDK
             ?ending_before: Time,
             ?initial_quantity: Float,
             ?name: String,
+            ?payment_gate_config: MetronomeSDK::V1::ContractCreateParams::Subscription::PaymentGateConfig,
             ?quantity_management_mode: MetronomeSDK::Models::V1::ContractCreateParams::Subscription::quantity_management_mode,
             ?seat_config: MetronomeSDK::V1::ContractCreateParams::Subscription::SeatConfig,
             ?starting_at: Time,
@@ -5858,6 +6117,7 @@ module MetronomeSDK
             ending_before: Time,
             initial_quantity: Float,
             name: String,
+            payment_gate_config: MetronomeSDK::V1::ContractCreateParams::Subscription::PaymentGateConfig,
             quantity_management_mode: MetronomeSDK::Models::V1::ContractCreateParams::Subscription::quantity_management_mode,
             seat_config: MetronomeSDK::V1::ContractCreateParams::Subscription::SeatConfig,
             starting_at: Time,
@@ -6031,6 +6291,53 @@ module MetronomeSDK
               ON_USAGE_INVOICE: :ON_USAGE_INVOICE
 
               def self?.values: -> ::Array[MetronomeSDK::Models::V1::ContractCreateParams::Subscription::BillingCycleConfig::invoice_placement]
+            end
+          end
+
+          type payment_gate_config =
+            {
+              payment_gate_type: MetronomeSDK::Models::V1::ContractCreateParams::Subscription::PaymentGateConfig::payment_gate_type,
+              tax_type: MetronomeSDK::Models::V1::ContractCreateParams::Subscription::PaymentGateConfig::tax_type
+            }
+
+          class PaymentGateConfig < MetronomeSDK::Internal::Type::BaseModel
+            attr_accessor payment_gate_type: MetronomeSDK::Models::V1::ContractCreateParams::Subscription::PaymentGateConfig::payment_gate_type
+
+            attr_reader tax_type: MetronomeSDK::Models::V1::ContractCreateParams::Subscription::PaymentGateConfig::tax_type?
+
+            def tax_type=: (
+              MetronomeSDK::Models::V1::ContractCreateParams::Subscription::PaymentGateConfig::tax_type
+            ) -> MetronomeSDK::Models::V1::ContractCreateParams::Subscription::PaymentGateConfig::tax_type
+
+            def initialize: (
+              payment_gate_type: MetronomeSDK::Models::V1::ContractCreateParams::Subscription::PaymentGateConfig::payment_gate_type,
+              ?tax_type: MetronomeSDK::Models::V1::ContractCreateParams::Subscription::PaymentGateConfig::tax_type
+            ) -> void
+
+            def to_hash: -> {
+              payment_gate_type: MetronomeSDK::Models::V1::ContractCreateParams::Subscription::PaymentGateConfig::payment_gate_type,
+              tax_type: MetronomeSDK::Models::V1::ContractCreateParams::Subscription::PaymentGateConfig::tax_type
+            }
+
+            type payment_gate_type = :STRIPE
+
+            module PaymentGateType
+              extend MetronomeSDK::Internal::Type::Enum
+
+              STRIPE: :STRIPE
+
+              def self?.values: -> ::Array[MetronomeSDK::Models::V1::ContractCreateParams::Subscription::PaymentGateConfig::payment_gate_type]
+            end
+
+            type tax_type = :NONE | :STRIPE
+
+            module TaxType
+              extend MetronomeSDK::Internal::Type::Enum
+
+              NONE: :NONE
+              STRIPE: :STRIPE
+
+              def self?.values: -> ::Array[MetronomeSDK::Models::V1::ContractCreateParams::Subscription::PaymentGateConfig::tax_type]
             end
           end
 

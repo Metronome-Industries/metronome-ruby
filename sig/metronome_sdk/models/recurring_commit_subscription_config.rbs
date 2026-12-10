@@ -4,7 +4,8 @@ module MetronomeSDK
       {
         allocation: MetronomeSDK::Models::RecurringCommitSubscriptionConfig::allocation,
         apply_seat_increase_config: MetronomeSDK::RecurringCommitSubscriptionConfig::ApplySeatIncreaseConfig,
-        subscription_id: String
+        subscription_id: String,
+        access_policy: MetronomeSDK::Models::RecurringCommitSubscriptionConfig::access_policy
       }
 
     class RecurringCommitSubscriptionConfig < MetronomeSDK::Internal::Type::BaseModel
@@ -14,16 +15,24 @@ module MetronomeSDK
 
       attr_accessor subscription_id: String
 
+      attr_reader access_policy: MetronomeSDK::Models::RecurringCommitSubscriptionConfig::access_policy?
+
+      def access_policy=: (
+        MetronomeSDK::Models::RecurringCommitSubscriptionConfig::access_policy
+      ) -> MetronomeSDK::Models::RecurringCommitSubscriptionConfig::access_policy
+
       def initialize: (
         allocation: MetronomeSDK::Models::RecurringCommitSubscriptionConfig::allocation,
         apply_seat_increase_config: MetronomeSDK::RecurringCommitSubscriptionConfig::ApplySeatIncreaseConfig,
-        subscription_id: String
+        subscription_id: String,
+        ?access_policy: MetronomeSDK::Models::RecurringCommitSubscriptionConfig::access_policy
       ) -> void
 
       def to_hash: -> {
         allocation: MetronomeSDK::Models::RecurringCommitSubscriptionConfig::allocation,
         apply_seat_increase_config: MetronomeSDK::RecurringCommitSubscriptionConfig::ApplySeatIncreaseConfig,
-        subscription_id: String
+        subscription_id: String,
+        access_policy: MetronomeSDK::Models::RecurringCommitSubscriptionConfig::access_policy
       }
 
       type allocation = :INDIVIDUAL | :POOLED
@@ -45,6 +54,18 @@ module MetronomeSDK
         def initialize: (is_prorated: bool) -> void
 
         def to_hash: -> { is_prorated: bool }
+      end
+
+      type access_policy =
+        :BILLING_PERIOD_PAID | :INITIAL_BILLING_PERIOD_PAID_ONLY
+
+      module AccessPolicy
+        extend MetronomeSDK::Internal::Type::Enum
+
+        BILLING_PERIOD_PAID: :BILLING_PERIOD_PAID
+        INITIAL_BILLING_PERIOD_PAID_ONLY: :INITIAL_BILLING_PERIOD_PAID_ONLY
+
+        def self?.values: -> ::Array[MetronomeSDK::Models::RecurringCommitSubscriptionConfig::access_policy]
       end
     end
   end

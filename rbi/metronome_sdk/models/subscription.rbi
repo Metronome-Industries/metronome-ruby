@@ -126,6 +126,23 @@ module MetronomeSDK
       sig { params(name: String).void }
       attr_writer :name
 
+      sig { returns(T.nilable(Float)) }
+      attr_reader :paid_quantity
+
+      sig { params(paid_quantity: Float).void }
+      attr_writer :paid_quantity
+
+      sig { returns(T.nilable(MetronomeSDK::Subscription::PaymentGateConfig)) }
+      attr_reader :payment_gate_config
+
+      sig do
+        params(
+          payment_gate_config:
+            MetronomeSDK::Subscription::PaymentGateConfig::OrHash
+        ).void
+      end
+      attr_writer :payment_gate_config
+
       # Custom fields from the subscription product referenced by
       # `subscription_rate.product`. These are distinct from the subscription instance's
       # `custom_fields`.
@@ -142,6 +159,14 @@ module MetronomeSDK
         params(seat_config: MetronomeSDK::Subscription::SeatConfig::OrHash).void
       end
       attr_writer :seat_config
+
+      sig do
+        returns(T.nilable(MetronomeSDK::Subscription::Status::TaggedSymbol))
+      end
+      attr_reader :status
+
+      sig { params(status: MetronomeSDK::Subscription::Status::OrSymbol).void }
+      attr_writer :status
 
       sig do
         params(
@@ -166,8 +191,12 @@ module MetronomeSDK
           ending_before: Time,
           fiat_credit_type_id: String,
           name: String,
+          paid_quantity: Float,
+          payment_gate_config:
+            MetronomeSDK::Subscription::PaymentGateConfig::OrHash,
           product_custom_fields: T::Hash[Symbol, String],
-          seat_config: MetronomeSDK::Subscription::SeatConfig::OrHash
+          seat_config: MetronomeSDK::Subscription::SeatConfig::OrHash,
+          status: MetronomeSDK::Subscription::Status::OrSymbol
         ).returns(T.attached_class)
       end
       def self.new(
@@ -202,11 +231,14 @@ module MetronomeSDK
         ending_before: nil,
         fiat_credit_type_id: nil,
         name: nil,
+        paid_quantity: nil,
+        payment_gate_config: nil,
         # Custom fields from the subscription product referenced by
         # `subscription_rate.product`. These are distinct from the subscription instance's
         # `custom_fields`.
         product_custom_fields: nil,
-        seat_config: nil
+        seat_config: nil,
+        status: nil
       )
       end
 
@@ -233,8 +265,11 @@ module MetronomeSDK
             ending_before: Time,
             fiat_credit_type_id: String,
             name: String,
+            paid_quantity: Float,
+            payment_gate_config: MetronomeSDK::Subscription::PaymentGateConfig,
             product_custom_fields: T::Hash[Symbol, String],
-            seat_config: MetronomeSDK::Subscription::SeatConfig
+            seat_config: MetronomeSDK::Subscription::SeatConfig,
+            status: MetronomeSDK::Subscription::Status::TaggedSymbol
           }
         )
       end
@@ -905,6 +940,136 @@ module MetronomeSDK
         end
       end
 
+      class PaymentGateConfig < MetronomeSDK::Internal::Type::BaseModel
+        OrHash =
+          T.type_alias do
+            T.any(
+              MetronomeSDK::Subscription::PaymentGateConfig,
+              MetronomeSDK::Internal::AnyHash
+            )
+          end
+
+        # Successful Stripe payment gates access to the subscription.
+        sig do
+          returns(
+            MetronomeSDK::Subscription::PaymentGateConfig::PaymentGateType::TaggedSymbol
+          )
+        end
+        attr_accessor :payment_gate_type
+
+        # Determines whether Stripe calculates tax for the payment-gated subscription.
+        sig do
+          returns(
+            T.nilable(
+              MetronomeSDK::Subscription::PaymentGateConfig::TaxType::TaggedSymbol
+            )
+          )
+        end
+        attr_reader :tax_type
+
+        sig do
+          params(
+            tax_type:
+              MetronomeSDK::Subscription::PaymentGateConfig::TaxType::OrSymbol
+          ).void
+        end
+        attr_writer :tax_type
+
+        sig do
+          params(
+            payment_gate_type:
+              MetronomeSDK::Subscription::PaymentGateConfig::PaymentGateType::OrSymbol,
+            tax_type:
+              MetronomeSDK::Subscription::PaymentGateConfig::TaxType::OrSymbol
+          ).returns(T.attached_class)
+        end
+        def self.new(
+          # Successful Stripe payment gates access to the subscription.
+          payment_gate_type:,
+          # Determines whether Stripe calculates tax for the payment-gated subscription.
+          tax_type: nil
+        )
+        end
+
+        sig do
+          override.returns(
+            {
+              payment_gate_type:
+                MetronomeSDK::Subscription::PaymentGateConfig::PaymentGateType::TaggedSymbol,
+              tax_type:
+                MetronomeSDK::Subscription::PaymentGateConfig::TaxType::TaggedSymbol
+            }
+          )
+        end
+        def to_hash
+        end
+
+        # Successful Stripe payment gates access to the subscription.
+        module PaymentGateType
+          extend MetronomeSDK::Internal::Type::Enum
+
+          TaggedSymbol =
+            T.type_alias do
+              T.all(
+                Symbol,
+                MetronomeSDK::Subscription::PaymentGateConfig::PaymentGateType
+              )
+            end
+          OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+          STRIPE =
+            T.let(
+              :STRIPE,
+              MetronomeSDK::Subscription::PaymentGateConfig::PaymentGateType::TaggedSymbol
+            )
+
+          sig do
+            override.returns(
+              T::Array[
+                MetronomeSDK::Subscription::PaymentGateConfig::PaymentGateType::TaggedSymbol
+              ]
+            )
+          end
+          def self.values
+          end
+        end
+
+        # Determines whether Stripe calculates tax for the payment-gated subscription.
+        module TaxType
+          extend MetronomeSDK::Internal::Type::Enum
+
+          TaggedSymbol =
+            T.type_alias do
+              T.all(
+                Symbol,
+                MetronomeSDK::Subscription::PaymentGateConfig::TaxType
+              )
+            end
+          OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+          NONE =
+            T.let(
+              :NONE,
+              MetronomeSDK::Subscription::PaymentGateConfig::TaxType::TaggedSymbol
+            )
+          STRIPE =
+            T.let(
+              :STRIPE,
+              MetronomeSDK::Subscription::PaymentGateConfig::TaxType::TaggedSymbol
+            )
+
+          sig do
+            override.returns(
+              T::Array[
+                MetronomeSDK::Subscription::PaymentGateConfig::TaxType::TaggedSymbol
+              ]
+            )
+          end
+          def self.values
+          end
+        end
+      end
+
       class SeatConfig < MetronomeSDK::Internal::Type::BaseModel
         OrHash =
           T.type_alias do
@@ -937,6 +1102,32 @@ module MetronomeSDK
 
         sig { override.returns({ seat_group_key: String }) }
         def to_hash
+        end
+      end
+
+      module Status
+        extend MetronomeSDK::Internal::Type::Enum
+
+        TaggedSymbol =
+          T.type_alias { T.all(Symbol, MetronomeSDK::Subscription::Status) }
+        OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+        NOT_STARTED =
+          T.let(:NOT_STARTED, MetronomeSDK::Subscription::Status::TaggedSymbol)
+        INCOMPLETE =
+          T.let(:INCOMPLETE, MetronomeSDK::Subscription::Status::TaggedSymbol)
+        ACTIVE =
+          T.let(:ACTIVE, MetronomeSDK::Subscription::Status::TaggedSymbol)
+        UNPAID =
+          T.let(:UNPAID, MetronomeSDK::Subscription::Status::TaggedSymbol)
+        ENDED = T.let(:ENDED, MetronomeSDK::Subscription::Status::TaggedSymbol)
+
+        sig do
+          override.returns(
+            T::Array[MetronomeSDK::Subscription::Status::TaggedSymbol]
+          )
+        end
+        def self.values
         end
       end
     end

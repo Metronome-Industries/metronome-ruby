@@ -223,6 +223,7 @@ module MetronomeSDK
             {
               credit_type_id: String,
               do_not_invoice: bool,
+              quantity_to_fiat_conversion_rate: Float,
               recurring_schedule: MetronomeSDK::V1::Customers::CommitCreateParams::InvoiceSchedule::RecurringSchedule,
               schedule_items: ::Array[MetronomeSDK::V1::Customers::CommitCreateParams::InvoiceSchedule::ScheduleItem]
             }
@@ -235,6 +236,10 @@ module MetronomeSDK
             attr_reader do_not_invoice: bool?
 
             def do_not_invoice=: (bool) -> bool
+
+            attr_reader quantity_to_fiat_conversion_rate: Float?
+
+            def quantity_to_fiat_conversion_rate=: (Float) -> Float
 
             attr_reader recurring_schedule: MetronomeSDK::V1::Customers::CommitCreateParams::InvoiceSchedule::RecurringSchedule?
 
@@ -251,6 +256,7 @@ module MetronomeSDK
             def initialize: (
               ?credit_type_id: String,
               ?do_not_invoice: bool,
+              ?quantity_to_fiat_conversion_rate: Float,
               ?recurring_schedule: MetronomeSDK::V1::Customers::CommitCreateParams::InvoiceSchedule::RecurringSchedule,
               ?schedule_items: ::Array[MetronomeSDK::V1::Customers::CommitCreateParams::InvoiceSchedule::ScheduleItem]
             ) -> void
@@ -258,6 +264,7 @@ module MetronomeSDK
             def to_hash: -> {
               credit_type_id: String,
               do_not_invoice: bool,
+              quantity_to_fiat_conversion_rate: Float,
               recurring_schedule: MetronomeSDK::V1::Customers::CommitCreateParams::InvoiceSchedule::RecurringSchedule,
               schedule_items: ::Array[MetronomeSDK::V1::Customers::CommitCreateParams::InvoiceSchedule::ScheduleItem]
             }

@@ -544,7 +544,18 @@ module MetronomeSDK
               required :schedule_items,
                        -> { MetronomeSDK::Internal::Type::ArrayOf[MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::Commit::InvoiceSchedule::ScheduleItem] }
 
-              # @!method initialize(credit_type:, do_not_invoice:, schedule_items:)
+              # @!attribute quantity_to_fiat_conversion_rate
+              #   Fiat minor units (for example, USD cents) charged per unused native unit of a
+              #   quantity-based postpaid commit.
+              #
+              #   @return [Float, nil]
+              optional :quantity_to_fiat_conversion_rate, Float
+
+              # @!method initialize(credit_type:, do_not_invoice:, schedule_items:, quantity_to_fiat_conversion_rate: nil)
+              #   Some parameter documentations has been truncated, see
+              #   {MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::Commit::InvoiceSchedule}
+              #   for more details.
+              #
               #   The schedule that the customer will be invoiced for this commit.
               #
               #   @param credit_type [MetronomeSDK::Models::CreditTypeData]
@@ -552,6 +563,8 @@ module MetronomeSDK
               #   @param do_not_invoice [Boolean] If true, this schedule will not generate an invoice.
               #
               #   @param schedule_items [Array<MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::Commit::InvoiceSchedule::ScheduleItem>]
+              #
+              #   @param quantity_to_fiat_conversion_rate [Float] Fiat minor units (for example, USD cents) charged per unused native unit of a qu
 
               class ScheduleItem < MetronomeSDK::Internal::Type::BaseModel
                 # @!attribute id
@@ -962,9 +975,23 @@ module MetronomeSDK
               required :schedule_items,
                        -> { MetronomeSDK::Internal::Type::ArrayOf[MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::ScheduledCharge::Schedule::ScheduleItem] }
 
-              # @!method initialize(credit_type:, schedule_items:)
+              # @!attribute quantity_to_fiat_conversion_rate
+              #   Fiat minor units (for example, USD cents) charged per unused native unit of a
+              #   quantity-based postpaid commit.
+              #
+              #   @return [Float, nil]
+              optional :quantity_to_fiat_conversion_rate, Float
+
+              # @!method initialize(credit_type:, schedule_items:, quantity_to_fiat_conversion_rate: nil)
+              #   Some parameter documentations has been truncated, see
+              #   {MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::ScheduledCharge::Schedule}
+              #   for more details.
+              #
               #   @param credit_type [MetronomeSDK::Models::CreditTypeData]
+              #
               #   @param schedule_items [Array<MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::ScheduledCharge::Schedule::ScheduleItem>]
+              #
+              #   @param quantity_to_fiat_conversion_rate [Float] Fiat minor units (for example, USD cents) charged per unused native unit of a qu
 
               class ScheduleItem < MetronomeSDK::Internal::Type::BaseModel
                 # @!attribute id
@@ -1997,12 +2024,30 @@ module MetronomeSDK
               #   @return [String]
               required :subscription_template_id, String
 
-              # @!method initialize(allocation:, apply_seat_increase_config:, subscription_template_id:)
+              # @!attribute access_policy
+              #   Controls when a customer can access recurring commit or credit child balances
+              #   when the subscription is payment-gated. `BILLING_PERIOD_PAID` releases each
+              #   balance after payment for its billing period. `INITIAL_BILLING_PERIOD_PAID_ONLY`
+              #   releases all balances after the first payment.
+              #
+              #   @return [Symbol, MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::RecurringCommit::SubscriptionConfig::AccessPolicy, nil]
+              optional :access_policy,
+                       enum: -> { MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::RecurringCommit::SubscriptionConfig::AccessPolicy }
+
+              # @!method initialize(allocation:, apply_seat_increase_config:, subscription_template_id:, access_policy: nil)
+              #   Some parameter documentations has been truncated, see
+              #   {MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::RecurringCommit::SubscriptionConfig}
+              #   for more details.
+              #
               #   Attach a subscription to the recurring commit/credit.
               #
               #   @param allocation [Symbol, MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::RecurringCommit::SubscriptionConfig::Allocation]
+              #
               #   @param apply_seat_increase_config [MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::RecurringCommit::SubscriptionConfig::ApplySeatIncreaseConfig]
+              #
               #   @param subscription_template_id [String]
+              #
+              #   @param access_policy [Symbol, MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::RecurringCommit::SubscriptionConfig::AccessPolicy] Controls when a customer can access recurring commit or credit child balances wh
 
               # @see MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::RecurringCommit::SubscriptionConfig#allocation
               module Allocation
@@ -2025,6 +2070,22 @@ module MetronomeSDK
 
                 # @!method initialize(is_prorated:)
                 #   @param is_prorated [Boolean] Indicates whether a mid-period seat increase should be prorated.
+              end
+
+              # Controls when a customer can access recurring commit or credit child balances
+              # when the subscription is payment-gated. `BILLING_PERIOD_PAID` releases each
+              # balance after payment for its billing period. `INITIAL_BILLING_PERIOD_PAID_ONLY`
+              # releases all balances after the first payment.
+              #
+              # @see MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::RecurringCommit::SubscriptionConfig#access_policy
+              module AccessPolicy
+                extend MetronomeSDK::Internal::Type::Enum
+
+                BILLING_PERIOD_PAID = :BILLING_PERIOD_PAID
+                INITIAL_BILLING_PERIOD_PAID_ONLY = :INITIAL_BILLING_PERIOD_PAID_ONLY
+
+                # @!method self.values
+                #   @return [Array<Symbol>]
               end
             end
           end
@@ -2518,12 +2579,30 @@ module MetronomeSDK
               #   @return [String]
               required :subscription_template_id, String
 
-              # @!method initialize(allocation:, apply_seat_increase_config:, subscription_template_id:)
+              # @!attribute access_policy
+              #   Controls when a customer can access recurring commit or credit child balances
+              #   when the subscription is payment-gated. `BILLING_PERIOD_PAID` releases each
+              #   balance after payment for its billing period. `INITIAL_BILLING_PERIOD_PAID_ONLY`
+              #   releases all balances after the first payment.
+              #
+              #   @return [Symbol, MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::RecurringCredit::SubscriptionConfig::AccessPolicy, nil]
+              optional :access_policy,
+                       enum: -> { MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::RecurringCredit::SubscriptionConfig::AccessPolicy }
+
+              # @!method initialize(allocation:, apply_seat_increase_config:, subscription_template_id:, access_policy: nil)
+              #   Some parameter documentations has been truncated, see
+              #   {MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::RecurringCredit::SubscriptionConfig}
+              #   for more details.
+              #
               #   Attach a subscription to the recurring commit/credit.
               #
               #   @param allocation [Symbol, MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::RecurringCredit::SubscriptionConfig::Allocation]
+              #
               #   @param apply_seat_increase_config [MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::RecurringCredit::SubscriptionConfig::ApplySeatIncreaseConfig]
+              #
               #   @param subscription_template_id [String]
+              #
+              #   @param access_policy [Symbol, MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::RecurringCredit::SubscriptionConfig::AccessPolicy] Controls when a customer can access recurring commit or credit child balances wh
 
               # @see MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::RecurringCredit::SubscriptionConfig#allocation
               module Allocation
@@ -2546,6 +2625,22 @@ module MetronomeSDK
 
                 # @!method initialize(is_prorated:)
                 #   @param is_prorated [Boolean] Indicates whether a mid-period seat increase should be prorated.
+              end
+
+              # Controls when a customer can access recurring commit or credit child balances
+              # when the subscription is payment-gated. `BILLING_PERIOD_PAID` releases each
+              # balance after payment for its billing period. `INITIAL_BILLING_PERIOD_PAID_ONLY`
+              # releases all balances after the first payment.
+              #
+              # @see MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::RecurringCredit::SubscriptionConfig#access_policy
+              module AccessPolicy
+                extend MetronomeSDK::Internal::Type::Enum
+
+                BILLING_PERIOD_PAID = :BILLING_PERIOD_PAID
+                INITIAL_BILLING_PERIOD_PAID_ONLY = :INITIAL_BILLING_PERIOD_PAID_ONLY
+
+                # @!method self.values
+                #   @return [Array<Symbol>]
               end
             end
           end
@@ -2749,6 +2844,12 @@ module MetronomeSDK
             #   @return [String, nil]
             optional :name, String
 
+            # @!attribute payment_gate_config
+            #
+            #   @return [MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::Subscription::PaymentGateConfig, nil]
+            optional :payment_gate_config,
+                     -> { MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::Subscription::PaymentGateConfig }
+
             # @!attribute quantity_management_mode
             #   Determines how the subscription's quantity is controlled. Defaults to
             #   QUANTITY_ONLY. **QUANTITY_ONLY**: The subscription quantity is specified
@@ -2784,7 +2885,7 @@ module MetronomeSDK
             #   @return [String, nil]
             optional :subscription_alias, String
 
-            # @!method initialize(collection_schedule:, proration:, subscription_rate:, id: nil, billing_cycle_config: nil, custom_credit_type_id: nil, custom_fields: nil, description: nil, duration: nil, fiat_credit_type_id: nil, initial_quantity: nil, name: nil, quantity_management_mode: nil, seat_config: nil, starting_at_offset: nil, subscription_alias: nil)
+            # @!method initialize(collection_schedule:, proration:, subscription_rate:, id: nil, billing_cycle_config: nil, custom_credit_type_id: nil, custom_fields: nil, description: nil, duration: nil, fiat_credit_type_id: nil, initial_quantity: nil, name: nil, payment_gate_config: nil, quantity_management_mode: nil, seat_config: nil, starting_at_offset: nil, subscription_alias: nil)
             #   Some parameter documentations has been truncated, see
             #   {MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::Subscription} for more
             #   details.
@@ -2812,6 +2913,8 @@ module MetronomeSDK
             #   @param initial_quantity [Float]
             #
             #   @param name [String]
+            #
+            #   @param payment_gate_config [MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::Subscription::PaymentGateConfig]
             #
             #   @param quantity_management_mode [Symbol, MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::Subscription::QuantityManagementMode] Determines how the subscription's quantity is controlled. Defaults to QUANTITY_O
             #
@@ -3037,6 +3140,53 @@ module MetronomeSDK
                 WEEKS = :WEEKS
                 MONTHS = :MONTHS
                 YEARS = :YEARS
+
+                # @!method self.values
+                #   @return [Array<Symbol>]
+              end
+            end
+
+            # @see MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::Subscription#payment_gate_config
+            class PaymentGateConfig < MetronomeSDK::Internal::Type::BaseModel
+              # @!attribute payment_gate_type
+              #   Successful Stripe payment gates access to the subscription.
+              #
+              #   @return [Symbol, MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::Subscription::PaymentGateConfig::PaymentGateType]
+              required :payment_gate_type,
+                       enum: -> { MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::Subscription::PaymentGateConfig::PaymentGateType }
+
+              # @!attribute tax_type
+              #   Determines whether Stripe calculates tax for the payment-gated subscription.
+              #
+              #   @return [Symbol, MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::Subscription::PaymentGateConfig::TaxType, nil]
+              optional :tax_type,
+                       enum: -> { MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::Subscription::PaymentGateConfig::TaxType }
+
+              # @!method initialize(payment_gate_type:, tax_type: nil)
+              #   @param payment_gate_type [Symbol, MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::Subscription::PaymentGateConfig::PaymentGateType] Successful Stripe payment gates access to the subscription.
+              #
+              #   @param tax_type [Symbol, MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::Subscription::PaymentGateConfig::TaxType] Determines whether Stripe calculates tax for the payment-gated subscription.
+
+              # Successful Stripe payment gates access to the subscription.
+              #
+              # @see MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::Subscription::PaymentGateConfig#payment_gate_type
+              module PaymentGateType
+                extend MetronomeSDK::Internal::Type::Enum
+
+                STRIPE = :STRIPE
+
+                # @!method self.values
+                #   @return [Array<Symbol>]
+              end
+
+              # Determines whether Stripe calculates tax for the payment-gated subscription.
+              #
+              # @see MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::Subscription::PaymentGateConfig#tax_type
+              module TaxType
+                extend MetronomeSDK::Internal::Type::Enum
+
+                NONE = :NONE
+                STRIPE = :STRIPE
 
                 # @!method self.values
                 #   @return [Array<Symbol>]

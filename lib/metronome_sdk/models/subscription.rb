@@ -99,6 +99,16 @@ module MetronomeSDK
       #   @return [String, nil]
       optional :name, String
 
+      # @!attribute paid_quantity
+      #
+      #   @return [Float, nil]
+      optional :paid_quantity, Float
+
+      # @!attribute payment_gate_config
+      #
+      #   @return [MetronomeSDK::Models::Subscription::PaymentGateConfig, nil]
+      optional :payment_gate_config, -> { MetronomeSDK::Subscription::PaymentGateConfig }
+
       # @!attribute product_custom_fields
       #   Custom fields from the subscription product referenced by
       #   `subscription_rate.product`. These are distinct from the subscription instance's
@@ -112,7 +122,12 @@ module MetronomeSDK
       #   @return [MetronomeSDK::Models::Subscription::SeatConfig, nil]
       optional :seat_config, -> { MetronomeSDK::Subscription::SeatConfig }
 
-      # @!method initialize(billing_periods:, collection_schedule:, created_at:, proration:, quantity_management_mode:, quantity_schedule:, starting_at:, subscription_rate:, id: nil, billing_cycle_config: nil, custom_credit_type_id: nil, custom_fields: nil, description: nil, ending_before: nil, fiat_credit_type_id: nil, name: nil, product_custom_fields: nil, seat_config: nil)
+      # @!attribute status
+      #
+      #   @return [Symbol, MetronomeSDK::Models::Subscription::Status, nil]
+      optional :status, enum: -> { MetronomeSDK::Subscription::Status }
+
+      # @!method initialize(billing_periods:, collection_schedule:, created_at:, proration:, quantity_management_mode:, quantity_schedule:, starting_at:, subscription_rate:, id: nil, billing_cycle_config: nil, custom_credit_type_id: nil, custom_fields: nil, description: nil, ending_before: nil, fiat_credit_type_id: nil, name: nil, paid_quantity: nil, payment_gate_config: nil, product_custom_fields: nil, seat_config: nil, status: nil)
       #   Some parameter documentations has been truncated, see
       #   {MetronomeSDK::Models::Subscription} for more details.
       #
@@ -148,9 +163,15 @@ module MetronomeSDK
       #
       #   @param name [String]
       #
+      #   @param paid_quantity [Float]
+      #
+      #   @param payment_gate_config [MetronomeSDK::Models::Subscription::PaymentGateConfig]
+      #
       #   @param product_custom_fields [Hash{Symbol=>String}] Custom fields from the subscription product referenced by `subscription_rate.pro
       #
       #   @param seat_config [MetronomeSDK::Models::Subscription::SeatConfig]
+      #
+      #   @param status [Symbol, MetronomeSDK::Models::Subscription::Status]
 
       # @see MetronomeSDK::Models::Subscription#billing_periods
       class BillingPeriods < MetronomeSDK::Internal::Type::BaseModel
@@ -439,6 +460,51 @@ module MetronomeSDK
         end
       end
 
+      # @see MetronomeSDK::Models::Subscription#payment_gate_config
+      class PaymentGateConfig < MetronomeSDK::Internal::Type::BaseModel
+        # @!attribute payment_gate_type
+        #   Successful Stripe payment gates access to the subscription.
+        #
+        #   @return [Symbol, MetronomeSDK::Models::Subscription::PaymentGateConfig::PaymentGateType]
+        required :payment_gate_type, enum: -> { MetronomeSDK::Subscription::PaymentGateConfig::PaymentGateType }
+
+        # @!attribute tax_type
+        #   Determines whether Stripe calculates tax for the payment-gated subscription.
+        #
+        #   @return [Symbol, MetronomeSDK::Models::Subscription::PaymentGateConfig::TaxType, nil]
+        optional :tax_type, enum: -> { MetronomeSDK::Subscription::PaymentGateConfig::TaxType }
+
+        # @!method initialize(payment_gate_type:, tax_type: nil)
+        #   @param payment_gate_type [Symbol, MetronomeSDK::Models::Subscription::PaymentGateConfig::PaymentGateType] Successful Stripe payment gates access to the subscription.
+        #
+        #   @param tax_type [Symbol, MetronomeSDK::Models::Subscription::PaymentGateConfig::TaxType] Determines whether Stripe calculates tax for the payment-gated subscription.
+
+        # Successful Stripe payment gates access to the subscription.
+        #
+        # @see MetronomeSDK::Models::Subscription::PaymentGateConfig#payment_gate_type
+        module PaymentGateType
+          extend MetronomeSDK::Internal::Type::Enum
+
+          STRIPE = :STRIPE
+
+          # @!method self.values
+          #   @return [Array<Symbol>]
+        end
+
+        # Determines whether Stripe calculates tax for the payment-gated subscription.
+        #
+        # @see MetronomeSDK::Models::Subscription::PaymentGateConfig#tax_type
+        module TaxType
+          extend MetronomeSDK::Internal::Type::Enum
+
+          NONE = :NONE
+          STRIPE = :STRIPE
+
+          # @!method self.values
+          #   @return [Array<Symbol>]
+        end
+      end
+
       # @see MetronomeSDK::Models::Subscription#seat_config
       class SeatConfig < MetronomeSDK::Internal::Type::BaseModel
         # @!attribute seat_group_key
@@ -457,6 +523,20 @@ module MetronomeSDK
         #   {MetronomeSDK::Models::Subscription::SeatConfig} for more details.
         #
         #   @param seat_group_key [String] The property name, sent on usage events, that identifies the seat ID associated
+      end
+
+      # @see MetronomeSDK::Models::Subscription#status
+      module Status
+        extend MetronomeSDK::Internal::Type::Enum
+
+        NOT_STARTED = :NOT_STARTED
+        INCOMPLETE = :INCOMPLETE
+        ACTIVE = :ACTIVE
+        UNPAID = :UNPAID
+        ENDED = :ENDED
+
+        # @!method self.values
+        #   @return [Array<Symbol>]
       end
     end
   end

@@ -1905,6 +1905,27 @@ module MetronomeSDK
             )
           end
 
+        # Controls when a customer can access this commit when the attached subscription
+        # is payment-gated. `BILLING_PERIOD_PAID` releases the commit after payment for
+        # its billing period. `INITIAL_BILLING_PERIOD_PAID_ONLY` releases the commit after
+        # the first payment.
+        sig do
+          returns(
+            T.nilable(
+              MetronomeSDK::Commit::SubscriptionConfig::AccessPolicy::TaggedSymbol
+            )
+          )
+        end
+        attr_reader :access_policy
+
+        sig do
+          params(
+            access_policy:
+              MetronomeSDK::Commit::SubscriptionConfig::AccessPolicy::OrSymbol
+          ).void
+        end
+        attr_writer :access_policy
+
         sig do
           returns(
             T.nilable(
@@ -1949,6 +1970,8 @@ module MetronomeSDK
         # recurring commit with a subscription attached.
         sig do
           params(
+            access_policy:
+              MetronomeSDK::Commit::SubscriptionConfig::AccessPolicy::OrSymbol,
             allocation:
               MetronomeSDK::Commit::SubscriptionConfig::Allocation::OrSymbol,
             apply_seat_increase_config:
@@ -1957,6 +1980,11 @@ module MetronomeSDK
           ).returns(T.attached_class)
         end
         def self.new(
+          # Controls when a customer can access this commit when the attached subscription
+          # is payment-gated. `BILLING_PERIOD_PAID` releases the commit after payment for
+          # its billing period. `INITIAL_BILLING_PERIOD_PAID_ONLY` releases the commit after
+          # the first payment.
+          access_policy: nil,
           allocation: nil,
           apply_seat_increase_config: nil,
           subscription_id: nil
@@ -1966,6 +1994,8 @@ module MetronomeSDK
         sig do
           override.returns(
             {
+              access_policy:
+                MetronomeSDK::Commit::SubscriptionConfig::AccessPolicy::TaggedSymbol,
               allocation:
                 MetronomeSDK::Commit::SubscriptionConfig::Allocation::TaggedSymbol,
               apply_seat_increase_config:
@@ -1975,6 +2005,44 @@ module MetronomeSDK
           )
         end
         def to_hash
+        end
+
+        # Controls when a customer can access this commit when the attached subscription
+        # is payment-gated. `BILLING_PERIOD_PAID` releases the commit after payment for
+        # its billing period. `INITIAL_BILLING_PERIOD_PAID_ONLY` releases the commit after
+        # the first payment.
+        module AccessPolicy
+          extend MetronomeSDK::Internal::Type::Enum
+
+          TaggedSymbol =
+            T.type_alias do
+              T.all(
+                Symbol,
+                MetronomeSDK::Commit::SubscriptionConfig::AccessPolicy
+              )
+            end
+          OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+          BILLING_PERIOD_PAID =
+            T.let(
+              :BILLING_PERIOD_PAID,
+              MetronomeSDK::Commit::SubscriptionConfig::AccessPolicy::TaggedSymbol
+            )
+          INITIAL_BILLING_PERIOD_PAID_ONLY =
+            T.let(
+              :INITIAL_BILLING_PERIOD_PAID_ONLY,
+              MetronomeSDK::Commit::SubscriptionConfig::AccessPolicy::TaggedSymbol
+            )
+
+          sig do
+            override.returns(
+              T::Array[
+                MetronomeSDK::Commit::SubscriptionConfig::AccessPolicy::TaggedSymbol
+              ]
+            )
+          end
+          def self.values
+          end
         end
 
         module Allocation

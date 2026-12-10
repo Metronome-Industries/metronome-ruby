@@ -3462,20 +3462,8 @@ module MetronomeSDK
 
           # Configuration for the billing provider. The structure of this object is specific
           # to the billing provider.
-          sig do
-            returns(
-              MetronomeSDK::ContractV2::BillingProviderConfigurationSchedule::BillingProviderConfiguration::Configuration
-            )
-          end
-          attr_reader :configuration
-
-          sig do
-            params(
-              configuration:
-                MetronomeSDK::ContractV2::BillingProviderConfigurationSchedule::BillingProviderConfiguration::Configuration::OrHash
-            ).void
-          end
-          attr_writer :configuration
+          sig { returns(T::Hash[Symbol, T.anything]) }
+          attr_accessor :configuration
 
           sig { returns(String) }
           attr_accessor :customer_id
@@ -3528,8 +3516,7 @@ module MetronomeSDK
               archived_at: T.nilable(Time),
               billing_provider:
                 MetronomeSDK::ContractV2::BillingProviderConfigurationSchedule::BillingProviderConfiguration::BillingProvider::OrSymbol,
-              configuration:
-                MetronomeSDK::ContractV2::BillingProviderConfigurationSchedule::BillingProviderConfiguration::Configuration::OrHash,
+              configuration: T::Hash[Symbol, T.anything],
               customer_id: String,
               delivery_method:
                 MetronomeSDK::ContractV2::BillingProviderConfigurationSchedule::BillingProviderConfiguration::DeliveryMethod::OrSymbol,
@@ -3574,8 +3561,7 @@ module MetronomeSDK
                 archived_at: T.nilable(Time),
                 billing_provider:
                   MetronomeSDK::ContractV2::BillingProviderConfigurationSchedule::BillingProviderConfiguration::BillingProvider::TaggedSymbol,
-                configuration:
-                  MetronomeSDK::ContractV2::BillingProviderConfigurationSchedule::BillingProviderConfiguration::Configuration,
+                configuration: T::Hash[Symbol, T.anything],
                 customer_id: String,
                 delivery_method:
                   MetronomeSDK::ContractV2::BillingProviderConfigurationSchedule::BillingProviderConfiguration::DeliveryMethod::TaggedSymbol,
@@ -3658,58 +3644,6 @@ module MetronomeSDK
               )
             end
             def self.values
-            end
-          end
-
-          class Configuration < MetronomeSDK::Internal::Type::BaseModel
-            OrHash =
-              T.type_alias do
-                T.any(
-                  MetronomeSDK::ContractV2::BillingProviderConfigurationSchedule::BillingProviderConfiguration::Configuration,
-                  MetronomeSDK::Internal::AnyHash
-                )
-              end
-
-            # AWS Marketplace only. The buyer's 12 digit AWS account ID. Must be sent together
-            # with `aws_license_arn`.
-            sig { returns(T.nilable(String)) }
-            attr_reader :aws_customer_account_id
-
-            sig { params(aws_customer_account_id: String).void }
-            attr_writer :aws_customer_account_id
-
-            # AWS Marketplace only. The ARN of the buyer's AWS License Manager license for
-            # this purchase. Must be sent together with `aws_customer_account_id`.
-            sig { returns(T.nilable(String)) }
-            attr_reader :aws_license_arn
-
-            sig { params(aws_license_arn: String).void }
-            attr_writer :aws_license_arn
-
-            # Configuration for the billing provider. The structure of this object is specific
-            # to the billing provider.
-            sig do
-              params(
-                aws_customer_account_id: String,
-                aws_license_arn: String
-              ).returns(T.attached_class)
-            end
-            def self.new(
-              # AWS Marketplace only. The buyer's 12 digit AWS account ID. Must be sent together
-              # with `aws_license_arn`.
-              aws_customer_account_id: nil,
-              # AWS Marketplace only. The ARN of the buyer's AWS License Manager license for
-              # this purchase. Must be sent together with `aws_customer_account_id`.
-              aws_license_arn: nil
-            )
-            end
-
-            sig do
-              override.returns(
-                { aws_customer_account_id: String, aws_license_arn: String }
-              )
-            end
-            def to_hash
             end
           end
 
@@ -5102,20 +5036,8 @@ module MetronomeSDK
 
         # Configuration for the billing provider. The structure of this object is specific
         # to the billing provider.
-        sig do
-          returns(
-            MetronomeSDK::ContractV2::CustomerBillingProviderConfiguration::Configuration
-          )
-        end
-        attr_reader :configuration
-
-        sig do
-          params(
-            configuration:
-              MetronomeSDK::ContractV2::CustomerBillingProviderConfiguration::Configuration::OrHash
-          ).void
-        end
-        attr_writer :configuration
+        sig { returns(T::Hash[Symbol, T.anything]) }
+        attr_accessor :configuration
 
         sig { returns(String) }
         attr_accessor :customer_id
@@ -5168,8 +5090,7 @@ module MetronomeSDK
             archived_at: T.nilable(Time),
             billing_provider:
               MetronomeSDK::ContractV2::CustomerBillingProviderConfiguration::BillingProvider::OrSymbol,
-            configuration:
-              MetronomeSDK::ContractV2::CustomerBillingProviderConfiguration::Configuration::OrHash,
+            configuration: T::Hash[Symbol, T.anything],
             customer_id: String,
             delivery_method:
               MetronomeSDK::ContractV2::CustomerBillingProviderConfiguration::DeliveryMethod::OrSymbol,
@@ -5214,8 +5135,7 @@ module MetronomeSDK
               archived_at: T.nilable(Time),
               billing_provider:
                 MetronomeSDK::ContractV2::CustomerBillingProviderConfiguration::BillingProvider::TaggedSymbol,
-              configuration:
-                MetronomeSDK::ContractV2::CustomerBillingProviderConfiguration::Configuration,
+              configuration: T::Hash[Symbol, T.anything],
               customer_id: String,
               delivery_method:
                 MetronomeSDK::ContractV2::CustomerBillingProviderConfiguration::DeliveryMethod::TaggedSymbol,
@@ -5298,58 +5218,6 @@ module MetronomeSDK
             )
           end
           def self.values
-          end
-        end
-
-        class Configuration < MetronomeSDK::Internal::Type::BaseModel
-          OrHash =
-            T.type_alias do
-              T.any(
-                MetronomeSDK::ContractV2::CustomerBillingProviderConfiguration::Configuration,
-                MetronomeSDK::Internal::AnyHash
-              )
-            end
-
-          # AWS Marketplace only. The buyer's 12 digit AWS account ID. Must be sent together
-          # with `aws_license_arn`.
-          sig { returns(T.nilable(String)) }
-          attr_reader :aws_customer_account_id
-
-          sig { params(aws_customer_account_id: String).void }
-          attr_writer :aws_customer_account_id
-
-          # AWS Marketplace only. The ARN of the buyer's AWS License Manager license for
-          # this purchase. Must be sent together with `aws_customer_account_id`.
-          sig { returns(T.nilable(String)) }
-          attr_reader :aws_license_arn
-
-          sig { params(aws_license_arn: String).void }
-          attr_writer :aws_license_arn
-
-          # Configuration for the billing provider. The structure of this object is specific
-          # to the billing provider.
-          sig do
-            params(
-              aws_customer_account_id: String,
-              aws_license_arn: String
-            ).returns(T.attached_class)
-          end
-          def self.new(
-            # AWS Marketplace only. The buyer's 12 digit AWS account ID. Must be sent together
-            # with `aws_license_arn`.
-            aws_customer_account_id: nil,
-            # AWS Marketplace only. The ARN of the buyer's AWS License Manager license for
-            # this purchase. Must be sent together with `aws_customer_account_id`.
-            aws_license_arn: nil
-          )
-          end
-
-          sig do
-            override.returns(
-              { aws_customer_account_id: String, aws_license_arn: String }
-            )
-          end
-          def to_hash
           end
         end
 
@@ -9052,6 +8920,27 @@ module MetronomeSDK
         sig { params(name: String).void }
         attr_writer :name
 
+        sig { returns(T.nilable(Float)) }
+        attr_reader :paid_quantity
+
+        sig { params(paid_quantity: Float).void }
+        attr_writer :paid_quantity
+
+        sig do
+          returns(
+            T.nilable(MetronomeSDK::ContractV2::Subscription::PaymentGateConfig)
+          )
+        end
+        attr_reader :payment_gate_config
+
+        sig do
+          params(
+            payment_gate_config:
+              MetronomeSDK::ContractV2::Subscription::PaymentGateConfig::OrHash
+          ).void
+        end
+        attr_writer :payment_gate_config
+
         # Custom fields from the subscription product referenced by
         # `subscription_rate.product`. These are distinct from the subscription instance's
         # `custom_fields`.
@@ -9073,6 +8962,22 @@ module MetronomeSDK
           ).void
         end
         attr_writer :seat_config
+
+        sig do
+          returns(
+            T.nilable(
+              MetronomeSDK::ContractV2::Subscription::Status::TaggedSymbol
+            )
+          )
+        end
+        attr_reader :status
+
+        sig do
+          params(
+            status: MetronomeSDK::ContractV2::Subscription::Status::OrSymbol
+          ).void
+        end
+        attr_writer :status
 
         sig do
           params(
@@ -9101,9 +9006,13 @@ module MetronomeSDK
             ending_before: Time,
             fiat_credit_type_id: String,
             name: String,
+            paid_quantity: Float,
+            payment_gate_config:
+              MetronomeSDK::ContractV2::Subscription::PaymentGateConfig::OrHash,
             product_custom_fields: T::Hash[Symbol, String],
             seat_config:
-              MetronomeSDK::ContractV2::Subscription::SeatConfig::OrHash
+              MetronomeSDK::ContractV2::Subscription::SeatConfig::OrHash,
+            status: MetronomeSDK::ContractV2::Subscription::Status::OrSymbol
           ).returns(T.attached_class)
         end
         def self.new(
@@ -9138,11 +9047,14 @@ module MetronomeSDK
           ending_before: nil,
           fiat_credit_type_id: nil,
           name: nil,
+          paid_quantity: nil,
+          payment_gate_config: nil,
           # Custom fields from the subscription product referenced by
           # `subscription_rate.product`. These are distinct from the subscription instance's
           # `custom_fields`.
           product_custom_fields: nil,
-          seat_config: nil
+          seat_config: nil,
+          status: nil
         )
         end
 
@@ -9173,8 +9085,13 @@ module MetronomeSDK
               ending_before: Time,
               fiat_credit_type_id: String,
               name: String,
+              paid_quantity: Float,
+              payment_gate_config:
+                MetronomeSDK::ContractV2::Subscription::PaymentGateConfig,
               product_custom_fields: T::Hash[Symbol, String],
-              seat_config: MetronomeSDK::ContractV2::Subscription::SeatConfig
+              seat_config: MetronomeSDK::ContractV2::Subscription::SeatConfig,
+              status:
+                MetronomeSDK::ContractV2::Subscription::Status::TaggedSymbol
             }
           )
         end
@@ -9875,6 +9792,136 @@ module MetronomeSDK
           end
         end
 
+        class PaymentGateConfig < MetronomeSDK::Internal::Type::BaseModel
+          OrHash =
+            T.type_alias do
+              T.any(
+                MetronomeSDK::ContractV2::Subscription::PaymentGateConfig,
+                MetronomeSDK::Internal::AnyHash
+              )
+            end
+
+          # Successful Stripe payment gates access to the subscription.
+          sig do
+            returns(
+              MetronomeSDK::ContractV2::Subscription::PaymentGateConfig::PaymentGateType::TaggedSymbol
+            )
+          end
+          attr_accessor :payment_gate_type
+
+          # Determines whether Stripe calculates tax for the payment-gated subscription.
+          sig do
+            returns(
+              T.nilable(
+                MetronomeSDK::ContractV2::Subscription::PaymentGateConfig::TaxType::TaggedSymbol
+              )
+            )
+          end
+          attr_reader :tax_type
+
+          sig do
+            params(
+              tax_type:
+                MetronomeSDK::ContractV2::Subscription::PaymentGateConfig::TaxType::OrSymbol
+            ).void
+          end
+          attr_writer :tax_type
+
+          sig do
+            params(
+              payment_gate_type:
+                MetronomeSDK::ContractV2::Subscription::PaymentGateConfig::PaymentGateType::OrSymbol,
+              tax_type:
+                MetronomeSDK::ContractV2::Subscription::PaymentGateConfig::TaxType::OrSymbol
+            ).returns(T.attached_class)
+          end
+          def self.new(
+            # Successful Stripe payment gates access to the subscription.
+            payment_gate_type:,
+            # Determines whether Stripe calculates tax for the payment-gated subscription.
+            tax_type: nil
+          )
+          end
+
+          sig do
+            override.returns(
+              {
+                payment_gate_type:
+                  MetronomeSDK::ContractV2::Subscription::PaymentGateConfig::PaymentGateType::TaggedSymbol,
+                tax_type:
+                  MetronomeSDK::ContractV2::Subscription::PaymentGateConfig::TaxType::TaggedSymbol
+              }
+            )
+          end
+          def to_hash
+          end
+
+          # Successful Stripe payment gates access to the subscription.
+          module PaymentGateType
+            extend MetronomeSDK::Internal::Type::Enum
+
+            TaggedSymbol =
+              T.type_alias do
+                T.all(
+                  Symbol,
+                  MetronomeSDK::ContractV2::Subscription::PaymentGateConfig::PaymentGateType
+                )
+              end
+            OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+            STRIPE =
+              T.let(
+                :STRIPE,
+                MetronomeSDK::ContractV2::Subscription::PaymentGateConfig::PaymentGateType::TaggedSymbol
+              )
+
+            sig do
+              override.returns(
+                T::Array[
+                  MetronomeSDK::ContractV2::Subscription::PaymentGateConfig::PaymentGateType::TaggedSymbol
+                ]
+              )
+            end
+            def self.values
+            end
+          end
+
+          # Determines whether Stripe calculates tax for the payment-gated subscription.
+          module TaxType
+            extend MetronomeSDK::Internal::Type::Enum
+
+            TaggedSymbol =
+              T.type_alias do
+                T.all(
+                  Symbol,
+                  MetronomeSDK::ContractV2::Subscription::PaymentGateConfig::TaxType
+                )
+              end
+            OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+            NONE =
+              T.let(
+                :NONE,
+                MetronomeSDK::ContractV2::Subscription::PaymentGateConfig::TaxType::TaggedSymbol
+              )
+            STRIPE =
+              T.let(
+                :STRIPE,
+                MetronomeSDK::ContractV2::Subscription::PaymentGateConfig::TaxType::TaggedSymbol
+              )
+
+            sig do
+              override.returns(
+                T::Array[
+                  MetronomeSDK::ContractV2::Subscription::PaymentGateConfig::TaxType::TaggedSymbol
+                ]
+              )
+            end
+            def self.values
+            end
+          end
+        end
+
         class SeatConfig < MetronomeSDK::Internal::Type::BaseModel
           OrHash =
             T.type_alias do
@@ -9907,6 +9954,52 @@ module MetronomeSDK
 
           sig { override.returns({ seat_group_key: String }) }
           def to_hash
+          end
+        end
+
+        module Status
+          extend MetronomeSDK::Internal::Type::Enum
+
+          TaggedSymbol =
+            T.type_alias do
+              T.all(Symbol, MetronomeSDK::ContractV2::Subscription::Status)
+            end
+          OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+          NOT_STARTED =
+            T.let(
+              :NOT_STARTED,
+              MetronomeSDK::ContractV2::Subscription::Status::TaggedSymbol
+            )
+          INCOMPLETE =
+            T.let(
+              :INCOMPLETE,
+              MetronomeSDK::ContractV2::Subscription::Status::TaggedSymbol
+            )
+          ACTIVE =
+            T.let(
+              :ACTIVE,
+              MetronomeSDK::ContractV2::Subscription::Status::TaggedSymbol
+            )
+          UNPAID =
+            T.let(
+              :UNPAID,
+              MetronomeSDK::ContractV2::Subscription::Status::TaggedSymbol
+            )
+          ENDED =
+            T.let(
+              :ENDED,
+              MetronomeSDK::ContractV2::Subscription::Status::TaggedSymbol
+            )
+
+          sig do
+            override.returns(
+              T::Array[
+                MetronomeSDK::ContractV2::Subscription::Status::TaggedSymbol
+              ]
+            )
+          end
+          def self.values
           end
         end
       end

@@ -488,6 +488,7 @@ module MetronomeSDK
                 {
                   credit_type: MetronomeSDK::CreditTypeData,
                   do_not_invoice: bool,
+                  quantity_to_fiat_conversion_rate: Float,
                   schedule_items: ::Array[MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddCommit::InvoiceSchedule::ScheduleItem]
                 }
 
@@ -502,6 +503,10 @@ module MetronomeSDK
 
                 def do_not_invoice=: (bool) -> bool
 
+                attr_reader quantity_to_fiat_conversion_rate: Float?
+
+                def quantity_to_fiat_conversion_rate=: (Float) -> Float
+
                 attr_reader schedule_items: ::Array[MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddCommit::InvoiceSchedule::ScheduleItem]?
 
                 def schedule_items=: (
@@ -511,12 +516,14 @@ module MetronomeSDK
                 def initialize: (
                   ?credit_type: MetronomeSDK::CreditTypeData,
                   ?do_not_invoice: bool,
+                  ?quantity_to_fiat_conversion_rate: Float,
                   ?schedule_items: ::Array[MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddCommit::InvoiceSchedule::ScheduleItem]
                 ) -> void
 
                 def to_hash: -> {
                   credit_type: MetronomeSDK::CreditTypeData,
                   do_not_invoice: bool,
+                  quantity_to_fiat_conversion_rate: Float,
                   schedule_items: ::Array[MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddCommit::InvoiceSchedule::ScheduleItem]
                 }
 
@@ -2187,8 +2194,11 @@ module MetronomeSDK
                 ending_before: Time,
                 fiat_credit_type_id: String,
                 name: String,
+                paid_quantity: Float,
+                payment_gate_config: MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription::PaymentGateConfig,
                 product_custom_fields: ::Hash[Symbol, String],
-                seat_config: MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription::SeatConfig
+                seat_config: MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription::SeatConfig,
+                status: MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription::status
               }
 
             class AddSubscription < MetronomeSDK::Internal::Type::BaseModel
@@ -2244,6 +2254,16 @@ module MetronomeSDK
 
               def name=: (String) -> String
 
+              attr_reader paid_quantity: Float?
+
+              def paid_quantity=: (Float) -> Float
+
+              attr_reader payment_gate_config: MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription::PaymentGateConfig?
+
+              def payment_gate_config=: (
+                MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription::PaymentGateConfig
+              ) -> MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription::PaymentGateConfig
+
               attr_reader product_custom_fields: ::Hash[Symbol, String]?
 
               def product_custom_fields=: (
@@ -2255,6 +2275,12 @@ module MetronomeSDK
               def seat_config=: (
                 MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription::SeatConfig
               ) -> MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription::SeatConfig
+
+              attr_reader status: MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription::status?
+
+              def status=: (
+                MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription::status
+              ) -> MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription::status
 
               def initialize: (
                 billing_periods: MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription::BillingPeriods,
@@ -2273,8 +2299,11 @@ module MetronomeSDK
                 ?ending_before: Time,
                 ?fiat_credit_type_id: String,
                 ?name: String,
+                ?paid_quantity: Float,
+                ?payment_gate_config: MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription::PaymentGateConfig,
                 ?product_custom_fields: ::Hash[Symbol, String],
-                ?seat_config: MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription::SeatConfig
+                ?seat_config: MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription::SeatConfig,
+                ?status: MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription::status
               ) -> void
 
               def to_hash: -> {
@@ -2294,8 +2323,11 @@ module MetronomeSDK
                 ending_before: Time,
                 fiat_credit_type_id: String,
                 name: String,
+                paid_quantity: Float,
+                payment_gate_config: MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription::PaymentGateConfig,
                 product_custom_fields: ::Hash[Symbol, String],
-                seat_config: MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription::SeatConfig
+                seat_config: MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription::SeatConfig,
+                status: MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription::status
               }
 
               type billing_periods =
@@ -2589,6 +2621,53 @@ module MetronomeSDK
                 end
               end
 
+              type payment_gate_config =
+                {
+                  payment_gate_type: MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription::PaymentGateConfig::payment_gate_type,
+                  tax_type: MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription::PaymentGateConfig::tax_type
+                }
+
+              class PaymentGateConfig < MetronomeSDK::Internal::Type::BaseModel
+                attr_accessor payment_gate_type: MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription::PaymentGateConfig::payment_gate_type
+
+                attr_reader tax_type: MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription::PaymentGateConfig::tax_type?
+
+                def tax_type=: (
+                  MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription::PaymentGateConfig::tax_type
+                ) -> MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription::PaymentGateConfig::tax_type
+
+                def initialize: (
+                  payment_gate_type: MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription::PaymentGateConfig::payment_gate_type,
+                  ?tax_type: MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription::PaymentGateConfig::tax_type
+                ) -> void
+
+                def to_hash: -> {
+                  payment_gate_type: MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription::PaymentGateConfig::payment_gate_type,
+                  tax_type: MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription::PaymentGateConfig::tax_type
+                }
+
+                type payment_gate_type = :STRIPE
+
+                module PaymentGateType
+                  extend MetronomeSDK::Internal::Type::Enum
+
+                  STRIPE: :STRIPE
+
+                  def self?.values: -> ::Array[MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription::PaymentGateConfig::payment_gate_type]
+                end
+
+                type tax_type = :NONE | :STRIPE
+
+                module TaxType
+                  extend MetronomeSDK::Internal::Type::Enum
+
+                  NONE: :NONE
+                  STRIPE: :STRIPE
+
+                  def self?.values: -> ::Array[MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription::PaymentGateConfig::tax_type]
+                end
+              end
+
               type seat_config = { seat_group_key: String }
 
               class SeatConfig < MetronomeSDK::Internal::Type::BaseModel
@@ -2597,6 +2676,21 @@ module MetronomeSDK
                 def initialize: (seat_group_key: String) -> void
 
                 def to_hash: -> { seat_group_key: String }
+              end
+
+              type status =
+                :NOT_STARTED | :INCOMPLETE | :ACTIVE | :UNPAID | :ENDED
+
+              module Status
+                extend MetronomeSDK::Internal::Type::Enum
+
+                NOT_STARTED: :NOT_STARTED
+                INCOMPLETE: :INCOMPLETE
+                ACTIVE: :ACTIVE
+                UNPAID: :UNPAID
+                ENDED: :ENDED
+
+                def self?.values: -> ::Array[MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription::status]
               end
             end
 
@@ -2890,6 +2984,7 @@ module MetronomeSDK
               type invoice_schedule =
                 {
                   add_schedule_items: ::Array[MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::UpdateCommit::InvoiceSchedule::AddScheduleItem],
+                  quantity_to_fiat_conversion_rate: Float,
                   remove_schedule_items: ::Array[MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::UpdateCommit::InvoiceSchedule::RemoveScheduleItem],
                   update_schedule_items: ::Array[MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::UpdateCommit::InvoiceSchedule::UpdateScheduleItem]
                 }
@@ -2900,6 +2995,10 @@ module MetronomeSDK
                 def add_schedule_items=: (
                   ::Array[MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::UpdateCommit::InvoiceSchedule::AddScheduleItem]
                 ) -> ::Array[MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::UpdateCommit::InvoiceSchedule::AddScheduleItem]
+
+                attr_reader quantity_to_fiat_conversion_rate: Float?
+
+                def quantity_to_fiat_conversion_rate=: (Float) -> Float
 
                 attr_reader remove_schedule_items: ::Array[MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::UpdateCommit::InvoiceSchedule::RemoveScheduleItem]?
 
@@ -2915,12 +3014,14 @@ module MetronomeSDK
 
                 def initialize: (
                   ?add_schedule_items: ::Array[MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::UpdateCommit::InvoiceSchedule::AddScheduleItem],
+                  ?quantity_to_fiat_conversion_rate: Float,
                   ?remove_schedule_items: ::Array[MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::UpdateCommit::InvoiceSchedule::RemoveScheduleItem],
                   ?update_schedule_items: ::Array[MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::UpdateCommit::InvoiceSchedule::UpdateScheduleItem]
                 ) -> void
 
                 def to_hash: -> {
                   add_schedule_items: ::Array[MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::UpdateCommit::InvoiceSchedule::AddScheduleItem],
+                  quantity_to_fiat_conversion_rate: Float,
                   remove_schedule_items: ::Array[MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::UpdateCommit::InvoiceSchedule::RemoveScheduleItem],
                   update_schedule_items: ::Array[MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::UpdateCommit::InvoiceSchedule::UpdateScheduleItem]
                 }
@@ -3299,6 +3400,7 @@ module MetronomeSDK
                 {
                   credit_type_id: String,
                   do_not_invoice: bool,
+                  quantity_to_fiat_conversion_rate: Float,
                   recurring_schedule: MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::UpdateDiscount::Schedule::RecurringSchedule,
                   schedule_items: ::Array[MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::UpdateDiscount::Schedule::ScheduleItem]
                 }
@@ -3311,6 +3413,10 @@ module MetronomeSDK
                 attr_reader do_not_invoice: bool?
 
                 def do_not_invoice=: (bool) -> bool
+
+                attr_reader quantity_to_fiat_conversion_rate: Float?
+
+                def quantity_to_fiat_conversion_rate=: (Float) -> Float
 
                 attr_reader recurring_schedule: MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::UpdateDiscount::Schedule::RecurringSchedule?
 
@@ -3327,6 +3433,7 @@ module MetronomeSDK
                 def initialize: (
                   ?credit_type_id: String,
                   ?do_not_invoice: bool,
+                  ?quantity_to_fiat_conversion_rate: Float,
                   ?recurring_schedule: MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::UpdateDiscount::Schedule::RecurringSchedule,
                   ?schedule_items: ::Array[MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::UpdateDiscount::Schedule::ScheduleItem]
                 ) -> void
@@ -3334,6 +3441,7 @@ module MetronomeSDK
                 def to_hash: -> {
                   credit_type_id: String,
                   do_not_invoice: bool,
+                  quantity_to_fiat_conversion_rate: Float,
                   recurring_schedule: MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::UpdateDiscount::Schedule::RecurringSchedule,
                   schedule_items: ::Array[MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::UpdateDiscount::Schedule::ScheduleItem]
                 }
@@ -4123,6 +4231,7 @@ module MetronomeSDK
               type invoice_schedule =
                 {
                   add_schedule_items: ::Array[MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::UpdateScheduledCharge::InvoiceSchedule::AddScheduleItem],
+                  quantity_to_fiat_conversion_rate: Float,
                   remove_schedule_items: ::Array[MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::UpdateScheduledCharge::InvoiceSchedule::RemoveScheduleItem],
                   update_schedule_items: ::Array[MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::UpdateScheduledCharge::InvoiceSchedule::UpdateScheduleItem]
                 }
@@ -4133,6 +4242,10 @@ module MetronomeSDK
                 def add_schedule_items=: (
                   ::Array[MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::UpdateScheduledCharge::InvoiceSchedule::AddScheduleItem]
                 ) -> ::Array[MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::UpdateScheduledCharge::InvoiceSchedule::AddScheduleItem]
+
+                attr_reader quantity_to_fiat_conversion_rate: Float?
+
+                def quantity_to_fiat_conversion_rate=: (Float) -> Float
 
                 attr_reader remove_schedule_items: ::Array[MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::UpdateScheduledCharge::InvoiceSchedule::RemoveScheduleItem]?
 
@@ -4148,12 +4261,14 @@ module MetronomeSDK
 
                 def initialize: (
                   ?add_schedule_items: ::Array[MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::UpdateScheduledCharge::InvoiceSchedule::AddScheduleItem],
+                  ?quantity_to_fiat_conversion_rate: Float,
                   ?remove_schedule_items: ::Array[MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::UpdateScheduledCharge::InvoiceSchedule::RemoveScheduleItem],
                   ?update_schedule_items: ::Array[MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::UpdateScheduledCharge::InvoiceSchedule::UpdateScheduleItem]
                 ) -> void
 
                 def to_hash: -> {
                   add_schedule_items: ::Array[MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::UpdateScheduledCharge::InvoiceSchedule::AddScheduleItem],
+                  quantity_to_fiat_conversion_rate: Float,
                   remove_schedule_items: ::Array[MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::UpdateScheduledCharge::InvoiceSchedule::RemoveScheduleItem],
                   update_schedule_items: ::Array[MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::UpdateScheduledCharge::InvoiceSchedule::UpdateScheduleItem]
                 }

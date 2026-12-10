@@ -655,6 +655,15 @@ module MetronomeSDK
 
       # @see MetronomeSDK::Models::Credit#subscription_config
       class SubscriptionConfig < MetronomeSDK::Internal::Type::BaseModel
+        # @!attribute access_policy
+        #   Controls when a customer can access this credit when the attached subscription
+        #   is payment-gated. `BILLING_PERIOD_PAID` releases the credit after payment for
+        #   its billing period. `INITIAL_BILLING_PERIOD_PAID_ONLY` releases the credit after
+        #   the first payment.
+        #
+        #   @return [Symbol, MetronomeSDK::Models::Credit::SubscriptionConfig::AccessPolicy, nil]
+        optional :access_policy, enum: -> { MetronomeSDK::Credit::SubscriptionConfig::AccessPolicy }
+
         # @!attribute allocation
         #
         #   @return [Symbol, MetronomeSDK::Models::Credit::SubscriptionConfig::Allocation, nil]
@@ -671,13 +680,36 @@ module MetronomeSDK
         #   @return [String, nil]
         optional :subscription_id, String
 
-        # @!method initialize(allocation: nil, apply_seat_increase_config: nil, subscription_id: nil)
+        # @!method initialize(access_policy: nil, allocation: nil, apply_seat_increase_config: nil, subscription_id: nil)
+        #   Some parameter documentations has been truncated, see
+        #   {MetronomeSDK::Models::Credit::SubscriptionConfig} for more details.
+        #
         #   The subscription configuration for this credit, if it was generated from a
         #   recurring credit with a subscription attached.
         #
+        #   @param access_policy [Symbol, MetronomeSDK::Models::Credit::SubscriptionConfig::AccessPolicy] Controls when a customer can access this credit when the attached subscription i
+        #
         #   @param allocation [Symbol, MetronomeSDK::Models::Credit::SubscriptionConfig::Allocation]
+        #
         #   @param apply_seat_increase_config [MetronomeSDK::Models::Credit::SubscriptionConfig::ApplySeatIncreaseConfig]
+        #
         #   @param subscription_id [String]
+
+        # Controls when a customer can access this credit when the attached subscription
+        # is payment-gated. `BILLING_PERIOD_PAID` releases the credit after payment for
+        # its billing period. `INITIAL_BILLING_PERIOD_PAID_ONLY` releases the credit after
+        # the first payment.
+        #
+        # @see MetronomeSDK::Models::Credit::SubscriptionConfig#access_policy
+        module AccessPolicy
+          extend MetronomeSDK::Internal::Type::Enum
+
+          BILLING_PERIOD_PAID = :BILLING_PERIOD_PAID
+          INITIAL_BILLING_PERIOD_PAID_ONLY = :INITIAL_BILLING_PERIOD_PAID_ONLY
+
+          # @!method self.values
+          #   @return [Array<Symbol>]
+        end
 
         # @see MetronomeSDK::Models::Credit::SubscriptionConfig#allocation
         module Allocation

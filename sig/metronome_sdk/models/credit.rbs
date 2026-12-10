@@ -646,12 +646,19 @@ module MetronomeSDK
 
       type subscription_config =
         {
+          access_policy: MetronomeSDK::Models::Credit::SubscriptionConfig::access_policy,
           allocation: MetronomeSDK::Models::Credit::SubscriptionConfig::allocation,
           apply_seat_increase_config: MetronomeSDK::Credit::SubscriptionConfig::ApplySeatIncreaseConfig,
           subscription_id: String
         }
 
       class SubscriptionConfig < MetronomeSDK::Internal::Type::BaseModel
+        attr_reader access_policy: MetronomeSDK::Models::Credit::SubscriptionConfig::access_policy?
+
+        def access_policy=: (
+          MetronomeSDK::Models::Credit::SubscriptionConfig::access_policy
+        ) -> MetronomeSDK::Models::Credit::SubscriptionConfig::access_policy
+
         attr_reader allocation: MetronomeSDK::Models::Credit::SubscriptionConfig::allocation?
 
         def allocation=: (
@@ -669,16 +676,30 @@ module MetronomeSDK
         def subscription_id=: (String) -> String
 
         def initialize: (
+          ?access_policy: MetronomeSDK::Models::Credit::SubscriptionConfig::access_policy,
           ?allocation: MetronomeSDK::Models::Credit::SubscriptionConfig::allocation,
           ?apply_seat_increase_config: MetronomeSDK::Credit::SubscriptionConfig::ApplySeatIncreaseConfig,
           ?subscription_id: String
         ) -> void
 
         def to_hash: -> {
+          access_policy: MetronomeSDK::Models::Credit::SubscriptionConfig::access_policy,
           allocation: MetronomeSDK::Models::Credit::SubscriptionConfig::allocation,
           apply_seat_increase_config: MetronomeSDK::Credit::SubscriptionConfig::ApplySeatIncreaseConfig,
           subscription_id: String
         }
+
+        type access_policy =
+          :BILLING_PERIOD_PAID | :INITIAL_BILLING_PERIOD_PAID_ONLY
+
+        module AccessPolicy
+          extend MetronomeSDK::Internal::Type::Enum
+
+          BILLING_PERIOD_PAID: :BILLING_PERIOD_PAID
+          INITIAL_BILLING_PERIOD_PAID_ONLY: :INITIAL_BILLING_PERIOD_PAID_ONLY
+
+          def self?.values: -> ::Array[MetronomeSDK::Models::Credit::SubscriptionConfig::access_policy]
+        end
 
         type allocation = :INDIVIDUAL | :POOLED
 

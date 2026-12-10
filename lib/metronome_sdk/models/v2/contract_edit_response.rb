@@ -474,18 +474,31 @@ module MetronomeSDK
                 #   @return [Boolean, nil]
                 optional :do_not_invoice, MetronomeSDK::Internal::Type::Boolean
 
+                # @!attribute quantity_to_fiat_conversion_rate
+                #   Fiat minor units (for example, USD cents) charged per unused native unit of a
+                #   quantity-based postpaid commit.
+                #
+                #   @return [Float, nil]
+                optional :quantity_to_fiat_conversion_rate, Float
+
                 # @!attribute schedule_items
                 #
                 #   @return [Array<MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddCommit::InvoiceSchedule::ScheduleItem>, nil]
                 optional :schedule_items,
                          -> { MetronomeSDK::Internal::Type::ArrayOf[MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddCommit::InvoiceSchedule::ScheduleItem] }
 
-                # @!method initialize(credit_type: nil, do_not_invoice: nil, schedule_items: nil)
+                # @!method initialize(credit_type: nil, do_not_invoice: nil, quantity_to_fiat_conversion_rate: nil, schedule_items: nil)
+                #   Some parameter documentations has been truncated, see
+                #   {MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddCommit::InvoiceSchedule}
+                #   for more details.
+                #
                 #   The schedule that the customer will be invoiced for this commit.
                 #
                 #   @param credit_type [MetronomeSDK::Models::CreditTypeData]
                 #
                 #   @param do_not_invoice [Boolean] If true, this schedule will not generate an invoice.
+                #
+                #   @param quantity_to_fiat_conversion_rate [Float] Fiat minor units (for example, USD cents) charged per unused native unit of a qu
                 #
                 #   @param schedule_items [Array<MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddCommit::InvoiceSchedule::ScheduleItem>]
 
@@ -2329,6 +2342,17 @@ module MetronomeSDK
               #   @return [String, nil]
               optional :name, String
 
+              # @!attribute paid_quantity
+              #
+              #   @return [Float, nil]
+              optional :paid_quantity, Float
+
+              # @!attribute payment_gate_config
+              #
+              #   @return [MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription::PaymentGateConfig, nil]
+              optional :payment_gate_config,
+                       -> { MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription::PaymentGateConfig }
+
               # @!attribute product_custom_fields
               #   Custom fields from the subscription product referenced by
               #   `subscription_rate.product`. These are distinct from the subscription instance's
@@ -2343,7 +2367,13 @@ module MetronomeSDK
               optional :seat_config,
                        -> { MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription::SeatConfig }
 
-              # @!method initialize(billing_periods:, collection_schedule:, created_at:, proration:, quantity_management_mode:, quantity_schedule:, starting_at:, subscription_rate:, id: nil, billing_cycle_config: nil, custom_credit_type_id: nil, custom_fields: nil, description: nil, ending_before: nil, fiat_credit_type_id: nil, name: nil, product_custom_fields: nil, seat_config: nil)
+              # @!attribute status
+              #
+              #   @return [Symbol, MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription::Status, nil]
+              optional :status,
+                       enum: -> { MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription::Status }
+
+              # @!method initialize(billing_periods:, collection_schedule:, created_at:, proration:, quantity_management_mode:, quantity_schedule:, starting_at:, subscription_rate:, id: nil, billing_cycle_config: nil, custom_credit_type_id: nil, custom_fields: nil, description: nil, ending_before: nil, fiat_credit_type_id: nil, name: nil, paid_quantity: nil, payment_gate_config: nil, product_custom_fields: nil, seat_config: nil, status: nil)
               #   Some parameter documentations has been truncated, see
               #   {MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription}
               #   for more details.
@@ -2380,9 +2410,15 @@ module MetronomeSDK
               #
               #   @param name [String]
               #
+              #   @param paid_quantity [Float]
+              #
+              #   @param payment_gate_config [MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription::PaymentGateConfig]
+              #
               #   @param product_custom_fields [Hash{Symbol=>String}] Custom fields from the subscription product referenced by `subscription_rate.pro
               #
               #   @param seat_config [MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription::SeatConfig]
+              #
+              #   @param status [Symbol, MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription::Status]
 
               # @see MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription#billing_periods
               class BillingPeriods < MetronomeSDK::Internal::Type::BaseModel
@@ -2682,6 +2718,53 @@ module MetronomeSDK
                 end
               end
 
+              # @see MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription#payment_gate_config
+              class PaymentGateConfig < MetronomeSDK::Internal::Type::BaseModel
+                # @!attribute payment_gate_type
+                #   Successful Stripe payment gates access to the subscription.
+                #
+                #   @return [Symbol, MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription::PaymentGateConfig::PaymentGateType]
+                required :payment_gate_type,
+                         enum: -> { MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription::PaymentGateConfig::PaymentGateType }
+
+                # @!attribute tax_type
+                #   Determines whether Stripe calculates tax for the payment-gated subscription.
+                #
+                #   @return [Symbol, MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription::PaymentGateConfig::TaxType, nil]
+                optional :tax_type,
+                         enum: -> { MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription::PaymentGateConfig::TaxType }
+
+                # @!method initialize(payment_gate_type:, tax_type: nil)
+                #   @param payment_gate_type [Symbol, MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription::PaymentGateConfig::PaymentGateType] Successful Stripe payment gates access to the subscription.
+                #
+                #   @param tax_type [Symbol, MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription::PaymentGateConfig::TaxType] Determines whether Stripe calculates tax for the payment-gated subscription.
+
+                # Successful Stripe payment gates access to the subscription.
+                #
+                # @see MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription::PaymentGateConfig#payment_gate_type
+                module PaymentGateType
+                  extend MetronomeSDK::Internal::Type::Enum
+
+                  STRIPE = :STRIPE
+
+                  # @!method self.values
+                  #   @return [Array<Symbol>]
+                end
+
+                # Determines whether Stripe calculates tax for the payment-gated subscription.
+                #
+                # @see MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription::PaymentGateConfig#tax_type
+                module TaxType
+                  extend MetronomeSDK::Internal::Type::Enum
+
+                  NONE = :NONE
+                  STRIPE = :STRIPE
+
+                  # @!method self.values
+                  #   @return [Array<Symbol>]
+                end
+              end
+
               # @see MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription#seat_config
               class SeatConfig < MetronomeSDK::Internal::Type::BaseModel
                 # @!attribute seat_group_key
@@ -2701,6 +2784,20 @@ module MetronomeSDK
                 #   for more details.
                 #
                 #   @param seat_group_key [String] The property name, sent on usage events, that identifies the seat ID associated
+              end
+
+              # @see MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription#status
+              module Status
+                extend MetronomeSDK::Internal::Type::Enum
+
+                NOT_STARTED = :NOT_STARTED
+                INCOMPLETE = :INCOMPLETE
+                ACTIVE = :ACTIVE
+                UNPAID = :UNPAID
+                ENDED = :ENDED
+
+                # @!method self.values
+                #   @return [Array<Symbol>]
               end
             end
 
@@ -3019,6 +3116,13 @@ module MetronomeSDK
                 optional :add_schedule_items,
                          -> { MetronomeSDK::Internal::Type::ArrayOf[MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::UpdateCommit::InvoiceSchedule::AddScheduleItem] }
 
+                # @!attribute quantity_to_fiat_conversion_rate
+                #   Updated fiat minor units (for example, USD cents) charged per unused native unit
+                #   of a quantity-based postpaid commit.
+                #
+                #   @return [Float, nil]
+                optional :quantity_to_fiat_conversion_rate, Float
+
                 # @!attribute remove_schedule_items
                 #
                 #   @return [Array<MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::UpdateCommit::InvoiceSchedule::RemoveScheduleItem>, nil]
@@ -3039,9 +3143,17 @@ module MetronomeSDK
                            ]
                          end
 
-                # @!method initialize(add_schedule_items: nil, remove_schedule_items: nil, update_schedule_items: nil)
+                # @!method initialize(add_schedule_items: nil, quantity_to_fiat_conversion_rate: nil, remove_schedule_items: nil, update_schedule_items: nil)
+                #   Some parameter documentations has been truncated, see
+                #   {MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::UpdateCommit::InvoiceSchedule}
+                #   for more details.
+                #
                 #   @param add_schedule_items [Array<MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::UpdateCommit::InvoiceSchedule::AddScheduleItem>]
+                #
+                #   @param quantity_to_fiat_conversion_rate [Float] Updated fiat minor units (for example, USD cents) charged per unused native unit
+                #
                 #   @param remove_schedule_items [Array<MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::UpdateCommit::InvoiceSchedule::RemoveScheduleItem>]
+                #
                 #   @param update_schedule_items [Array<MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::UpdateCommit::InvoiceSchedule::UpdateScheduleItem>]
 
                 class AddScheduleItem < MetronomeSDK::Internal::Type::BaseModel
@@ -3420,6 +3532,15 @@ module MetronomeSDK
                 #   @return [Boolean, nil]
                 optional :do_not_invoice, MetronomeSDK::Internal::Type::Boolean
 
+                # @!attribute quantity_to_fiat_conversion_rate
+                #   Positive conversion rate from unused quantity units to the invoice currency.
+                #   Required when adding quantity postpaid commits. Specify invoice amount or both
+                #   unit_price and quantity; the invoice total must equal access quantity times this
+                #   rate.
+                #
+                #   @return [Float, nil]
+                optional :quantity_to_fiat_conversion_rate, Float
+
                 # @!attribute recurring_schedule
                 #   Enter the unit price and quantity for the charge or instead only send the
                 #   amount. If amount is sent, the unit price is assumed to be the amount and
@@ -3436,7 +3557,7 @@ module MetronomeSDK
                 optional :schedule_items,
                          -> { MetronomeSDK::Internal::Type::ArrayOf[MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::UpdateDiscount::Schedule::ScheduleItem] }
 
-                # @!method initialize(credit_type_id: nil, do_not_invoice: nil, recurring_schedule: nil, schedule_items: nil)
+                # @!method initialize(credit_type_id: nil, do_not_invoice: nil, quantity_to_fiat_conversion_rate: nil, recurring_schedule: nil, schedule_items: nil)
                 #   Some parameter documentations has been truncated, see
                 #   {MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::UpdateDiscount::Schedule}
                 #   for more details.
@@ -3446,6 +3567,8 @@ module MetronomeSDK
                 #   @param credit_type_id [String] Defaults to USD (cents) if not passed.
                 #
                 #   @param do_not_invoice [Boolean] This field is only applicable to commit invoice schedules. If true, this schedul
+                #
+                #   @param quantity_to_fiat_conversion_rate [Float] Positive conversion rate from unused quantity units to the invoice currency. Req
                 #
                 #   @param recurring_schedule [MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::UpdateDiscount::Schedule::RecurringSchedule] Enter the unit price and quantity for the charge or instead only send the amount
                 #
@@ -4288,6 +4411,13 @@ module MetronomeSDK
                            ]
                          end
 
+                # @!attribute quantity_to_fiat_conversion_rate
+                #   Updated fiat minor units (for example, USD cents) charged per unused native unit
+                #   of a quantity-based postpaid commit.
+                #
+                #   @return [Float, nil]
+                optional :quantity_to_fiat_conversion_rate, Float
+
                 # @!attribute remove_schedule_items
                 #
                 #   @return [Array<MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::UpdateScheduledCharge::InvoiceSchedule::RemoveScheduleItem>, nil]
@@ -4308,9 +4438,17 @@ module MetronomeSDK
                            ]
                          end
 
-                # @!method initialize(add_schedule_items: nil, remove_schedule_items: nil, update_schedule_items: nil)
+                # @!method initialize(add_schedule_items: nil, quantity_to_fiat_conversion_rate: nil, remove_schedule_items: nil, update_schedule_items: nil)
+                #   Some parameter documentations has been truncated, see
+                #   {MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::UpdateScheduledCharge::InvoiceSchedule}
+                #   for more details.
+                #
                 #   @param add_schedule_items [Array<MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::UpdateScheduledCharge::InvoiceSchedule::AddScheduleItem>]
+                #
+                #   @param quantity_to_fiat_conversion_rate [Float] Updated fiat minor units (for example, USD cents) charged per unused native unit
+                #
                 #   @param remove_schedule_items [Array<MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::UpdateScheduledCharge::InvoiceSchedule::RemoveScheduleItem>]
+                #
                 #   @param update_schedule_items [Array<MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::UpdateScheduledCharge::InvoiceSchedule::UpdateScheduleItem>]
 
                 class AddScheduleItem < MetronomeSDK::Internal::Type::BaseModel

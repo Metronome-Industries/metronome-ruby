@@ -139,8 +139,8 @@ module MetronomeSDK
 
           # @!attribute access_schedule
           #   Required: Schedule for distributing the commit to the customer. For "POSTPAID"
-          #   commits only one schedule item is allowed and amount must match invoice_schedule
-          #   total.
+          #   commits only one schedule item is allowed. Spend access must match the invoice
+          #   total; quantity access specifies the committed quantity units.
           #
           #   @return [MetronomeSDK::Models::V1::ContractAmendParams::Commit::AccessSchedule, nil]
           optional :access_schedule, -> { MetronomeSDK::V1::ContractAmendParams::Commit::AccessSchedule }
@@ -186,10 +186,11 @@ module MetronomeSDK
           optional :hierarchy_configuration, -> { MetronomeSDK::CommitHierarchyConfiguration }
 
           # @!attribute invoice_schedule
-          #   Required for "POSTPAID" commits: the true up invoice will be generated at this
-          #   time and only one schedule item is allowed; the total must match access_schedule
-          #   amount. Optional for "PREPAID" commits: if not provided, this will be a
-          #   "complimentary" commit with no invoice.
+          #   Required for "POSTPAID" commits: one true-up invoice date at or after access
+          #   ends. Spend totals must match access; quantity commits require
+          #   quantity_to_fiat_conversion_rate and an explicit fiat invoice total equal to
+          #   access quantity times the conversion rate. Optional for "PREPAID" commits: if
+          #   not provided, this will be a "complimentary" commit with no invoice.
           #
           #   @return [MetronomeSDK::Models::V1::ContractAmendParams::Commit::InvoiceSchedule, nil]
           optional :invoice_schedule, -> { MetronomeSDK::V1::ContractAmendParams::Commit::InvoiceSchedule }
@@ -220,6 +221,8 @@ module MetronomeSDK
 
           # @!attribute rollover_fraction
           #   Fraction of unused segments that will be rolled over. Must be between 0 and 1.
+          #   Quantity postpaid commits do not support rollover; omit this field or set it
+          #   to 0.
           #
           #   @return [Float, nil]
           optional :rollover_fraction, Float
@@ -269,7 +272,7 @@ module MetronomeSDK
           #
           #   @param hierarchy_configuration [MetronomeSDK::Models::CommitHierarchyConfiguration] Optional configuration for commit hierarchy access control
           #
-          #   @param invoice_schedule [MetronomeSDK::Models::V1::ContractAmendParams::Commit::InvoiceSchedule] Required for "POSTPAID" commits: the true up invoice will be generated at this t
+          #   @param invoice_schedule [MetronomeSDK::Models::V1::ContractAmendParams::Commit::InvoiceSchedule] Required for "POSTPAID" commits: one true-up invoice date at or after access end
           #
           #   @param name [String] displayed on invoices
           #
@@ -279,7 +282,7 @@ module MetronomeSDK
           #
           #   @param rate_type [Symbol, MetronomeSDK::Models::V1::ContractAmendParams::Commit::RateType]
           #
-          #   @param rollover_fraction [Float] Fraction of unused segments that will be rolled over. Must be between 0 and 1.
+          #   @param rollover_fraction [Float] Fraction of unused segments that will be rolled over. Must be between 0 and 1. Q
           #
           #   @param specifiers [Array<MetronomeSDK::Models::CommitSpecifierInput>] List of filters that determine what kind of customer usage draws down a commit o
           #
@@ -327,8 +330,8 @@ module MetronomeSDK
             #   details.
             #
             #   Required: Schedule for distributing the commit to the customer. For "POSTPAID"
-            #   commits only one schedule item is allowed and amount must match invoice_schedule
-            #   total.
+            #   commits only one schedule item is allowed. Spend access must match the invoice
+            #   total; quantity access specifies the committed quantity units.
             #
             #   @param schedule_items [Array<MetronomeSDK::Models::V1::ContractAmendParams::Commit::AccessSchedule::ScheduleItem>]
             #
@@ -393,6 +396,16 @@ module MetronomeSDK
             #   @return [Boolean, nil]
             optional :do_not_invoice, MetronomeSDK::Internal::Type::Boolean
 
+            # @!attribute quantity_to_fiat_conversion_rate
+            #   Positive conversion rate from unused quantity units to the invoice currency.
+            #   Must be greater than zero; zero-rate postpaid settlement is not supported.
+            #   Required when adding quantity postpaid commits. Specify invoice amount or both
+            #   unit_price and quantity; the invoice total must equal access quantity times this
+            #   rate.
+            #
+            #   @return [Float, nil]
+            optional :quantity_to_fiat_conversion_rate, Float
+
             # @!attribute recurring_schedule
             #   Enter the unit price and quantity for the charge or instead only send the
             #   amount. If amount is sent, the unit price is assumed to be the amount and
@@ -409,19 +422,22 @@ module MetronomeSDK
             optional :schedule_items,
                      -> { MetronomeSDK::Internal::Type::ArrayOf[MetronomeSDK::V1::ContractAmendParams::Commit::InvoiceSchedule::ScheduleItem] }
 
-            # @!method initialize(credit_type_id: nil, do_not_invoice: nil, recurring_schedule: nil, schedule_items: nil)
+            # @!method initialize(credit_type_id: nil, do_not_invoice: nil, quantity_to_fiat_conversion_rate: nil, recurring_schedule: nil, schedule_items: nil)
             #   Some parameter documentations has been truncated, see
             #   {MetronomeSDK::Models::V1::ContractAmendParams::Commit::InvoiceSchedule} for
             #   more details.
             #
-            #   Required for "POSTPAID" commits: the true up invoice will be generated at this
-            #   time and only one schedule item is allowed; the total must match access_schedule
-            #   amount. Optional for "PREPAID" commits: if not provided, this will be a
-            #   "complimentary" commit with no invoice.
+            #   Required for "POSTPAID" commits: one true-up invoice date at or after access
+            #   ends. Spend totals must match access; quantity commits require
+            #   quantity_to_fiat_conversion_rate and an explicit fiat invoice total equal to
+            #   access quantity times the conversion rate. Optional for "PREPAID" commits: if
+            #   not provided, this will be a "complimentary" commit with no invoice.
             #
             #   @param credit_type_id [String] Defaults to USD (cents) if not passed.
             #
             #   @param do_not_invoice [Boolean] This field is only applicable to commit invoice schedules. If true, this schedul
+            #
+            #   @param quantity_to_fiat_conversion_rate [Float] Positive conversion rate from unused quantity units to the invoice currency. Mus
             #
             #   @param recurring_schedule [MetronomeSDK::Models::V1::ContractAmendParams::Commit::InvoiceSchedule::RecurringSchedule] Enter the unit price and quantity for the charge or instead only send the amount
             #
@@ -862,6 +878,16 @@ module MetronomeSDK
             #   @return [Boolean, nil]
             optional :do_not_invoice, MetronomeSDK::Internal::Type::Boolean
 
+            # @!attribute quantity_to_fiat_conversion_rate
+            #   Positive conversion rate from unused quantity units to the invoice currency.
+            #   Must be greater than zero; zero-rate postpaid settlement is not supported.
+            #   Required when adding quantity postpaid commits. Specify invoice amount or both
+            #   unit_price and quantity; the invoice total must equal access quantity times this
+            #   rate.
+            #
+            #   @return [Float, nil]
+            optional :quantity_to_fiat_conversion_rate, Float
+
             # @!attribute recurring_schedule
             #   Enter the unit price and quantity for the charge or instead only send the
             #   amount. If amount is sent, the unit price is assumed to be the amount and
@@ -878,7 +904,7 @@ module MetronomeSDK
             optional :schedule_items,
                      -> { MetronomeSDK::Internal::Type::ArrayOf[MetronomeSDK::V1::ContractAmendParams::Discount::Schedule::ScheduleItem] }
 
-            # @!method initialize(credit_type_id: nil, do_not_invoice: nil, recurring_schedule: nil, schedule_items: nil)
+            # @!method initialize(credit_type_id: nil, do_not_invoice: nil, quantity_to_fiat_conversion_rate: nil, recurring_schedule: nil, schedule_items: nil)
             #   Some parameter documentations has been truncated, see
             #   {MetronomeSDK::Models::V1::ContractAmendParams::Discount::Schedule} for more
             #   details.
@@ -888,6 +914,8 @@ module MetronomeSDK
             #   @param credit_type_id [String] Defaults to USD (cents) if not passed.
             #
             #   @param do_not_invoice [Boolean] This field is only applicable to commit invoice schedules. If true, this schedul
+            #
+            #   @param quantity_to_fiat_conversion_rate [Float] Positive conversion rate from unused quantity units to the invoice currency. Mus
             #
             #   @param recurring_schedule [MetronomeSDK::Models::V1::ContractAmendParams::Discount::Schedule::RecurringSchedule] Enter the unit price and quantity for the charge or instead only send the amount
             #
@@ -1635,6 +1663,16 @@ module MetronomeSDK
             #   @return [Boolean, nil]
             optional :do_not_invoice, MetronomeSDK::Internal::Type::Boolean
 
+            # @!attribute quantity_to_fiat_conversion_rate
+            #   Positive conversion rate from unused quantity units to the invoice currency.
+            #   Must be greater than zero; zero-rate postpaid settlement is not supported.
+            #   Required when adding quantity postpaid commits. Specify invoice amount or both
+            #   unit_price and quantity; the invoice total must equal access quantity times this
+            #   rate.
+            #
+            #   @return [Float, nil]
+            optional :quantity_to_fiat_conversion_rate, Float
+
             # @!attribute recurring_schedule
             #   Enter the unit price and quantity for the charge or instead only send the
             #   amount. If amount is sent, the unit price is assumed to be the amount and
@@ -1651,7 +1689,7 @@ module MetronomeSDK
             optional :schedule_items,
                      -> { MetronomeSDK::Internal::Type::ArrayOf[MetronomeSDK::V1::ContractAmendParams::ScheduledCharge::Schedule::ScheduleItem] }
 
-            # @!method initialize(credit_type_id: nil, do_not_invoice: nil, recurring_schedule: nil, schedule_items: nil)
+            # @!method initialize(credit_type_id: nil, do_not_invoice: nil, quantity_to_fiat_conversion_rate: nil, recurring_schedule: nil, schedule_items: nil)
             #   Some parameter documentations has been truncated, see
             #   {MetronomeSDK::Models::V1::ContractAmendParams::ScheduledCharge::Schedule} for
             #   more details.
@@ -1661,6 +1699,8 @@ module MetronomeSDK
             #   @param credit_type_id [String] Defaults to USD (cents) if not passed.
             #
             #   @param do_not_invoice [Boolean] This field is only applicable to commit invoice schedules. If true, this schedul
+            #
+            #   @param quantity_to_fiat_conversion_rate [Float] Positive conversion rate from unused quantity units to the invoice currency. Mus
             #
             #   @param recurring_schedule [MetronomeSDK::Models::V1::ContractAmendParams::ScheduledCharge::Schedule::RecurringSchedule] Enter the unit price and quantity for the charge or instead only send the amount
             #

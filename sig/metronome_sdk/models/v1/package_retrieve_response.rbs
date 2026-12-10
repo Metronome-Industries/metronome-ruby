@@ -504,7 +504,8 @@ module MetronomeSDK
               {
                 credit_type: MetronomeSDK::CreditTypeData,
                 do_not_invoice: bool,
-                schedule_items: ::Array[MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::Commit::InvoiceSchedule::ScheduleItem]
+                schedule_items: ::Array[MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::Commit::InvoiceSchedule::ScheduleItem],
+                quantity_to_fiat_conversion_rate: Float
               }
 
             class InvoiceSchedule < MetronomeSDK::Internal::Type::BaseModel
@@ -514,16 +515,22 @@ module MetronomeSDK
 
               attr_accessor schedule_items: ::Array[MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::Commit::InvoiceSchedule::ScheduleItem]
 
+              attr_reader quantity_to_fiat_conversion_rate: Float?
+
+              def quantity_to_fiat_conversion_rate=: (Float) -> Float
+
               def initialize: (
                 credit_type: MetronomeSDK::CreditTypeData,
                 do_not_invoice: bool,
-                schedule_items: ::Array[MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::Commit::InvoiceSchedule::ScheduleItem]
+                schedule_items: ::Array[MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::Commit::InvoiceSchedule::ScheduleItem],
+                ?quantity_to_fiat_conversion_rate: Float
               ) -> void
 
               def to_hash: -> {
                 credit_type: MetronomeSDK::CreditTypeData,
                 do_not_invoice: bool,
-                schedule_items: ::Array[MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::Commit::InvoiceSchedule::ScheduleItem]
+                schedule_items: ::Array[MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::Commit::InvoiceSchedule::ScheduleItem],
+                quantity_to_fiat_conversion_rate: Float
               }
 
               type schedule_item =
@@ -984,7 +991,8 @@ module MetronomeSDK
             type schedule =
               {
                 credit_type: MetronomeSDK::CreditTypeData,
-                schedule_items: ::Array[MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::ScheduledCharge::Schedule::ScheduleItem]
+                schedule_items: ::Array[MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::ScheduledCharge::Schedule::ScheduleItem],
+                quantity_to_fiat_conversion_rate: Float
               }
 
             class Schedule < MetronomeSDK::Internal::Type::BaseModel
@@ -992,14 +1000,20 @@ module MetronomeSDK
 
               attr_accessor schedule_items: ::Array[MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::ScheduledCharge::Schedule::ScheduleItem]
 
+              attr_reader quantity_to_fiat_conversion_rate: Float?
+
+              def quantity_to_fiat_conversion_rate=: (Float) -> Float
+
               def initialize: (
                 credit_type: MetronomeSDK::CreditTypeData,
-                schedule_items: ::Array[MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::ScheduledCharge::Schedule::ScheduleItem]
+                schedule_items: ::Array[MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::ScheduledCharge::Schedule::ScheduleItem],
+                ?quantity_to_fiat_conversion_rate: Float
               ) -> void
 
               def to_hash: -> {
                 credit_type: MetronomeSDK::CreditTypeData,
-                schedule_items: ::Array[MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::ScheduledCharge::Schedule::ScheduleItem]
+                schedule_items: ::Array[MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::ScheduledCharge::Schedule::ScheduleItem],
+                quantity_to_fiat_conversion_rate: Float
               }
 
               type schedule_item =
@@ -1995,7 +2009,8 @@ module MetronomeSDK
               {
                 allocation: MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::RecurringCommit::SubscriptionConfig::allocation,
                 apply_seat_increase_config: MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::RecurringCommit::SubscriptionConfig::ApplySeatIncreaseConfig,
-                subscription_template_id: String
+                subscription_template_id: String,
+                access_policy: MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::RecurringCommit::SubscriptionConfig::access_policy
               }
 
             class SubscriptionConfig < MetronomeSDK::Internal::Type::BaseModel
@@ -2005,16 +2020,24 @@ module MetronomeSDK
 
               attr_accessor subscription_template_id: String
 
+              attr_reader access_policy: MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::RecurringCommit::SubscriptionConfig::access_policy?
+
+              def access_policy=: (
+                MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::RecurringCommit::SubscriptionConfig::access_policy
+              ) -> MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::RecurringCommit::SubscriptionConfig::access_policy
+
               def initialize: (
                 allocation: MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::RecurringCommit::SubscriptionConfig::allocation,
                 apply_seat_increase_config: MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::RecurringCommit::SubscriptionConfig::ApplySeatIncreaseConfig,
-                subscription_template_id: String
+                subscription_template_id: String,
+                ?access_policy: MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::RecurringCommit::SubscriptionConfig::access_policy
               ) -> void
 
               def to_hash: -> {
                 allocation: MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::RecurringCommit::SubscriptionConfig::allocation,
                 apply_seat_increase_config: MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::RecurringCommit::SubscriptionConfig::ApplySeatIncreaseConfig,
-                subscription_template_id: String
+                subscription_template_id: String,
+                access_policy: MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::RecurringCommit::SubscriptionConfig::access_policy
               }
 
               type allocation = :INDIVIDUAL | :POOLED
@@ -2036,6 +2059,18 @@ module MetronomeSDK
                 def initialize: (is_prorated: bool) -> void
 
                 def to_hash: -> { is_prorated: bool }
+              end
+
+              type access_policy =
+                :BILLING_PERIOD_PAID | :INITIAL_BILLING_PERIOD_PAID_ONLY
+
+              module AccessPolicy
+                extend MetronomeSDK::Internal::Type::Enum
+
+                BILLING_PERIOD_PAID: :BILLING_PERIOD_PAID
+                INITIAL_BILLING_PERIOD_PAID_ONLY: :INITIAL_BILLING_PERIOD_PAID_ONLY
+
+                def self?.values: -> ::Array[MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::RecurringCommit::SubscriptionConfig::access_policy]
               end
             end
           end
@@ -2463,7 +2498,8 @@ module MetronomeSDK
               {
                 allocation: MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::RecurringCredit::SubscriptionConfig::allocation,
                 apply_seat_increase_config: MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::RecurringCredit::SubscriptionConfig::ApplySeatIncreaseConfig,
-                subscription_template_id: String
+                subscription_template_id: String,
+                access_policy: MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::RecurringCredit::SubscriptionConfig::access_policy
               }
 
             class SubscriptionConfig < MetronomeSDK::Internal::Type::BaseModel
@@ -2473,16 +2509,24 @@ module MetronomeSDK
 
               attr_accessor subscription_template_id: String
 
+              attr_reader access_policy: MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::RecurringCredit::SubscriptionConfig::access_policy?
+
+              def access_policy=: (
+                MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::RecurringCredit::SubscriptionConfig::access_policy
+              ) -> MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::RecurringCredit::SubscriptionConfig::access_policy
+
               def initialize: (
                 allocation: MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::RecurringCredit::SubscriptionConfig::allocation,
                 apply_seat_increase_config: MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::RecurringCredit::SubscriptionConfig::ApplySeatIncreaseConfig,
-                subscription_template_id: String
+                subscription_template_id: String,
+                ?access_policy: MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::RecurringCredit::SubscriptionConfig::access_policy
               ) -> void
 
               def to_hash: -> {
                 allocation: MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::RecurringCredit::SubscriptionConfig::allocation,
                 apply_seat_increase_config: MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::RecurringCredit::SubscriptionConfig::ApplySeatIncreaseConfig,
-                subscription_template_id: String
+                subscription_template_id: String,
+                access_policy: MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::RecurringCredit::SubscriptionConfig::access_policy
               }
 
               type allocation = :INDIVIDUAL | :POOLED
@@ -2504,6 +2548,18 @@ module MetronomeSDK
                 def initialize: (is_prorated: bool) -> void
 
                 def to_hash: -> { is_prorated: bool }
+              end
+
+              type access_policy =
+                :BILLING_PERIOD_PAID | :INITIAL_BILLING_PERIOD_PAID_ONLY
+
+              module AccessPolicy
+                extend MetronomeSDK::Internal::Type::Enum
+
+                BILLING_PERIOD_PAID: :BILLING_PERIOD_PAID
+                INITIAL_BILLING_PERIOD_PAID_ONLY: :INITIAL_BILLING_PERIOD_PAID_ONLY
+
+                def self?.values: -> ::Array[MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::RecurringCredit::SubscriptionConfig::access_policy]
               end
             end
           end
@@ -2638,6 +2694,7 @@ module MetronomeSDK
               fiat_credit_type_id: String,
               initial_quantity: Float,
               name: String,
+              payment_gate_config: MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::Subscription::PaymentGateConfig,
               quantity_management_mode: MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::Subscription::quantity_management_mode,
               seat_config: MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::Subscription::SeatConfig,
               starting_at_offset: MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::Subscription::StartingAtOffset,
@@ -2693,6 +2750,12 @@ module MetronomeSDK
 
             def name=: (String) -> String
 
+            attr_reader payment_gate_config: MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::Subscription::PaymentGateConfig?
+
+            def payment_gate_config=: (
+              MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::Subscription::PaymentGateConfig
+            ) -> MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::Subscription::PaymentGateConfig
+
             attr_reader quantity_management_mode: MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::Subscription::quantity_management_mode?
 
             def quantity_management_mode=: (
@@ -2728,6 +2791,7 @@ module MetronomeSDK
               ?fiat_credit_type_id: String,
               ?initial_quantity: Float,
               ?name: String,
+              ?payment_gate_config: MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::Subscription::PaymentGateConfig,
               ?quantity_management_mode: MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::Subscription::quantity_management_mode,
               ?seat_config: MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::Subscription::SeatConfig,
               ?starting_at_offset: MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::Subscription::StartingAtOffset,
@@ -2747,6 +2811,7 @@ module MetronomeSDK
               fiat_credit_type_id: String,
               initial_quantity: Float,
               name: String,
+              payment_gate_config: MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::Subscription::PaymentGateConfig,
               quantity_management_mode: MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::Subscription::quantity_management_mode,
               seat_config: MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::Subscription::SeatConfig,
               starting_at_offset: MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::Subscription::StartingAtOffset,
@@ -2980,6 +3045,53 @@ module MetronomeSDK
                 YEARS: :YEARS
 
                 def self?.values: -> ::Array[MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::Subscription::Duration::unit]
+              end
+            end
+
+            type payment_gate_config =
+              {
+                payment_gate_type: MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::Subscription::PaymentGateConfig::payment_gate_type,
+                tax_type: MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::Subscription::PaymentGateConfig::tax_type
+              }
+
+            class PaymentGateConfig < MetronomeSDK::Internal::Type::BaseModel
+              attr_accessor payment_gate_type: MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::Subscription::PaymentGateConfig::payment_gate_type
+
+              attr_reader tax_type: MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::Subscription::PaymentGateConfig::tax_type?
+
+              def tax_type=: (
+                MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::Subscription::PaymentGateConfig::tax_type
+              ) -> MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::Subscription::PaymentGateConfig::tax_type
+
+              def initialize: (
+                payment_gate_type: MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::Subscription::PaymentGateConfig::payment_gate_type,
+                ?tax_type: MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::Subscription::PaymentGateConfig::tax_type
+              ) -> void
+
+              def to_hash: -> {
+                payment_gate_type: MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::Subscription::PaymentGateConfig::payment_gate_type,
+                tax_type: MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::Subscription::PaymentGateConfig::tax_type
+              }
+
+              type payment_gate_type = :STRIPE
+
+              module PaymentGateType
+                extend MetronomeSDK::Internal::Type::Enum
+
+                STRIPE: :STRIPE
+
+                def self?.values: -> ::Array[MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::Subscription::PaymentGateConfig::payment_gate_type]
+              end
+
+              type tax_type = :NONE | :STRIPE
+
+              module TaxType
+                extend MetronomeSDK::Internal::Type::Enum
+
+                NONE: :NONE
+                STRIPE: :STRIPE
+
+                def self?.values: -> ::Array[MetronomeSDK::Models::V1::PackageRetrieveResponse::Data::Subscription::PaymentGateConfig::tax_type]
               end
             end
 
