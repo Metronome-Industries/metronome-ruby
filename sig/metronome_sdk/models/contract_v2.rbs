@@ -2836,6 +2836,7 @@ module MetronomeSDK
           applicable_product_ids: ::Array[String],
           applicable_product_tags: ::Array[String],
           contract: MetronomeSDK::ContractV2::RecurringCommit::Contract,
+          custom_fields: ::Hash[Symbol, String],
           description: String,
           ending_before: Time,
           hierarchy_configuration: MetronomeSDK::CommitHierarchyConfiguration,
@@ -2880,6 +2881,10 @@ module MetronomeSDK
         def contract=: (
           MetronomeSDK::ContractV2::RecurringCommit::Contract
         ) -> MetronomeSDK::ContractV2::RecurringCommit::Contract
+
+        attr_reader custom_fields: ::Hash[Symbol, String]?
+
+        def custom_fields=: (::Hash[Symbol, String]) -> ::Hash[Symbol, String]
 
         attr_reader description: String?
 
@@ -2951,6 +2956,7 @@ module MetronomeSDK
           ?applicable_product_ids: ::Array[String],
           ?applicable_product_tags: ::Array[String],
           ?contract: MetronomeSDK::ContractV2::RecurringCommit::Contract,
+          ?custom_fields: ::Hash[Symbol, String],
           ?description: String,
           ?ending_before: Time,
           ?hierarchy_configuration: MetronomeSDK::CommitHierarchyConfiguration,
@@ -2977,6 +2983,7 @@ module MetronomeSDK
           applicable_product_ids: ::Array[String],
           applicable_product_tags: ::Array[String],
           contract: MetronomeSDK::ContractV2::RecurringCommit::Contract,
+          custom_fields: ::Hash[Symbol, String],
           description: String,
           ending_before: Time,
           hierarchy_configuration: MetronomeSDK::CommitHierarchyConfiguration,
@@ -3273,6 +3280,7 @@ module MetronomeSDK
           applicable_product_ids: ::Array[String],
           applicable_product_tags: ::Array[String],
           contract: MetronomeSDK::ContractV2::RecurringCredit::Contract,
+          custom_fields: ::Hash[Symbol, String],
           description: String,
           ending_before: Time,
           hierarchy_configuration: MetronomeSDK::CommitHierarchyConfiguration,
@@ -3316,6 +3324,10 @@ module MetronomeSDK
         def contract=: (
           MetronomeSDK::ContractV2::RecurringCredit::Contract
         ) -> MetronomeSDK::ContractV2::RecurringCredit::Contract
+
+        attr_reader custom_fields: ::Hash[Symbol, String]?
+
+        def custom_fields=: (::Hash[Symbol, String]) -> ::Hash[Symbol, String]
 
         attr_reader description: String?
 
@@ -3381,6 +3393,7 @@ module MetronomeSDK
           ?applicable_product_ids: ::Array[String],
           ?applicable_product_tags: ::Array[String],
           ?contract: MetronomeSDK::ContractV2::RecurringCredit::Contract,
+          ?custom_fields: ::Hash[Symbol, String],
           ?description: String,
           ?ending_before: Time,
           ?hierarchy_configuration: MetronomeSDK::CommitHierarchyConfiguration,
@@ -3406,6 +3419,7 @@ module MetronomeSDK
           applicable_product_ids: ::Array[String],
           applicable_product_tags: ::Array[String],
           contract: MetronomeSDK::ContractV2::RecurringCredit::Contract,
+          custom_fields: ::Hash[Symbol, String],
           description: String,
           ending_before: Time,
           hierarchy_configuration: MetronomeSDK::CommitHierarchyConfiguration,

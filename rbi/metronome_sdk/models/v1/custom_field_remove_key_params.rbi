@@ -171,6 +171,26 @@ module MetronomeSDK
               :package_scheduled_charge,
               MetronomeSDK::V1::CustomFieldRemoveKeyParams::Entity::TaggedSymbol
             )
+          RECURRING_COMMIT =
+            T.let(
+              :recurring_commit,
+              MetronomeSDK::V1::CustomFieldRemoveKeyParams::Entity::TaggedSymbol
+            )
+          RECURRING_CREDIT =
+            T.let(
+              :recurring_credit,
+              MetronomeSDK::V1::CustomFieldRemoveKeyParams::Entity::TaggedSymbol
+            )
+          PACKAGE_RECURRING_COMMIT =
+            T.let(
+              :package_recurring_commit,
+              MetronomeSDK::V1::CustomFieldRemoveKeyParams::Entity::TaggedSymbol
+            )
+          PACKAGE_RECURRING_CREDIT =
+            T.let(
+              :package_recurring_credit,
+              MetronomeSDK::V1::CustomFieldRemoveKeyParams::Entity::TaggedSymbol
+            )
 
           sig do
             override.returns(

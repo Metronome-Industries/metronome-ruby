@@ -29,6 +29,13 @@ module MetronomeSDK
         #   @return [Boolean, nil]
         optional :allow_ending_before_finalized_invoice, MetronomeSDK::Internal::Type::Boolean
 
+        # @!attribute allow_subhour_alignment
+        #   If true, `ending_before` may fall off an hour boundary (e.g. 1:30 instead of
+        #   1:00). Defaults to false, which requires it to be on an hour boundary.
+        #
+        #   @return [Boolean, nil]
+        optional :allow_subhour_alignment, MetronomeSDK::Internal::Type::Boolean
+
         # @!attribute ending_before
         #   RFC 3339 timestamp indicating when the contract will end (exclusive). If not
         #   provided, the contract will be updated to be open-ended.
@@ -36,7 +43,7 @@ module MetronomeSDK
         #   @return [Time, nil]
         optional :ending_before, Time
 
-        # @!method initialize(contract_id:, customer_id:, allow_ending_before_finalized_invoice: nil, ending_before: nil, request_options: {})
+        # @!method initialize(contract_id:, customer_id:, allow_ending_before_finalized_invoice: nil, allow_subhour_alignment: nil, ending_before: nil, request_options: {})
         #   Some parameter documentations has been truncated, see
         #   {MetronomeSDK::Models::V1::ContractUpdateEndDateParams} for more details.
         #
@@ -45,6 +52,8 @@ module MetronomeSDK
         #   @param customer_id [String] ID of the customer whose contract is to be updated
         #
         #   @param allow_ending_before_finalized_invoice [Boolean] If true, allows setting the contract end date earlier than the end_timestamp of
+        #
+        #   @param allow_subhour_alignment [Boolean] If true, `ending_before` may fall off an hour boundary (e.g. 1:30 instead of 1:0
         #
         #   @param ending_before [Time] RFC 3339 timestamp indicating when the contract will end (exclusive). If not pro
         #

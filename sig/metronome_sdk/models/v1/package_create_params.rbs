@@ -1308,6 +1308,7 @@ module MetronomeSDK
             anchor_date: MetronomeSDK::Models::V1::PackageCreateParams::RecurringCommit::anchor_date,
             applicable_product_ids: ::Array[String],
             applicable_product_tags: ::Array[String],
+            custom_fields: ::Hash[Symbol, String],
             description: String,
             duration: MetronomeSDK::V1::PackageCreateParams::RecurringCommit::Duration,
             invoice_amount: MetronomeSDK::V1::PackageCreateParams::RecurringCommit::InvoiceAmount,
@@ -1346,6 +1347,10 @@ module MetronomeSDK
           attr_reader applicable_product_tags: ::Array[String]?
 
           def applicable_product_tags=: (::Array[String]) -> ::Array[String]
+
+          attr_reader custom_fields: ::Hash[Symbol, String]?
+
+          def custom_fields=: (::Hash[Symbol, String]) -> ::Hash[Symbol, String]
 
           attr_reader description: String?
 
@@ -1420,6 +1425,7 @@ module MetronomeSDK
             ?anchor_date: MetronomeSDK::Models::V1::PackageCreateParams::RecurringCommit::anchor_date,
             ?applicable_product_ids: ::Array[String],
             ?applicable_product_tags: ::Array[String],
+            ?custom_fields: ::Hash[Symbol, String],
             ?description: String,
             ?duration: MetronomeSDK::V1::PackageCreateParams::RecurringCommit::Duration,
             ?invoice_amount: MetronomeSDK::V1::PackageCreateParams::RecurringCommit::InvoiceAmount,
@@ -1443,6 +1449,7 @@ module MetronomeSDK
             anchor_date: MetronomeSDK::Models::V1::PackageCreateParams::RecurringCommit::anchor_date,
             applicable_product_ids: ::Array[String],
             applicable_product_tags: ::Array[String],
+            custom_fields: ::Hash[Symbol, String],
             description: String,
             duration: MetronomeSDK::V1::PackageCreateParams::RecurringCommit::Duration,
             invoice_amount: MetronomeSDK::V1::PackageCreateParams::RecurringCommit::InvoiceAmount,
@@ -1876,6 +1883,7 @@ module MetronomeSDK
             anchor_date: MetronomeSDK::Models::V1::PackageCreateParams::RecurringCredit::anchor_date,
             applicable_product_ids: ::Array[String],
             applicable_product_tags: ::Array[String],
+            custom_fields: ::Hash[Symbol, String],
             description: String,
             duration: MetronomeSDK::V1::PackageCreateParams::RecurringCredit::Duration,
             name: String,
@@ -1913,6 +1921,10 @@ module MetronomeSDK
           attr_reader applicable_product_tags: ::Array[String]?
 
           def applicable_product_tags=: (::Array[String]) -> ::Array[String]
+
+          attr_reader custom_fields: ::Hash[Symbol, String]?
+
+          def custom_fields=: (::Hash[Symbol, String]) -> ::Hash[Symbol, String]
 
           attr_reader description: String?
 
@@ -1981,6 +1993,7 @@ module MetronomeSDK
             ?anchor_date: MetronomeSDK::Models::V1::PackageCreateParams::RecurringCredit::anchor_date,
             ?applicable_product_ids: ::Array[String],
             ?applicable_product_tags: ::Array[String],
+            ?custom_fields: ::Hash[Symbol, String],
             ?description: String,
             ?duration: MetronomeSDK::V1::PackageCreateParams::RecurringCredit::Duration,
             ?name: String,
@@ -2003,6 +2016,7 @@ module MetronomeSDK
             anchor_date: MetronomeSDK::Models::V1::PackageCreateParams::RecurringCredit::anchor_date,
             applicable_product_ids: ::Array[String],
             applicable_product_tags: ::Array[String],
+            custom_fields: ::Hash[Symbol, String],
             description: String,
             duration: MetronomeSDK::V1::PackageCreateParams::RecurringCredit::Duration,
             name: String,

@@ -100,7 +100,6 @@ module MetronomeSDK
             optional :add_spend_threshold_configuration, -> { MetronomeSDK::SpendThresholdConfigurationV2 }
 
             # @!attribute add_subscriptions
-            #   List of subscriptions on the contract.
             #
             #   @return [Array<MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription>, nil]
             optional :add_subscriptions,
@@ -250,7 +249,7 @@ module MetronomeSDK
             #
             #   @param add_spend_threshold_configuration [MetronomeSDK::Models::SpendThresholdConfigurationV2]
             #
-            #   @param add_subscriptions [Array<MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription>] List of subscriptions on the contract.
+            #   @param add_subscriptions [Array<MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription>]
             #
             #   @param add_usage_filters [Array<MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddUsageFilter>]
             #
@@ -1333,6 +1332,9 @@ module MetronomeSDK
               #   {MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddRecurringCommit}
               #   for more details.
               #
+              #   A recurring commit added in a contract edit. Leaves out custom_fields, which
+              #   reflect current values rather than the values at the time of the edit.
+              #
               #   @param id [String]
               #
               #   @param access_amount [MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddRecurringCommit::AccessAmount] The amount of commit to grant.
@@ -1821,6 +1823,9 @@ module MetronomeSDK
               #   Some parameter documentations has been truncated, see
               #   {MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddRecurringCredit}
               #   for more details.
+              #
+              #   A recurring credit added in a contract edit. Leaves out custom_fields, which
+              #   reflect current values rather than the values at the time of the edit.
               #
               #   @param id [String]
               #
@@ -2316,12 +2321,6 @@ module MetronomeSDK
               #   @return [String, nil]
               optional :custom_credit_type_id, String
 
-              # @!attribute custom_fields
-              #   Custom fields to be added eg. { "key1": "value1", "key2": "value2" }
-              #
-              #   @return [Hash{Symbol=>String}, nil]
-              optional :custom_fields, MetronomeSDK::Internal::Type::HashOf[String]
-
               # @!attribute description
               #
               #   @return [String, nil]
@@ -2373,10 +2372,14 @@ module MetronomeSDK
               optional :status,
                        enum: -> { MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription::Status }
 
-              # @!method initialize(billing_periods:, collection_schedule:, created_at:, proration:, quantity_management_mode:, quantity_schedule:, starting_at:, subscription_rate:, id: nil, billing_cycle_config: nil, custom_credit_type_id: nil, custom_fields: nil, description: nil, ending_before: nil, fiat_credit_type_id: nil, name: nil, paid_quantity: nil, payment_gate_config: nil, product_custom_fields: nil, seat_config: nil, status: nil)
+              # @!method initialize(billing_periods:, collection_schedule:, created_at:, proration:, quantity_management_mode:, quantity_schedule:, starting_at:, subscription_rate:, id: nil, billing_cycle_config: nil, custom_credit_type_id: nil, description: nil, ending_before: nil, fiat_credit_type_id: nil, name: nil, paid_quantity: nil, payment_gate_config: nil, product_custom_fields: nil, seat_config: nil, status: nil)
               #   Some parameter documentations has been truncated, see
               #   {MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription}
               #   for more details.
+              #
+              #   A subscription added in a contract edit. Leaves out the subscription's
+              #   custom_fields, which reflect current values rather than the values at the time
+              #   of the edit.
               #
               #   @param billing_periods [MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription::BillingPeriods] Previous, current, and next billing periods for the subscription.
               #
@@ -2399,8 +2402,6 @@ module MetronomeSDK
               #   @param billing_cycle_config [MetronomeSDK::Models::V2::ContractEditResponse::Data::Edit::AddSubscription::BillingCycleConfig]
               #
               #   @param custom_credit_type_id [String] If provided, the subscription's price will be in terms of this custom pricing un
-              #
-              #   @param custom_fields [Hash{Symbol=>String}] Custom fields to be added eg. { "key1": "value1", "key2": "value2" }
               #
               #   @param description [String]
               #

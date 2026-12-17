@@ -723,6 +723,13 @@ module MetronomeSDK
         end
         attr_writer :contract
 
+        # Custom fields to be added eg. { "key1": "value1", "key2": "value2" }
+        sig { returns(T.nilable(T::Hash[Symbol, String])) }
+        attr_reader :custom_fields
+
+        sig { params(custom_fields: T::Hash[Symbol, String]).void }
+        attr_writer :custom_fields
+
         # Will be passed down to the individual commits
         sig { returns(T.nilable(String)) }
         attr_reader :description
@@ -897,6 +904,7 @@ module MetronomeSDK
             applicable_product_tags: T::Array[String],
             contract:
               MetronomeSDK::ContractWithoutAmendments::RecurringCommit::Contract::OrHash,
+            custom_fields: T::Hash[Symbol, String],
             description: String,
             ending_before: Time,
             hierarchy_configuration:
@@ -939,6 +947,8 @@ module MetronomeSDK
           # Will be passed down to the individual commits
           applicable_product_tags: nil,
           contract: nil,
+          # Custom fields to be added eg. { "key1": "value1", "key2": "value2" }
+          custom_fields: nil,
           # Will be passed down to the individual commits
           description: nil,
           # Determines when the contract will stop creating recurring commits. Optional
@@ -995,6 +1005,7 @@ module MetronomeSDK
               applicable_product_tags: T::Array[String],
               contract:
                 MetronomeSDK::ContractWithoutAmendments::RecurringCommit::Contract,
+              custom_fields: T::Hash[Symbol, String],
               description: String,
               ending_before: Time,
               hierarchy_configuration:
@@ -1806,6 +1817,13 @@ module MetronomeSDK
         end
         attr_writer :contract
 
+        # Custom fields to be added eg. { "key1": "value1", "key2": "value2" }
+        sig { returns(T.nilable(T::Hash[Symbol, String])) }
+        attr_reader :custom_fields
+
+        sig { params(custom_fields: T::Hash[Symbol, String]).void }
+        attr_writer :custom_fields
+
         # Will be passed down to the individual commits
         sig { returns(T.nilable(String)) }
         attr_reader :description
@@ -1962,6 +1980,7 @@ module MetronomeSDK
             applicable_product_tags: T::Array[String],
             contract:
               MetronomeSDK::ContractWithoutAmendments::RecurringCredit::Contract::OrHash,
+            custom_fields: T::Hash[Symbol, String],
             description: String,
             ending_before: Time,
             hierarchy_configuration:
@@ -2002,6 +2021,8 @@ module MetronomeSDK
           # Will be passed down to the individual commits
           applicable_product_tags: nil,
           contract: nil,
+          # Custom fields to be added eg. { "key1": "value1", "key2": "value2" }
+          custom_fields: nil,
           # Will be passed down to the individual commits
           description: nil,
           # Determines when the contract will stop creating recurring commits. Optional
@@ -2056,6 +2077,7 @@ module MetronomeSDK
               applicable_product_tags: T::Array[String],
               contract:
                 MetronomeSDK::ContractWithoutAmendments::RecurringCredit::Contract,
+              custom_fields: T::Hash[Symbol, String],
               description: String,
               ending_before: Time,
               hierarchy_configuration:

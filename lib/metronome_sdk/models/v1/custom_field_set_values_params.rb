@@ -58,6 +58,10 @@ module MetronomeSDK
           PACKAGE_CREDIT = :package_credit
           PACKAGE_SUBSCRIPTION = :package_subscription
           PACKAGE_SCHEDULED_CHARGE = :package_scheduled_charge
+          RECURRING_COMMIT = :recurring_commit
+          RECURRING_CREDIT = :recurring_credit
+          PACKAGE_RECURRING_COMMIT = :package_recurring_commit
+          PACKAGE_RECURRING_CREDIT = :package_recurring_credit
 
           # @!method self.values
           #   @return [Array<Symbol>]

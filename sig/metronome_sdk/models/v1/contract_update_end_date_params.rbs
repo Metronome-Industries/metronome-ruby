@@ -6,6 +6,7 @@ module MetronomeSDK
           contract_id: String,
           customer_id: String,
           allow_ending_before_finalized_invoice: bool,
+          allow_subhour_alignment: bool,
           ending_before: Time
         }
         & MetronomeSDK::Internal::Type::request_parameters
@@ -22,6 +23,10 @@ module MetronomeSDK
 
         def allow_ending_before_finalized_invoice=: (bool) -> bool
 
+        attr_reader allow_subhour_alignment: bool?
+
+        def allow_subhour_alignment=: (bool) -> bool
+
         attr_reader ending_before: Time?
 
         def ending_before=: (Time) -> Time
@@ -30,6 +35,7 @@ module MetronomeSDK
           contract_id: String,
           customer_id: String,
           ?allow_ending_before_finalized_invoice: bool,
+          ?allow_subhour_alignment: bool,
           ?ending_before: Time,
           ?request_options: MetronomeSDK::request_opts
         ) -> void
@@ -38,6 +44,7 @@ module MetronomeSDK
           contract_id: String,
           customer_id: String,
           allow_ending_before_finalized_invoice: bool,
+          allow_subhour_alignment: bool,
           ending_before: Time,
           request_options: MetronomeSDK::RequestOptions
         }

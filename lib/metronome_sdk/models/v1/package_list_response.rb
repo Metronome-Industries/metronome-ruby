@@ -1496,6 +1496,12 @@ module MetronomeSDK
           #   @return [Array<String>, nil]
           optional :applicable_product_tags, MetronomeSDK::Internal::Type::ArrayOf[String]
 
+          # @!attribute custom_fields
+          #   Custom fields to be added eg. { "key1": "value1", "key2": "value2" }
+          #
+          #   @return [Hash{Symbol=>String}, nil]
+          optional :custom_fields, MetronomeSDK::Internal::Type::HashOf[String]
+
           # @!attribute description
           #
           #   @return [String, nil]
@@ -1571,7 +1577,7 @@ module MetronomeSDK
           optional :subscription_config,
                    -> { MetronomeSDK::Models::V1::PackageListResponse::RecurringCommit::SubscriptionConfig }
 
-          # @!method initialize(id:, access_amount:, commit_duration:, priority:, product:, rate_type:, starting_at_offset:, anchor_date: nil, applicable_product_ids: nil, applicable_product_tags: nil, description: nil, duration: nil, invoice_amount: nil, name: nil, proration: nil, proration_rounding: nil, recurrence_frequency: nil, rollover_fraction: nil, specifiers: nil, subscription_config: nil)
+          # @!method initialize(id:, access_amount:, commit_duration:, priority:, product:, rate_type:, starting_at_offset:, anchor_date: nil, applicable_product_ids: nil, applicable_product_tags: nil, custom_fields: nil, description: nil, duration: nil, invoice_amount: nil, name: nil, proration: nil, proration_rounding: nil, recurrence_frequency: nil, rollover_fraction: nil, specifiers: nil, subscription_config: nil)
           #   Some parameter documentations has been truncated, see
           #   {MetronomeSDK::Models::V1::PackageListResponse::RecurringCommit} for more
           #   details.
@@ -1595,6 +1601,8 @@ module MetronomeSDK
           #   @param applicable_product_ids [Array<String>] Will be passed down to the individual commits
           #
           #   @param applicable_product_tags [Array<String>] Will be passed down to the individual commits
+          #
+          #   @param custom_fields [Hash{Symbol=>String}] Custom fields to be added eg. { "key1": "value1", "key2": "value2" }
           #
           #   @param description [String]
           #
@@ -2128,6 +2136,12 @@ module MetronomeSDK
           #   @return [Array<String>, nil]
           optional :applicable_product_tags, MetronomeSDK::Internal::Type::ArrayOf[String]
 
+          # @!attribute custom_fields
+          #   Custom fields to be added eg. { "key1": "value1", "key2": "value2" }
+          #
+          #   @return [Hash{Symbol=>String}, nil]
+          optional :custom_fields, MetronomeSDK::Internal::Type::HashOf[String]
+
           # @!attribute description
           #
           #   @return [String, nil]
@@ -2196,7 +2210,7 @@ module MetronomeSDK
           optional :subscription_config,
                    -> { MetronomeSDK::Models::V1::PackageListResponse::RecurringCredit::SubscriptionConfig }
 
-          # @!method initialize(id:, access_amount:, commit_duration:, priority:, product:, rate_type:, starting_at_offset:, anchor_date: nil, applicable_product_ids: nil, applicable_product_tags: nil, description: nil, duration: nil, name: nil, proration: nil, proration_rounding: nil, recurrence_frequency: nil, rollover_fraction: nil, specifiers: nil, subscription_config: nil)
+          # @!method initialize(id:, access_amount:, commit_duration:, priority:, product:, rate_type:, starting_at_offset:, anchor_date: nil, applicable_product_ids: nil, applicable_product_tags: nil, custom_fields: nil, description: nil, duration: nil, name: nil, proration: nil, proration_rounding: nil, recurrence_frequency: nil, rollover_fraction: nil, specifiers: nil, subscription_config: nil)
           #   Some parameter documentations has been truncated, see
           #   {MetronomeSDK::Models::V1::PackageListResponse::RecurringCredit} for more
           #   details.
@@ -2220,6 +2234,8 @@ module MetronomeSDK
           #   @param applicable_product_ids [Array<String>] Will be passed down to the individual commits
           #
           #   @param applicable_product_tags [Array<String>] Will be passed down to the individual commits
+          #
+          #   @param custom_fields [Hash{Symbol=>String}] Custom fields to be added eg. { "key1": "value1", "key2": "value2" }
           #
           #   @param description [String]
           #

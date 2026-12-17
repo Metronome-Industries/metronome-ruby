@@ -144,6 +144,7 @@ module MetronomeSDK
           params(
             customer_id: String,
             starting_at: Time,
+            allow_subhour_alignment: T::Boolean,
             billing_provider_configuration:
               MetronomeSDK::V1::ContractCreateParams::BillingProviderConfiguration::OrHash,
             commits:
@@ -224,6 +225,10 @@ module MetronomeSDK
           customer_id:,
           # inclusive contract start time
           starting_at:,
+          # If true, `starting_at` and `ending_before` may fall off an hour boundary (e.g.
+          # 1:30 instead of 1:00). Defaults to false, which requires both to be on an hour
+          # boundary.
+          allow_subhour_alignment: nil,
           # The billing provider configuration associated with a contract. Provide either an
           # ID or the provider and delivery method.
           billing_provider_configuration: nil,
@@ -1069,6 +1074,7 @@ module MetronomeSDK
             contract_id: String,
             customer_id: String,
             allow_ending_before_finalized_invoice: T::Boolean,
+            allow_subhour_alignment: T::Boolean,
             ending_before: Time,
             request_options: MetronomeSDK::RequestOptions::OrHash
           ).returns(MetronomeSDK::Models::V1::ContractUpdateEndDateResponse)
@@ -1083,6 +1089,9 @@ module MetronomeSDK
           # to incorporate the new end date, you can void and regenerate finalized usage
           # invoices. Defaults to true.
           allow_ending_before_finalized_invoice: nil,
+          # If true, `ending_before` may fall off an hour boundary (e.g. 1:30 instead of
+          # 1:00). Defaults to false, which requires it to be on an hour boundary.
+          allow_subhour_alignment: nil,
           # RFC 3339 timestamp indicating when the contract will end (exclusive). If not
           # provided, the contract will be updated to be open-ended.
           ending_before: nil,

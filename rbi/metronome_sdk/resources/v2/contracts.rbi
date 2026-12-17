@@ -182,6 +182,7 @@ module MetronomeSDK
                 MetronomeSDK::V2::ContractEditParams::AddSubscription::OrHash
               ],
             allow_contract_ending_before_finalized_invoice: T::Boolean,
+            allow_subhour_alignment: T::Boolean,
             archive_commits:
               T::Array[
                 MetronomeSDK::V2::ContractEditParams::ArchiveCommit::OrHash
@@ -269,6 +270,10 @@ module MetronomeSDK
           # to incorporate the new end date, you can void and regenerate finalized usage
           # invoices. Defaults to true.
           allow_contract_ending_before_finalized_invoice: nil,
+          # If true, `update_contract_end_date` may fall off an hour boundary (e.g. 1:30
+          # instead of 1:00). Defaults to false, which requires it to be on an hour
+          # boundary.
+          allow_subhour_alignment: nil,
           # IDs of commits to archive
           archive_commits: nil,
           # IDs of credits to archive
