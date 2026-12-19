@@ -492,7 +492,9 @@ module MetronomeSDK
 
           # @!attribute priority
           #   If multiple commits are applicable, the one with the lower priority will apply
-          #   first.
+          #   first. Defaults to 100 if not specified. To consume credits and commits in
+          #   earliest-expiration-first order, see
+          #   [Controlling the order credits are consumed](https://docs.metronome.com/guides/pricing-packaging/apply-credits-and-commits/prioritization-rules#controlling-the-order-credits-are-consumed).
           #
           #   @return [Float, nil]
           optional :priority, Float
@@ -960,7 +962,9 @@ module MetronomeSDK
 
           # @!attribute priority
           #   If multiple credits are applicable, the one with the lower priority will apply
-          #   first.
+          #   first. Defaults to 100 if not specified. To consume credits and commits in
+          #   earliest-expiration-first order, see
+          #   [Controlling the order credits are consumed](https://docs.metronome.com/guides/pricing-packaging/apply-credits-and-commits/prioritization-rules#controlling-the-order-credits-are-consumed).
           #
           #   @return [Float, nil]
           optional :priority, Float
@@ -2116,7 +2120,9 @@ module MetronomeSDK
 
             # @!attribute priority
             #   If multiple commits are applicable, the one with the lower priority will apply
-            #   first.
+            #   first. Defaults to 100 if not specified. To consume credits and commits in
+            #   earliest-expiration-first order, see
+            #   [Controlling the order credits are consumed](https://docs.metronome.com/guides/pricing-packaging/apply-credits-and-commits/prioritization-rules#controlling-the-order-credits-are-consumed).
             #
             #   @return [Float, nil]
             optional :priority, Float
@@ -2587,7 +2593,9 @@ module MetronomeSDK
 
             # @!attribute priority
             #   If multiple credits are applicable, the one with the lower priority will apply
-            #   first.
+            #   first. Defaults to 100 if not specified. To consume credits and commits in
+            #   earliest-expiration-first order, see
+            #   [Controlling the order credits are consumed](https://docs.metronome.com/guides/pricing-packaging/apply-credits-and-commits/prioritization-rules#controlling-the-order-credits-are-consumed).
             #
             #   @return [Float, nil]
             optional :priority, Float

@@ -382,7 +382,8 @@ module MetronomeSDK
           # Updated name for the commit
           name: nil,
           # If multiple commits are applicable, the one with the lower priority will apply
-          # first.
+          # first. To consume credits and commits in earliest-expiration-first order, see
+          # [Controlling the order credits are consumed](https://docs.metronome.com/guides/pricing-packaging/apply-credits-and-commits/prioritization-rules#controlling-the-order-credits-are-consumed).
           priority: nil,
           product_id: nil,
           # If provided, updates the commit to use the specified rate type for current and
@@ -461,7 +462,8 @@ module MetronomeSDK
           # Updated name for the credit
           name: nil,
           # If multiple commits are applicable, the one with the lower priority will apply
-          # first.
+          # first. To consume credits and commits in earliest-expiration-first order, see
+          # [Controlling the order credits are consumed](https://docs.metronome.com/guides/pricing-packaging/apply-credits-and-commits/prioritization-rules#controlling-the-order-credits-are-consumed).
           priority: nil,
           product_id: nil,
           # If provided, updates the credit to use the specified rate type for current and

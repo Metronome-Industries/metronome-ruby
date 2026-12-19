@@ -14,7 +14,8 @@ module MetronomeSDK
       # Gate access to the commit balance based on successful collection of payment.
       # Select STRIPE for Metronome to facilitate payment via Stripe. Select EXTERNAL to
       # facilitate payment using your own payment integration. Select NONE if you do not
-      # wish to payment gate the commit balance.
+      # wish to payment gate the commit balance. With NONE, Metronome still finalizes
+      # the commit's invoice and sends it to the contract's billing provider.
       sig do
         returns(MetronomeSDK::PaymentGateConfig::PaymentGateType::OrSymbol)
       end
@@ -76,7 +77,8 @@ module MetronomeSDK
         # Gate access to the commit balance based on successful collection of payment.
         # Select STRIPE for Metronome to facilitate payment via Stripe. Select EXTERNAL to
         # facilitate payment using your own payment integration. Select NONE if you do not
-        # wish to payment gate the commit balance.
+        # wish to payment gate the commit balance. With NONE, Metronome still finalizes
+        # the commit's invoice and sends it to the contract's billing provider.
         payment_gate_type:,
         # Only applicable if using PRECALCULATED as your tax type.
         precalculated_tax_config: nil,
@@ -107,7 +109,8 @@ module MetronomeSDK
       # Gate access to the commit balance based on successful collection of payment.
       # Select STRIPE for Metronome to facilitate payment via Stripe. Select EXTERNAL to
       # facilitate payment using your own payment integration. Select NONE if you do not
-      # wish to payment gate the commit balance.
+      # wish to payment gate the commit balance. With NONE, Metronome still finalizes
+      # the commit's invoice and sends it to the contract's billing provider.
       module PaymentGateType
         extend MetronomeSDK::Internal::Type::Enum
 
