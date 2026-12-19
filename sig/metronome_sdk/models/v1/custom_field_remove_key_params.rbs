@@ -51,6 +51,10 @@ module MetronomeSDK
           | :package_credit
           | :package_subscription
           | :package_scheduled_charge
+          | :recurring_commit
+          | :recurring_credit
+          | :package_recurring_commit
+          | :package_recurring_credit
 
         module Entity
           extend MetronomeSDK::Internal::Type::Enum
@@ -77,6 +81,10 @@ module MetronomeSDK
           PACKAGE_CREDIT: :package_credit
           PACKAGE_SUBSCRIPTION: :package_subscription
           PACKAGE_SCHEDULED_CHARGE: :package_scheduled_charge
+          RECURRING_COMMIT: :recurring_commit
+          RECURRING_CREDIT: :recurring_credit
+          PACKAGE_RECURRING_COMMIT: :package_recurring_commit
+          PACKAGE_RECURRING_CREDIT: :package_recurring_credit
 
           def self?.values: -> ::Array[MetronomeSDK::Models::V1::CustomFieldRemoveKeyParams::entity]
         end

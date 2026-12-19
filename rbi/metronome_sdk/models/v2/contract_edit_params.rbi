@@ -310,6 +310,15 @@ module MetronomeSDK
         end
         attr_writer :allow_contract_ending_before_finalized_invoice
 
+        # If true, `update_contract_end_date` may fall off an hour boundary (e.g. 1:30
+        # instead of 1:00). Defaults to false, which requires it to be on an hour
+        # boundary.
+        sig { returns(T.nilable(T::Boolean)) }
+        attr_reader :allow_subhour_alignment
+
+        sig { params(allow_subhour_alignment: T::Boolean).void }
+        attr_writer :allow_subhour_alignment
+
         # IDs of commits to archive
         sig do
           returns(
@@ -634,6 +643,7 @@ module MetronomeSDK
                 MetronomeSDK::V2::ContractEditParams::AddSubscription::OrHash
               ],
             allow_contract_ending_before_finalized_invoice: T::Boolean,
+            allow_subhour_alignment: T::Boolean,
             archive_commits:
               T::Array[
                 MetronomeSDK::V2::ContractEditParams::ArchiveCommit::OrHash
@@ -721,6 +731,10 @@ module MetronomeSDK
           # to incorporate the new end date, you can void and regenerate finalized usage
           # invoices. Defaults to true.
           allow_contract_ending_before_finalized_invoice: nil,
+          # If true, `update_contract_end_date` may fall off an hour boundary (e.g. 1:30
+          # instead of 1:00). Defaults to false, which requires it to be on an hour
+          # boundary.
+          allow_subhour_alignment: nil,
           # IDs of commits to archive
           archive_commits: nil,
           # IDs of credits to archive
@@ -806,6 +820,7 @@ module MetronomeSDK
               add_subscriptions:
                 T::Array[MetronomeSDK::V2::ContractEditParams::AddSubscription],
               allow_contract_ending_before_finalized_invoice: T::Boolean,
+              allow_subhour_alignment: T::Boolean,
               archive_commits:
                 T::Array[MetronomeSDK::V2::ContractEditParams::ArchiveCommit],
               archive_credits:
@@ -1337,7 +1352,9 @@ module MetronomeSDK
           attr_writer :payment_gate_config
 
           # If multiple commits are applicable, the one with the lower priority will apply
-          # first.
+          # first. Defaults to 100 if not specified. To consume credits and commits in
+          # earliest-expiration-first order, see
+          # [Controlling the order credits are consumed](https://docs.metronome.com/guides/pricing-packaging/apply-credits-and-commits/prioritization-rules#controlling-the-order-credits-are-consumed).
           sig { returns(T.nilable(Float)) }
           attr_reader :priority
 
@@ -1478,7 +1495,9 @@ module MetronomeSDK
             # optionally payment gate this commit
             payment_gate_config: nil,
             # If multiple commits are applicable, the one with the lower priority will apply
-            # first.
+            # first. Defaults to 100 if not specified. To consume credits and commits in
+            # earliest-expiration-first order, see
+            # [Controlling the order credits are consumed](https://docs.metronome.com/guides/pricing-packaging/apply-credits-and-commits/prioritization-rules#controlling-the-order-credits-are-consumed).
             priority: nil,
             rate_type: nil,
             # Fraction of unused segments that will be rolled over. Must be between 0 and 1.
@@ -2672,7 +2691,9 @@ module MetronomeSDK
           attr_writer :netsuite_sales_order_id
 
           # If multiple credits are applicable, the one with the lower priority will apply
-          # first.
+          # first. Defaults to 100 if not specified. To consume credits and commits in
+          # earliest-expiration-first order, see
+          # [Controlling the order credits are consumed](https://docs.metronome.com/guides/pricing-packaging/apply-credits-and-commits/prioritization-rules#controlling-the-order-credits-are-consumed).
           sig { returns(T.nilable(Float)) }
           attr_reader :priority
 
@@ -2762,7 +2783,9 @@ module MetronomeSDK
             # This field's availability is dependent on your client's configuration.
             netsuite_sales_order_id: nil,
             # If multiple credits are applicable, the one with the lower priority will apply
-            # first.
+            # first. Defaults to 100 if not specified. To consume credits and commits in
+            # earliest-expiration-first order, see
+            # [Controlling the order credits are consumed](https://docs.metronome.com/guides/pricing-packaging/apply-credits-and-commits/prioritization-rules#controlling-the-order-credits-are-consumed).
             priority: nil,
             rate_type: nil,
             # Fraction of unused segments that will be rolled over. Must be between 0 and 1.
@@ -4405,6 +4428,13 @@ module MetronomeSDK
           sig { params(applicable_product_tags: T::Array[String]).void }
           attr_writer :applicable_product_tags
 
+          # Custom fields to be added eg. { "key1": "value1", "key2": "value2" }
+          sig { returns(T.nilable(T::Hash[Symbol, String])) }
+          attr_reader :custom_fields
+
+          sig { params(custom_fields: T::Hash[Symbol, String]).void }
+          attr_writer :custom_fields
+
           # Will be passed down to the individual commits
           sig { returns(T.nilable(String)) }
           attr_reader :description
@@ -4606,6 +4636,7 @@ module MetronomeSDK
               anchor_date: Time,
               applicable_product_ids: T::Array[String],
               applicable_product_tags: T::Array[String],
+              custom_fields: T::Hash[Symbol, String],
               description: String,
               ending_before: Time,
               hierarchy_configuration:
@@ -4650,6 +4681,8 @@ module MetronomeSDK
             applicable_product_ids: nil,
             # Will be passed down to the individual commits
             applicable_product_tags: nil,
+            # Custom fields to be added eg. { "key1": "value1", "key2": "value2" }
+            custom_fields: nil,
             # Will be passed down to the individual commits
             description: nil,
             # Determines when the contract will stop creating recurring commits. optional
@@ -4708,6 +4741,7 @@ module MetronomeSDK
                 anchor_date: Time,
                 applicable_product_ids: T::Array[String],
                 applicable_product_tags: T::Array[String],
+                custom_fields: T::Hash[Symbol, String],
                 description: String,
                 ending_before: Time,
                 hierarchy_configuration:
@@ -5660,6 +5694,13 @@ module MetronomeSDK
           sig { params(applicable_product_tags: T::Array[String]).void }
           attr_writer :applicable_product_tags
 
+          # Custom fields to be added eg. { "key1": "value1", "key2": "value2" }
+          sig { returns(T.nilable(T::Hash[Symbol, String])) }
+          attr_reader :custom_fields
+
+          sig { params(custom_fields: T::Hash[Symbol, String]).void }
+          attr_writer :custom_fields
+
           # Will be passed down to the individual commits
           sig { returns(T.nilable(String)) }
           attr_reader :description
@@ -5843,6 +5884,7 @@ module MetronomeSDK
               anchor_date: Time,
               applicable_product_ids: T::Array[String],
               applicable_product_tags: T::Array[String],
+              custom_fields: T::Hash[Symbol, String],
               description: String,
               ending_before: Time,
               hierarchy_configuration:
@@ -5885,6 +5927,8 @@ module MetronomeSDK
             applicable_product_ids: nil,
             # Will be passed down to the individual commits
             applicable_product_tags: nil,
+            # Custom fields to be added eg. { "key1": "value1", "key2": "value2" }
+            custom_fields: nil,
             # Will be passed down to the individual commits
             description: nil,
             # Determines when the contract will stop creating recurring commits. optional
@@ -5941,6 +5985,7 @@ module MetronomeSDK
                 anchor_date: Time,
                 applicable_product_ids: T::Array[String],
                 applicable_product_tags: T::Array[String],
+                custom_fields: T::Hash[Symbol, String],
                 description: String,
                 ending_before: Time,
                 hierarchy_configuration:

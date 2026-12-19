@@ -250,7 +250,6 @@ module MetronomeSDK
           end
           attr_writer :add_spend_threshold_configuration
 
-          # List of subscriptions on the contract.
           sig do
             returns(
               T.nilable(
@@ -722,7 +721,6 @@ module MetronomeSDK
             add_reseller_royalties: nil,
             add_scheduled_charges: nil,
             add_spend_threshold_configuration: nil,
-            # List of subscriptions on the contract.
             add_subscriptions: nil,
             add_usage_filters: nil,
             archive_commits: nil,
@@ -3014,6 +3012,8 @@ module MetronomeSDK
             end
             attr_writer :subscription_config
 
+            # A recurring commit added in a contract edit. Leaves out custom_fields, which
+            # reflect current values rather than the values at the time of the edit.
             sig do
               params(
                 id: String,
@@ -4079,6 +4079,8 @@ module MetronomeSDK
             end
             attr_writer :subscription_config
 
+            # A recurring credit added in a contract edit. Leaves out custom_fields, which
+            # reflect current values rather than the values at the time of the edit.
             sig do
               params(
                 id: String,
@@ -5161,13 +5163,6 @@ module MetronomeSDK
             sig { params(custom_credit_type_id: String).void }
             attr_writer :custom_credit_type_id
 
-            # Custom fields to be added eg. { "key1": "value1", "key2": "value2" }
-            sig { returns(T.nilable(T::Hash[Symbol, String])) }
-            attr_reader :custom_fields
-
-            sig { params(custom_fields: T::Hash[Symbol, String]).void }
-            attr_writer :custom_fields
-
             sig { returns(T.nilable(String)) }
             attr_reader :description
 
@@ -5258,6 +5253,9 @@ module MetronomeSDK
             end
             attr_writer :status
 
+            # A subscription added in a contract edit. Leaves out the subscription's
+            # custom_fields, which reflect current values rather than the values at the time
+            # of the edit.
             sig do
               params(
                 billing_periods:
@@ -5280,7 +5278,6 @@ module MetronomeSDK
                 billing_cycle_config:
                   MetronomeSDK::Models::V2::ContractGetEditHistoryResponse::Data::AddSubscription::BillingCycleConfig::OrHash,
                 custom_credit_type_id: String,
-                custom_fields: T::Hash[Symbol, String],
                 description: String,
                 ending_before: Time,
                 fiat_credit_type_id: String,
@@ -5321,8 +5318,6 @@ module MetronomeSDK
               # If provided, the subscription's price will be in terms of this custom pricing
               # unit instead of the fiat currency.
               custom_credit_type_id: nil,
-              # Custom fields to be added eg. { "key1": "value1", "key2": "value2" }
-              custom_fields: nil,
               description: nil,
               ending_before: nil,
               fiat_credit_type_id: nil,
@@ -5361,7 +5356,6 @@ module MetronomeSDK
                   billing_cycle_config:
                     MetronomeSDK::Models::V2::ContractGetEditHistoryResponse::Data::AddSubscription::BillingCycleConfig,
                   custom_credit_type_id: String,
-                  custom_fields: T::Hash[Symbol, String],
                   description: String,
                   ending_before: Time,
                   fiat_credit_type_id: String,

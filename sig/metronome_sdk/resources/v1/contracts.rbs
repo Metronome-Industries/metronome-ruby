@@ -11,6 +11,7 @@ module MetronomeSDK
         def create: (
           customer_id: String,
           starting_at: Time,
+          ?allow_subhour_alignment: bool,
           ?billing_provider_configuration: MetronomeSDK::V1::ContractCreateParams::BillingProviderConfiguration,
           ?commits: ::Array[MetronomeSDK::V1::ContractCreateParams::Commit],
           ?credits: ::Array[MetronomeSDK::V1::ContractCreateParams::Credit],
@@ -213,6 +214,7 @@ module MetronomeSDK
           contract_id: String,
           customer_id: String,
           ?allow_ending_before_finalized_invoice: bool,
+          ?allow_subhour_alignment: bool,
           ?ending_before: Time,
           ?request_options: MetronomeSDK::request_opts
         ) -> MetronomeSDK::Models::V1::ContractUpdateEndDateResponse

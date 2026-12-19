@@ -182,6 +182,7 @@ module MetronomeSDK
                 MetronomeSDK::V2::ContractEditParams::AddSubscription::OrHash
               ],
             allow_contract_ending_before_finalized_invoice: T::Boolean,
+            allow_subhour_alignment: T::Boolean,
             archive_commits:
               T::Array[
                 MetronomeSDK::V2::ContractEditParams::ArchiveCommit::OrHash
@@ -269,6 +270,10 @@ module MetronomeSDK
           # to incorporate the new end date, you can void and regenerate finalized usage
           # invoices. Defaults to true.
           allow_contract_ending_before_finalized_invoice: nil,
+          # If true, `update_contract_end_date` may fall off an hour boundary (e.g. 1:30
+          # instead of 1:00). Defaults to false, which requires it to be on an hour
+          # boundary.
+          allow_subhour_alignment: nil,
           # IDs of commits to archive
           archive_commits: nil,
           # IDs of credits to archive
@@ -377,7 +382,8 @@ module MetronomeSDK
           # Updated name for the commit
           name: nil,
           # If multiple commits are applicable, the one with the lower priority will apply
-          # first.
+          # first. To consume credits and commits in earliest-expiration-first order, see
+          # [Controlling the order credits are consumed](https://docs.metronome.com/guides/pricing-packaging/apply-credits-and-commits/prioritization-rules#controlling-the-order-credits-are-consumed).
           priority: nil,
           product_id: nil,
           # If provided, updates the commit to use the specified rate type for current and
@@ -456,7 +462,8 @@ module MetronomeSDK
           # Updated name for the credit
           name: nil,
           # If multiple commits are applicable, the one with the lower priority will apply
-          # first.
+          # first. To consume credits and commits in earliest-expiration-first order, see
+          # [Controlling the order credits are consumed](https://docs.metronome.com/guides/pricing-packaging/apply-credits-and-commits/prioritization-rules#controlling-the-order-credits-are-consumed).
           priority: nil,
           product_id: nil,
           # If provided, updates the credit to use the specified rate type for current and

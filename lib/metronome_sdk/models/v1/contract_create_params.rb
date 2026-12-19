@@ -19,6 +19,14 @@ module MetronomeSDK
         #   @return [Time]
         required :starting_at, Time
 
+        # @!attribute allow_subhour_alignment
+        #   If true, `starting_at` and `ending_before` may fall off an hour boundary (e.g.
+        #   1:30 instead of 1:00). Defaults to false, which requires both to be on an hour
+        #   boundary.
+        #
+        #   @return [Boolean, nil]
+        optional :allow_subhour_alignment, MetronomeSDK::Internal::Type::Boolean
+
         # @!attribute billing_provider_configuration
         #   The billing provider configuration associated with a contract. Provide either an
         #   ID or the provider and delivery method.
@@ -253,13 +261,15 @@ module MetronomeSDK
         #   @return [MetronomeSDK::Models::V1::ContractCreateParams::UsageStatementSchedule, nil]
         optional :usage_statement_schedule, -> { MetronomeSDK::V1::ContractCreateParams::UsageStatementSchedule }
 
-        # @!method initialize(customer_id:, starting_at:, billing_provider_configuration: nil, commits: nil, credits: nil, custom_fields: nil, discounts: nil, ending_before: nil, hierarchy_configuration: nil, multiplier_override_prioritization: nil, name: nil, net_payment_terms_days: nil, netsuite_sales_order_id: nil, overrides: nil, package_alias: nil, package_customizations: nil, package_id: nil, prepaid_balance_threshold_configuration: nil, professional_services: nil, rate_card_alias: nil, rate_card_id: nil, recurring_commits: nil, recurring_credits: nil, reseller_royalties: nil, revenue_system_configuration: nil, salesforce_opportunity_id: nil, scheduled_charges: nil, scheduled_charges_on_usage_invoices: nil, spend_threshold_configuration: nil, spend_trackers: nil, subscriptions: nil, total_contract_value: nil, transition: nil, uniqueness_key: nil, usage_filter: nil, usage_statement_schedule: nil, request_options: {})
+        # @!method initialize(customer_id:, starting_at:, allow_subhour_alignment: nil, billing_provider_configuration: nil, commits: nil, credits: nil, custom_fields: nil, discounts: nil, ending_before: nil, hierarchy_configuration: nil, multiplier_override_prioritization: nil, name: nil, net_payment_terms_days: nil, netsuite_sales_order_id: nil, overrides: nil, package_alias: nil, package_customizations: nil, package_id: nil, prepaid_balance_threshold_configuration: nil, professional_services: nil, rate_card_alias: nil, rate_card_id: nil, recurring_commits: nil, recurring_credits: nil, reseller_royalties: nil, revenue_system_configuration: nil, salesforce_opportunity_id: nil, scheduled_charges: nil, scheduled_charges_on_usage_invoices: nil, spend_threshold_configuration: nil, spend_trackers: nil, subscriptions: nil, total_contract_value: nil, transition: nil, uniqueness_key: nil, usage_filter: nil, usage_statement_schedule: nil, request_options: {})
         #   Some parameter documentations has been truncated, see
         #   {MetronomeSDK::Models::V1::ContractCreateParams} for more details.
         #
         #   @param customer_id [String]
         #
         #   @param starting_at [Time] inclusive contract start time
+        #
+        #   @param allow_subhour_alignment [Boolean] If true, `starting_at` and `ending_before` may fall off an hour boundary (e.g. 1
         #
         #   @param billing_provider_configuration [MetronomeSDK::Models::V1::ContractCreateParams::BillingProviderConfiguration] The billing provider configuration associated with a contract. Provide either an
         #
@@ -482,7 +492,9 @@ module MetronomeSDK
 
           # @!attribute priority
           #   If multiple commits are applicable, the one with the lower priority will apply
-          #   first.
+          #   first. Defaults to 100 if not specified. To consume credits and commits in
+          #   earliest-expiration-first order, see
+          #   [Controlling the order credits are consumed](https://docs.metronome.com/guides/pricing-packaging/apply-credits-and-commits/prioritization-rules#controlling-the-order-credits-are-consumed).
           #
           #   @return [Float, nil]
           optional :priority, Float
@@ -950,7 +962,9 @@ module MetronomeSDK
 
           # @!attribute priority
           #   If multiple credits are applicable, the one with the lower priority will apply
-          #   first.
+          #   first. Defaults to 100 if not specified. To consume credits and commits in
+          #   earliest-expiration-first order, see
+          #   [Controlling the order credits are consumed](https://docs.metronome.com/guides/pricing-packaging/apply-credits-and-commits/prioritization-rules#controlling-the-order-credits-are-consumed).
           #
           #   @return [Float, nil]
           optional :priority, Float
@@ -2106,7 +2120,9 @@ module MetronomeSDK
 
             # @!attribute priority
             #   If multiple commits are applicable, the one with the lower priority will apply
-            #   first.
+            #   first. Defaults to 100 if not specified. To consume credits and commits in
+            #   earliest-expiration-first order, see
+            #   [Controlling the order credits are consumed](https://docs.metronome.com/guides/pricing-packaging/apply-credits-and-commits/prioritization-rules#controlling-the-order-credits-are-consumed).
             #
             #   @return [Float, nil]
             optional :priority, Float
@@ -2577,7 +2593,9 @@ module MetronomeSDK
 
             # @!attribute priority
             #   If multiple credits are applicable, the one with the lower priority will apply
-            #   first.
+            #   first. Defaults to 100 if not specified. To consume credits and commits in
+            #   earliest-expiration-first order, see
+            #   [Controlling the order credits are consumed](https://docs.metronome.com/guides/pricing-packaging/apply-credits-and-commits/prioritization-rules#controlling-the-order-credits-are-consumed).
             #
             #   @return [Float, nil]
             optional :priority, Float
@@ -3168,6 +3186,12 @@ module MetronomeSDK
             #   @return [Array<String>, nil]
             optional :applicable_product_tags, MetronomeSDK::Internal::Type::ArrayOf[String]
 
+            # @!attribute custom_fields
+            #   Custom fields to be added eg. { "key1": "value1", "key2": "value2" }
+            #
+            #   @return [Hash{Symbol=>String}, nil]
+            optional :custom_fields, MetronomeSDK::Internal::Type::HashOf[String]
+
             # @!attribute description
             #   Will be passed down to the individual commits
             #
@@ -3272,7 +3296,7 @@ module MetronomeSDK
             #   @return [String, nil]
             optional :temporary_id, String
 
-            # @!method initialize(access_amount:, commit_duration:, priority:, product_id:, starting_at:, anchor_date: nil, applicable_product_ids: nil, applicable_product_tags: nil, description: nil, ending_before: nil, hierarchy_configuration: nil, invoice_amount: nil, name: nil, netsuite_sales_order_id: nil, proration: nil, proration_rounding: nil, rate_type: nil, recurrence_frequency: nil, rollover_fraction: nil, specifiers: nil, subscription_config: nil, temporary_id: nil)
+            # @!method initialize(access_amount:, commit_duration:, priority:, product_id:, starting_at:, anchor_date: nil, applicable_product_ids: nil, applicable_product_tags: nil, custom_fields: nil, description: nil, ending_before: nil, hierarchy_configuration: nil, invoice_amount: nil, name: nil, netsuite_sales_order_id: nil, proration: nil, proration_rounding: nil, rate_type: nil, recurrence_frequency: nil, rollover_fraction: nil, specifiers: nil, subscription_config: nil, temporary_id: nil)
             #   Some parameter documentations has been truncated, see
             #   {MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::AddRecurringCommit}
             #   for more details.
@@ -3292,6 +3316,8 @@ module MetronomeSDK
             #   @param applicable_product_ids [Array<String>] Will be passed down to the individual commits
             #
             #   @param applicable_product_tags [Array<String>] Will be passed down to the individual commits
+            #
+            #   @param custom_fields [Hash{Symbol=>String}] Custom fields to be added eg. { "key1": "value1", "key2": "value2" }
             #
             #   @param description [String] Will be passed down to the individual commits
             #
@@ -3755,6 +3781,12 @@ module MetronomeSDK
             #   @return [Array<String>, nil]
             optional :applicable_product_tags, MetronomeSDK::Internal::Type::ArrayOf[String]
 
+            # @!attribute custom_fields
+            #   Custom fields to be added eg. { "key1": "value1", "key2": "value2" }
+            #
+            #   @return [Hash{Symbol=>String}, nil]
+            optional :custom_fields, MetronomeSDK::Internal::Type::HashOf[String]
+
             # @!attribute description
             #   Will be passed down to the individual commits
             #
@@ -3852,7 +3884,7 @@ module MetronomeSDK
             #   @return [String, nil]
             optional :temporary_id, String
 
-            # @!method initialize(access_amount:, commit_duration:, priority:, product_id:, starting_at:, anchor_date: nil, applicable_product_ids: nil, applicable_product_tags: nil, description: nil, ending_before: nil, hierarchy_configuration: nil, name: nil, netsuite_sales_order_id: nil, proration: nil, proration_rounding: nil, rate_type: nil, recurrence_frequency: nil, rollover_fraction: nil, specifiers: nil, subscription_config: nil, temporary_id: nil)
+            # @!method initialize(access_amount:, commit_duration:, priority:, product_id:, starting_at:, anchor_date: nil, applicable_product_ids: nil, applicable_product_tags: nil, custom_fields: nil, description: nil, ending_before: nil, hierarchy_configuration: nil, name: nil, netsuite_sales_order_id: nil, proration: nil, proration_rounding: nil, rate_type: nil, recurrence_frequency: nil, rollover_fraction: nil, specifiers: nil, subscription_config: nil, temporary_id: nil)
             #   Some parameter documentations has been truncated, see
             #   {MetronomeSDK::Models::V1::ContractCreateParams::PackageCustomizations::AddRecurringCredit}
             #   for more details.
@@ -3872,6 +3904,8 @@ module MetronomeSDK
             #   @param applicable_product_ids [Array<String>] Will be passed down to the individual commits
             #
             #   @param applicable_product_tags [Array<String>] Will be passed down to the individual commits
+            #
+            #   @param custom_fields [Hash{Symbol=>String}] Custom fields to be added eg. { "key1": "value1", "key2": "value2" }
             #
             #   @param description [String] Will be passed down to the individual commits
             #
@@ -5317,6 +5351,12 @@ module MetronomeSDK
           #   @return [Array<String>, nil]
           optional :applicable_product_tags, MetronomeSDK::Internal::Type::ArrayOf[String]
 
+          # @!attribute custom_fields
+          #   Custom fields to be added eg. { "key1": "value1", "key2": "value2" }
+          #
+          #   @return [Hash{Symbol=>String}, nil]
+          optional :custom_fields, MetronomeSDK::Internal::Type::HashOf[String]
+
           # @!attribute description
           #   Will be passed down to the individual commits
           #
@@ -5416,7 +5456,7 @@ module MetronomeSDK
           #   @return [String, nil]
           optional :temporary_id, String
 
-          # @!method initialize(access_amount:, commit_duration:, priority:, product_id:, starting_at:, anchor_date: nil, applicable_product_ids: nil, applicable_product_tags: nil, description: nil, ending_before: nil, hierarchy_configuration: nil, invoice_amount: nil, name: nil, netsuite_sales_order_id: nil, proration: nil, proration_rounding: nil, rate_type: nil, recurrence_frequency: nil, rollover_fraction: nil, specifiers: nil, subscription_config: nil, temporary_id: nil)
+          # @!method initialize(access_amount:, commit_duration:, priority:, product_id:, starting_at:, anchor_date: nil, applicable_product_ids: nil, applicable_product_tags: nil, custom_fields: nil, description: nil, ending_before: nil, hierarchy_configuration: nil, invoice_amount: nil, name: nil, netsuite_sales_order_id: nil, proration: nil, proration_rounding: nil, rate_type: nil, recurrence_frequency: nil, rollover_fraction: nil, specifiers: nil, subscription_config: nil, temporary_id: nil)
           #   Some parameter documentations has been truncated, see
           #   {MetronomeSDK::Models::V1::ContractCreateParams::RecurringCommit} for more
           #   details.
@@ -5436,6 +5476,8 @@ module MetronomeSDK
           #   @param applicable_product_ids [Array<String>] Will be passed down to the individual commits
           #
           #   @param applicable_product_tags [Array<String>] Will be passed down to the individual commits
+          #
+          #   @param custom_fields [Hash{Symbol=>String}] Custom fields to be added eg. { "key1": "value1", "key2": "value2" }
           #
           #   @param description [String] Will be passed down to the individual commits
           #
@@ -5875,6 +5917,12 @@ module MetronomeSDK
           #   @return [Array<String>, nil]
           optional :applicable_product_tags, MetronomeSDK::Internal::Type::ArrayOf[String]
 
+          # @!attribute custom_fields
+          #   Custom fields to be added eg. { "key1": "value1", "key2": "value2" }
+          #
+          #   @return [Hash{Symbol=>String}, nil]
+          optional :custom_fields, MetronomeSDK::Internal::Type::HashOf[String]
+
           # @!attribute description
           #   Will be passed down to the individual commits
           #
@@ -5968,7 +6016,7 @@ module MetronomeSDK
           #   @return [String, nil]
           optional :temporary_id, String
 
-          # @!method initialize(access_amount:, commit_duration:, priority:, product_id:, starting_at:, anchor_date: nil, applicable_product_ids: nil, applicable_product_tags: nil, description: nil, ending_before: nil, hierarchy_configuration: nil, name: nil, netsuite_sales_order_id: nil, proration: nil, proration_rounding: nil, rate_type: nil, recurrence_frequency: nil, rollover_fraction: nil, specifiers: nil, subscription_config: nil, temporary_id: nil)
+          # @!method initialize(access_amount:, commit_duration:, priority:, product_id:, starting_at:, anchor_date: nil, applicable_product_ids: nil, applicable_product_tags: nil, custom_fields: nil, description: nil, ending_before: nil, hierarchy_configuration: nil, name: nil, netsuite_sales_order_id: nil, proration: nil, proration_rounding: nil, rate_type: nil, recurrence_frequency: nil, rollover_fraction: nil, specifiers: nil, subscription_config: nil, temporary_id: nil)
           #   Some parameter documentations has been truncated, see
           #   {MetronomeSDK::Models::V1::ContractCreateParams::RecurringCredit} for more
           #   details.
@@ -5988,6 +6036,8 @@ module MetronomeSDK
           #   @param applicable_product_ids [Array<String>] Will be passed down to the individual commits
           #
           #   @param applicable_product_tags [Array<String>] Will be passed down to the individual commits
+          #
+          #   @param custom_fields [Hash{Symbol=>String}] Custom fields to be added eg. { "key1": "value1", "key2": "value2" }
           #
           #   @param description [String] Will be passed down to the individual commits
           #

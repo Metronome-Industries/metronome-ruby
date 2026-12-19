@@ -3307,6 +3307,13 @@ module MetronomeSDK
           sig { params(applicable_product_tags: T::Array[String]).void }
           attr_writer :applicable_product_tags
 
+          # Custom fields to be added eg. { "key1": "value1", "key2": "value2" }
+          sig { returns(T.nilable(T::Hash[Symbol, String])) }
+          attr_reader :custom_fields
+
+          sig { params(custom_fields: T::Hash[Symbol, String]).void }
+          attr_writer :custom_fields
+
           # Will be passed down to the individual commits
           sig { returns(T.nilable(String)) }
           attr_reader :description
@@ -3501,6 +3508,7 @@ module MetronomeSDK
                 MetronomeSDK::V1::PackageCreateParams::RecurringCommit::AnchorDate::OrSymbol,
               applicable_product_ids: T::Array[String],
               applicable_product_tags: T::Array[String],
+              custom_fields: T::Hash[Symbol, String],
               description: String,
               duration:
                 MetronomeSDK::V1::PackageCreateParams::RecurringCommit::Duration::OrHash,
@@ -3545,6 +3553,8 @@ module MetronomeSDK
             applicable_product_ids: nil,
             # Will be passed down to the individual commits
             applicable_product_tags: nil,
+            # Custom fields to be added eg. { "key1": "value1", "key2": "value2" }
+            custom_fields: nil,
             # Will be passed down to the individual commits
             description: nil,
             # Offset relative to the recurring credit start that determines when the contract
@@ -3600,6 +3610,7 @@ module MetronomeSDK
                   MetronomeSDK::V1::PackageCreateParams::RecurringCommit::AnchorDate::OrSymbol,
                 applicable_product_ids: T::Array[String],
                 applicable_product_tags: T::Array[String],
+                custom_fields: T::Hash[Symbol, String],
                 description: String,
                 duration:
                   MetronomeSDK::V1::PackageCreateParams::RecurringCommit::Duration,
@@ -4804,6 +4815,13 @@ module MetronomeSDK
           sig { params(applicable_product_tags: T::Array[String]).void }
           attr_writer :applicable_product_tags
 
+          # Custom fields to be added eg. { "key1": "value1", "key2": "value2" }
+          sig { returns(T.nilable(T::Hash[Symbol, String])) }
+          attr_reader :custom_fields
+
+          sig { params(custom_fields: T::Hash[Symbol, String]).void }
+          attr_writer :custom_fields
+
           # Will be passed down to the individual commits
           sig { returns(T.nilable(String)) }
           attr_reader :description
@@ -4980,6 +4998,7 @@ module MetronomeSDK
                 MetronomeSDK::V1::PackageCreateParams::RecurringCredit::AnchorDate::OrSymbol,
               applicable_product_ids: T::Array[String],
               applicable_product_tags: T::Array[String],
+              custom_fields: T::Hash[Symbol, String],
               description: String,
               duration:
                 MetronomeSDK::V1::PackageCreateParams::RecurringCredit::Duration::OrHash,
@@ -5022,6 +5041,8 @@ module MetronomeSDK
             applicable_product_ids: nil,
             # Will be passed down to the individual commits
             applicable_product_tags: nil,
+            # Custom fields to be added eg. { "key1": "value1", "key2": "value2" }
+            custom_fields: nil,
             # Will be passed down to the individual commits
             description: nil,
             # Offset relative to the recurring credit start that determines when the contract
@@ -5075,6 +5096,7 @@ module MetronomeSDK
                   MetronomeSDK::V1::PackageCreateParams::RecurringCredit::AnchorDate::OrSymbol,
                 applicable_product_ids: T::Array[String],
                 applicable_product_tags: T::Array[String],
+                custom_fields: T::Hash[Symbol, String],
                 description: String,
                 duration:
                   MetronomeSDK::V1::PackageCreateParams::RecurringCredit::Duration,

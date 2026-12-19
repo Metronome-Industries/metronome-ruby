@@ -2156,7 +2156,6 @@ module MetronomeSDK
               id: String,
               billing_cycle_config: MetronomeSDK::Models::V2::ContractGetEditHistoryResponse::Data::AddSubscription::BillingCycleConfig,
               custom_credit_type_id: String,
-              custom_fields: ::Hash[Symbol, String],
               description: String,
               ending_before: Time,
               fiat_credit_type_id: String,
@@ -2198,12 +2197,6 @@ module MetronomeSDK
             attr_reader custom_credit_type_id: String?
 
             def custom_credit_type_id=: (String) -> String
-
-            attr_reader custom_fields: ::Hash[Symbol, String]?
-
-            def custom_fields=: (
-              ::Hash[Symbol, String]
-            ) -> ::Hash[Symbol, String]
 
             attr_reader description: String?
 
@@ -2261,7 +2254,6 @@ module MetronomeSDK
               ?id: String,
               ?billing_cycle_config: MetronomeSDK::Models::V2::ContractGetEditHistoryResponse::Data::AddSubscription::BillingCycleConfig,
               ?custom_credit_type_id: String,
-              ?custom_fields: ::Hash[Symbol, String],
               ?description: String,
               ?ending_before: Time,
               ?fiat_credit_type_id: String,
@@ -2285,7 +2277,6 @@ module MetronomeSDK
               id: String,
               billing_cycle_config: MetronomeSDK::Models::V2::ContractGetEditHistoryResponse::Data::AddSubscription::BillingCycleConfig,
               custom_credit_type_id: String,
-              custom_fields: ::Hash[Symbol, String],
               description: String,
               ending_before: Time,
               fiat_credit_type_id: String,

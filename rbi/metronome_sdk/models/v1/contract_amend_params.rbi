@@ -400,7 +400,9 @@ module MetronomeSDK
           attr_writer :netsuite_sales_order_id
 
           # If multiple commits are applicable, the one with the lower priority will apply
-          # first.
+          # first. Defaults to 100 if not specified. To consume credits and commits in
+          # earliest-expiration-first order, see
+          # [Controlling the order credits are consumed](https://docs.metronome.com/guides/pricing-packaging/apply-credits-and-commits/prioritization-rules#controlling-the-order-credits-are-consumed).
           sig { returns(T.nilable(Float)) }
           attr_reader :priority
 
@@ -537,7 +539,9 @@ module MetronomeSDK
             # This field's availability is dependent on your client's configuration.
             netsuite_sales_order_id: nil,
             # If multiple commits are applicable, the one with the lower priority will apply
-            # first.
+            # first. Defaults to 100 if not specified. To consume credits and commits in
+            # earliest-expiration-first order, see
+            # [Controlling the order credits are consumed](https://docs.metronome.com/guides/pricing-packaging/apply-credits-and-commits/prioritization-rules#controlling-the-order-credits-are-consumed).
             priority: nil,
             rate_type: nil,
             # Fraction of unused segments that will be rolled over. Must be between 0 and 1.
@@ -1356,7 +1360,9 @@ module MetronomeSDK
           attr_writer :netsuite_sales_order_id
 
           # If multiple credits are applicable, the one with the lower priority will apply
-          # first.
+          # first. Defaults to 100 if not specified. To consume credits and commits in
+          # earliest-expiration-first order, see
+          # [Controlling the order credits are consumed](https://docs.metronome.com/guides/pricing-packaging/apply-credits-and-commits/prioritization-rules#controlling-the-order-credits-are-consumed).
           sig { returns(T.nilable(Float)) }
           attr_reader :priority
 
@@ -1444,7 +1450,9 @@ module MetronomeSDK
             # This field's availability is dependent on your client's configuration.
             netsuite_sales_order_id: nil,
             # If multiple credits are applicable, the one with the lower priority will apply
-            # first.
+            # first. Defaults to 100 if not specified. To consume credits and commits in
+            # earliest-expiration-first order, see
+            # [Controlling the order credits are consumed](https://docs.metronome.com/guides/pricing-packaging/apply-credits-and-commits/prioritization-rules#controlling-the-order-credits-are-consumed).
             priority: nil,
             rate_type: nil,
             # Fraction of unused segments that will be rolled over. Must be between 0 and 1.
